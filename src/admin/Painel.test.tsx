@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { conteudoFicticio } from '../test/conteudo-ficticio';
 import Painel from './Painel';
@@ -35,5 +35,64 @@ describe('Painel', () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => {})));
     render(<Painel />);
     expect(screen.getByRole('link', { name: 'Ver o site' })).toHaveAttribute('href', '/');
+  });
+
+  it('tem abas Perfil e Projetos; trocar de aba não perde o que foi digitado', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(conteudoFicticio), { status: 200 })));
+    render(<Painel />);
+    const abaPerfil = await screen.findByRole('tab', { name: 'Perfil' });
+    const abaProjetos = screen.getByRole('tab', { name: 'Projetos' });
+    expect(abaPerfil).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel', { name: 'Perfil' })).toBeVisible();
+
+    fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Digitado Antes' } });
+    fireEvent.click(abaProjetos);
+    expect(abaProjetos).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel', { name: 'Projetos' })).toBeVisible();
+    expect(screen.getByRole('list', { name: 'Projetos, na ordem do site' })).toBeVisible();
+
+    fireEvent.click(abaPerfil);
+    expect(screen.getByLabelText('Nome')).toHaveValue('Digitado Antes');
+  });
+
+  it('as abas andam com as setas do teclado', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(conteudoFicticio), { status: 200 })));
+    render(<Painel />);
+    const abaPerfil = await screen.findByRole('tab', { name: 'Perfil' });
+    expect(abaPerfil).toHaveAttribute('tabindex', '0');
+    expect(screen.getByRole('tab', { name: 'Projetos' })).toHaveAttribute('tabindex', '-1');
+    abaPerfil.focus();
+    fireEvent.keyDown(abaPerfil, { key: 'ArrowRight' });
+    expect(screen.getByRole('tab', { name: 'Projetos' })).toHaveFocus();
+    expect(screen.getByRole('tab', { name: 'Projetos' })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Projetos' }), { key: 'ArrowRight' });
+    expect(abaPerfil).toHaveFocus();
+    fireEvent.keyDown(abaPerfil, { key: 'ArrowLeft' });
+    expect(screen.getByRole('tab', { name: 'Projetos' })).toHaveFocus();
+  });
+
+  it('salvar uma aba depois da outra guarda as duas mudanças', async () => {
+    const fetch = vi.fn().mockImplementation(async (_url: string, init?: RequestInit) =>
+      init?.method === 'PUT'
+        ? new Response(JSON.stringify({ ok: true }), { status: 200 })
+        : new Response(JSON.stringify(conteudoFicticio), { status: 200 }),
+    );
+    vi.stubGlobal('fetch', fetch);
+    render(<Painel />);
+    fireEvent.click(await screen.findByRole('tab', { name: 'Projetos' }));
+    const projetos = within(screen.getByRole('tabpanel', { name: 'Projetos' }));
+    fireEvent.click(projetos.getByRole('checkbox', { name: 'Mostrar Projeto Alfa Fictício no site' }));
+    fireEvent.click(projetos.getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Perfil' }));
+    const perfil = within(screen.getByRole('tabpanel', { name: 'Perfil' }));
+    fireEvent.change(perfil.getByLabelText('Nome'), { target: { value: 'Nome Depois' } });
+    fireEvent.click(perfil.getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
+
+    const ultimo = JSON.parse(fetch.mock.calls[2][1].body as string);
+    expect(ultimo.perfil.nome).toBe('Nome Depois');
+    expect(ultimo.projetos.find((p: { id: string }) => p.id === 'projeto-a').visivel).toBe(false);
   });
 });

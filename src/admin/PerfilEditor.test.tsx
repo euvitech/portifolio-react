@@ -126,4 +126,18 @@ describe('aba Perfil (BL-17)', () => {
     expect(await screen.findByText('envie uma imagem PNG, JPG ou WebP')).toBeInTheDocument();
     expect(botao('Salvar')).toBeDisabled();
   });
+
+  it('salva só o perfil por cima do que está salvo agora (base), sem desfazer outra aba', async () => {
+    salvar.mockResolvedValue();
+    const base = structuredClone(conteudoFicticio);
+    base.projetos[0].titulo = 'Salvo Pela Aba Projetos';
+    render(<PerfilEditor inicial={conteudoFicticio} base={base} />);
+    mudar('Nome', 'Nome Novo');
+    fireEvent.click(botao('Salvar'));
+    await waitFor(() => expect(salvar).toHaveBeenCalledTimes(1));
+    expect(salvar.mock.calls[0][0].projetos[0].titulo).toBe('Salvo Pela Aba Projetos');
+    expect(salvar.mock.calls[0][0].perfil.nome).toBe('Nome Novo');
+    expect(await screen.findByRole('status')).toHaveTextContent('Salvo');
+    expect(botao('Salvar')).toBeDisabled();
+  });
 });

@@ -77,9 +77,24 @@ describe('enviarArquivo', () => {
     expect(cabecalhos(fetch.mock.calls[0]).get('X-Portfolio-Admin')).toBe('1');
   });
 
-  it('explica o arquivo recusado', async () => {
+  it('explica o arquivo recusado pela API', async () => {
     simular(resposta(415, { erro: 'envie PNG, JPG ou WebP' }));
-    const arquivo = new File(['x'], 'a.gif');
+    const arquivo = new File(['x'], 'disfarcado.png', { type: 'image/png' });
     await expect(enviarArquivo('perfil', arquivo)).rejects.toThrow('envie PNG, JPG ou WebP');
+  });
+
+  it('recusa tipo não permitido antes de enviar (BL-18)', async () => {
+    const fetch = simular();
+    await expect(enviarArquivo('projetos', new File(['x'], 'a.gif', { type: 'image/gif' }))).rejects.toThrow(
+      'envie uma imagem PNG, JPG ou WebP',
+    );
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('recusa arquivo acima do limite antes de enviar (BL-18)', async () => {
+    const fetch = simular();
+    const grande = new File([new Uint8Array(9 * 1024 * 1024)], 'grande.png', { type: 'image/png' });
+    await expect(enviarArquivo('projetos', grande)).rejects.toThrow('o arquivo tem 9,0 MB; o limite é 8 MB');
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

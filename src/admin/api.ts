@@ -1,6 +1,6 @@
 import type { Conteudo } from '../content/schema';
 import { validarConteudo } from '../content/schema';
-import { CABECALHO_ADMIN, ROTA_CONTEUDO, ROTA_UPLOAD, type PastaUpload } from './protocolo';
+import { CABECALHO_ADMIN, ROTA_CONTEUDO, ROTA_UPLOAD, checarArquivo, type PastaUpload } from './protocolo';
 
 /* Cliente da API local do painel (servidor/api-admin.ts). Só é carregado no modo admin. */
 
@@ -43,6 +43,9 @@ export async function salvarConteudo(conteudo: Conteudo): Promise<void> {
 
 /** Envia o arquivo cru; a API decide o nome final e devolve o caminho para o conteúdo (/uploads/...). */
 export async function enviarArquivo(pasta: PastaUpload, arquivo: File): Promise<string> {
+  // Recusa no navegador o que a API recusaria, sem mandar 8 MB à toa (BL-18).
+  const motivo = checarArquivo(pasta, arquivo);
+  if (motivo) throw new ErroApi(motivo, 0);
   const busca = new URLSearchParams({ pasta, nome: arquivo.name });
   const { caminho } = (await chamar(`${ROTA_UPLOAD}?${busca}`, {
     method: 'POST',
