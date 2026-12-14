@@ -47,11 +47,10 @@ async function conferir(caminho, tema) {
 
   const pequenos = await pagina.evaluate((min) => {
     /** @param {Element} el */
-    const visivel = (el) => {
-      const r = el.getBoundingClientRect();
-      const estilo = getComputedStyle(el);
-      return r.width > 0 && r.height > 0 && estilo.visibility !== 'hidden' && !el.closest('[aria-hidden="true"], .sr-only');
-    };
+    // Visível pelo CSS, não pelo tamanho: um link de ícone com 0×0 (fonte de ícones que não carregou)
+    // é justamente um alvo pequeno demais e precisa ser medido.
+    const visivel = (el) =>
+      el.checkVisibility({ visibilityProperty: true }) && !el.closest('[aria-hidden="true"], .sr-only');
     // Link no meio de um parágrafo é exceção do WCAG 2.5.8.
     /** @param {Element} el */
     const noTexto = (el) => el.tagName === 'A' && el.parentElement?.closest('p') && getComputedStyle(el).display === 'inline';
