@@ -1,18 +1,19 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-  
+/* Estilo do site atual. Cores e fontes vêm dos tokens (src/styles/tokens.css, BL-08);
+   as medidas antigas saem quando o layout novo chegar (BL-10 a BL-15). */
 :root {
   --header-height: 4.8rem;
 
-  --title-color: #6732d9;
-  --title-color-dark: #431111;
-  --text-color: #222e3b;
-  --body-color: #fff;
-  --container-color: #fff;
-  --color-text-black: #0e0e0e;
-  --color-comment: #607B96;
-  
-  --body-font: "Poppins", sans-serif;
+  --title-color: var(--tema-destaque);
+  --title-color-dark: var(--tema-texto);
+  --text-color: var(--tema-texto);
+  --body-color: var(--tema-fundo);
+  --container-color: var(--tema-superficie);
+  --color-text-black: var(--tema-texto);
+  --color-comment: var(--tema-apoio);
+  --color-background: var(--tema-fundo);
+
+  --body-font: var(--font-texto);
+  --title-font: var(--font-titulo);
 
   --font-normal: 400;
   --font-medium: 500;
@@ -66,11 +67,13 @@ textarea {
 
 body {
   background-color: var(--color-background);
+  color: var(--text-color);
   margin: 0 auto
 }
 
 h1, h2, h3 {
   color: var(--title-color);
+  font-family: var(--title-font);
   font-weight: var(--font-semi-bold);
 }
 

@@ -49,6 +49,9 @@ Erros que já aconteceram neste repositório. Não repita.
 - **Pôr rótulo no PR dispara o CI de novo** e cancela o run anterior (`concurrency`). Um run "cancelled" seguido de um verde está certo.
 - **A proteção da `main` não pode ser configurada por esta automação** (a API de proteção é recusada). Ela é feita à mão em Settings → Branches.
 - **PRs empilhados:** quando uma BL depende de outra ainda aberta, a base do PR é a branch dela. Faça o merge na ordem e apague a branch depois de cada um, para o GitHub reapontar o seguinte para a `main`.
+- **Tailwind v4 só funciona com o plugin no `vite.config.ts`** (`tailwindcss()`); sem ele o `@theme` vai cru para o CSS e as fontes caem no padrão do navegador, sem erro no build. `tokens.test.ts` confere.
+- **Tokens que o CSS antigo usa direto** (`--font-*`, `--text-*`, `--spacing-*`) ficam em `@theme static`: sem `static`, o Tailwind só emite a variável se algum utilitário a usar.
+- **Sem preflight até a BL-10:** o reset do Tailwind mudaria o layout antigo; o `src/index.css` importa só `theme` e `utilities`.
 - **Fixture de segredo nunca é literal**, nem a falsa: gere em tempo de execução, senão o GitGuardian acusa.
 
 ## Onde está cada coisa
@@ -62,6 +65,6 @@ Erros que já aconteceram neste repositório. Não repita.
 | Skills do Claude Code | `.claude/skills/` (`tdd`, `criar-codigo`, `revisar-codigo`, `testes-ci`, `brainstorm`) |
 | Seções do site | `src/components/` |
 | Conteúdo e schema | `src/content/` (BL-09) |
-| Tokens da marca | `src/styles/` (BL-08) |
+| Tokens da marca (cores dos temas, fontes, escala, espaçamento, grade áurea) | [`src/styles/tokens.css`](src/styles/tokens.css) |
 | Verificações e regras do CI | `scripts/`, `.github/workflows/ci.yml` |
 | Modelos de issue e PR | `.github/` |

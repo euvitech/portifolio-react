@@ -67,7 +67,7 @@
         width: 100%;
         background-color: var(--body-color);
         padding: 3.2rem 2.4rem 6.4rem;
-        box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.219);
+        box-shadow: 0 -1px 4px var(--tema-sombra);
         border-radius: 2.4rem 2.4rem 0 0;
         transition: 1s;
     }

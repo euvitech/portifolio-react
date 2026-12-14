@@ -1,0 +1,14 @@
+/* Entrada de estilo do site: Tailwind v4 (sem o preflight, até o layout novo da BL-10), tokens e fontes. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./styles/tokens.css";
+
+/* Fontes servidas pelo próprio site (sem CDN), com font-display: swap. */
+@import "@fontsource/jetbrains-mono/300.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/pixelify-sans/400.css";

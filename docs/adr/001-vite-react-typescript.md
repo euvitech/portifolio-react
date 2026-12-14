@@ -1,6 +1,6 @@
 # ADR-001 — Vite + React + TypeScript + Tailwind v4 + Vitest
 
-**Status:** Aceita (Vite, React, TypeScript e Vitest desde a BL-01; Tailwind v4 entra na BL-08)
+**Status:** Aceita (Vite, React, TypeScript e Vitest desde a BL-01; Tailwind v4 desde a BL-08)
 **Data:** 14/12/2026
 **BL:** BL-01, BL-08
 
