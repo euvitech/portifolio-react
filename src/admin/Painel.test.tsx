@@ -10,7 +10,7 @@ afterEach(() => {
 });
 
 describe('Painel', () => {
-  it('mostra que está carregando e depois o resumo do conteúdo lido do disco', async () => {
+  it('mostra que está carregando e depois a aba Perfil com o conteúdo lido do disco', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(new Response(JSON.stringify(conteudoFicticio), { status: 200 })),
@@ -18,7 +18,8 @@ describe('Painel', () => {
     render(<Painel />);
     expect(screen.getByRole('heading', { level: 1, name: 'Painel do portfólio' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Carregando o conteúdo…');
-    expect(await screen.findByText('Conteúdo de Fulana de Tal carregado: 3 projetos.')).toBeInTheDocument();
+    // Carregado, o painel abre a aba Perfil com o conteúdo do disco (BL-17).
+    expect(await screen.findByLabelText('Nome')).toHaveValue('Fulana de Tal');
     expect(screen.getByText(/só existe na sua máquina/)).toBeInTheDocument();
   });
 
