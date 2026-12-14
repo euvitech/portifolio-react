@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./qualification.css"
 
 const Qualification = () => {
     const [ToggleState, setToggleState] = useState(0)
 
-    const toggleTab = (index) => {
+    const toggleTab = (index: number) => {
         setToggleState(index)
     }
 

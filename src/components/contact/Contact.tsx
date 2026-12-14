@@ -1,15 +1,15 @@
-import React, { useRef } from 'react';
+import { useRef, type FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
 import "./contact.css"
-import { env } from 'process';
 
 const Contact = ()=> {
-    const form = useRef();
+    const form = useRef<HTMLFormElement>(null);
 
-    const sendEmail = (e) => {
+    const sendEmail = (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-      emailjs.sendForm(process.env.REACT_APP_SERVICE_ID, process.env.REACT_APP_TEMPLATE_ID, form.current, process.env.REACT_APP_MAIL_PUBLIC_KEY)
-        e.target.reset()
+      if (!form.current) return;
+      emailjs.sendForm(import.meta.env.REACT_APP_SERVICE_ID ?? "", import.meta.env.REACT_APP_TEMPLATE_ID ?? "", form.current, import.meta.env.REACT_APP_MAIL_PUBLIC_KEY)
+        e.currentTarget.reset()
     };
   
     return(
@@ -24,7 +24,7 @@ const Contact = ()=> {
                     <div className="contact__info">
 
                         <div className="contact__card">
-                        <i class='bx bxl-whatsapp contact__card-icon'></i>
+                        <i className='bx bxl-whatsapp contact__card-icon'></i>
 
                             <h3 className="contact__card-title">Telefone/Whatsapp:</h3>
                             <span className="contact__card-data">(61) 99133-5512</span>
@@ -83,15 +83,15 @@ const Contact = ()=> {
 
                                 <textarea 
                                 name="project"
-                                cols="30" 
-                                rows="10" className="contact__form-input" 
+                                cols={30}
+                                rows={10} className="contact__form-input" 
                                 placeholder="Escreva seu projeto">
                                 </textarea>
                             </div>
-                            <button href="https://wa.me/+5561991335512" className="button button--flex">
+                            <button type="submit" className="button button--flex">
                                 Enviar mensagem
                                 <svg
-                                    class="button__icon"
+                                    className="button__icon"
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="24"
                                     height="24"

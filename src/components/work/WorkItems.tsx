@@ -1,7 +1,6 @@
-import React from "react";
+import type { Projeto } from "./Data";
 
-
-const WorkItems = ({item}) => {
+const WorkItems = ({ item }: { item: Projeto }) => {
     return (
         <div className="work__card" key={item.id}>
             <img src={item.image} alt="" className="Work__image"/>
