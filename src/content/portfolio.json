@@ -1,0 +1,139 @@
+{
+  "perfil": {
+    "nome": "Vinicius P.",
+    "funcao": "Desenvolvedor Front-End",
+    "bio": "Autodidata em codificação, aprendeu design na prática. Adoro destilar assuntos altamente complexos em premissas limpas como um simples pensador que duvida.",
+    "sobre": "Nascido em 2003, nascido no Brasil. Autodidata em codificação, aprendeu design na prática. Adoro destilar assuntos altamente complexos em premissas limpas como um simples pensador que duvida. Explorar com minhas mãos e olhos, tocando e examinando o mundo com racionalismo e curiosidades. Eu sou um criador natural, Atualmente, participando como programador Front-end em serviços B2B",
+    "foto": "/uploads/perfil/foto.png",
+    "fotoSobre": "/uploads/perfil/sobre.png",
+    "cv": "/uploads/cv/vinicius-cv.pdf",
+    "contatos": {
+      "telefone": "(61) 99133-5512",
+      "whatsapp": "https://wa.me/5561991335512",
+      "email": "vguard.2003@gmail.com",
+      "instagram": { "usuario": "@euvitech", "url": "https://www.instagram.com/euvitech/" }
+    }
+  },
+  "links": [
+    { "rede": "instagram", "url": "https://www.instagram.com/euvitech/" },
+    { "rede": "linkedin", "url": "https://www.linkedin.com/in/euvitech/" },
+    { "rede": "github", "url": "https://github.com/euvitech" }
+  ],
+  "numeros": [
+    { "titulo": "experiência", "valor": "3 Anos de trabalho" },
+    { "titulo": "Projetos", "valor": "+ 5" },
+    { "titulo": "Completados", "valor": "3 + Projetos" }
+  ],
+  "projetos": [
+    {
+      "id": "site-perguntas-anonimas",
+      "titulo": "Site Perguntas Anônimas",
+      "categoria": "web",
+      "link": "https://github.com/euvitech/site-perguntas-anonimas",
+      "capa": "/uploads/projetos/work1.jpg",
+      "visivel": true,
+      "ordem": 1
+    },
+    {
+      "id": "codigo-euvitech",
+      "titulo": "Código @euvitech",
+      "categoria": "web",
+      "link": "https://github.com/euvitech/portifolio-react",
+      "capa": "/uploads/projetos/work2.jpg",
+      "visivel": true,
+      "ordem": 2
+    },
+    {
+      "id": "undership",
+      "titulo": "UnderShip",
+      "categoria": "web",
+      "link": "https://github.com/euvitech/undership-3.0",
+      "capa": "/uploads/projetos/work3.jpg",
+      "visivel": true,
+      "ordem": 3
+    },
+    {
+      "id": "portfolio-design",
+      "titulo": "Portfólio Design",
+      "categoria": "design",
+      "link": "https://drive.google.com/drive/folders/1fdrtlqSMylTiYvmpikStgwhUG_qzWpW-?usp=sharing",
+      "capa": "/uploads/projetos/work4.jpg",
+      "visivel": true,
+      "ordem": 4
+    }
+  ],
+  "experiencias": [
+    { "tipo": "trabalho", "cargo": "Desenvolvedor Front-End", "instituicao": "UnderShip", "periodo": "10/2021 - 08/2022" },
+    { "tipo": "educacao", "cargo": "Software", "instituicao": "IESB - Faculdade", "periodo": "2022 - Atual" }
+  ],
+  "habilidades": [
+    {
+      "grupo": "Front-end Developer",
+      "itens": [
+        { "nome": "HTML", "nivel": "Avançado" },
+        { "nome": "CSS", "nivel": "Avançado" },
+        { "nome": "JavaScript", "nivel": "Avançado" },
+        { "nome": "React", "nivel": "Intermediário" },
+        { "nome": "Bootstrap", "nivel": "Intermediário" },
+        { "nome": "Tailwind", "nivel": "Intermediário" }
+      ]
+    },
+    {
+      "grupo": "Back-End Developer",
+      "itens": [
+        { "nome": "PHP", "nivel": "Básico" },
+        { "nome": "Python", "nivel": "Básico" },
+        { "nome": "NodeJs", "nivel": "Básico" },
+        { "nome": "MySQL", "nivel": "Intermediário" }
+      ]
+    },
+    {
+      "grupo": "Visual Designer",
+      "itens": [
+        { "nome": "PhotoShop", "nivel": "Avançado" },
+        { "nome": "Illustrator", "nivel": "Intermediário" },
+        { "nome": "Premiere", "nivel": "Avançado" },
+        { "nome": "DaVinci", "nivel": "Intermediário" },
+        { "nome": "After Effects", "nivel": "Intermediário" },
+        { "nome": "UX/UI", "nivel": "Intermediário" }
+      ]
+    }
+  ],
+  "servicos": [
+    {
+      "titulo": "Desenvolvedor Front-End",
+      "descricao": "Serviço com 2 anos de experiência. Provendo um trabalho de qualidade para meus clientes e empresas.",
+      "itens": [
+        "Desenvolvi projetos de UI com foco na usabilidade do usuário.",
+        "Realizei melhorias no SEO com o objetivo de posicionar o conteúdo nas primeiras páginas do Google Search.",
+        "Colaborei com o time para integração com APIs RESTful e implementação de funcionalidades que requerem interação com o servidor.",
+        "Utilizei o framework Bootstrap para criar interfaces responsivas e agradáveis aos usuários."
+      ]
+    },
+    {
+      "titulo": "UI/UX Designer",
+      "descricao": "Serviço com 1 ano de experiência. Provendo um trabalho de qualidade para meus clientes e empresas.",
+      "itens": [
+        "Eu desenvolvi uma interface de usuário",
+        "Desenvolvedor Web",
+        "Eu criei elementos de interação com UX"
+      ]
+    },
+    {
+      "titulo": "Visual Designer",
+      "descricao": "Serviço com 2 anos de experiência. Provendo um trabalho de qualidade para meus clientes e empresas.",
+      "itens": [
+        "Desenvolvo criativos para redes sociais e anúncios",
+        "Dou vida a arte usando motion design",
+        "Eu posiciono o brand da sua empresa",
+        "Design and mockups de produtos para empresa"
+      ]
+    }
+  ],
+  "aparencia": {
+    "temaPadrao": "claro",
+    "secoes": { "sobre": true, "habilidades": true, "servicos": true, "trajetoria": true, "projetos": true, "contato": true },
+    "animacaoLogo": true,
+    "barraDeComando": true
+  }
+}

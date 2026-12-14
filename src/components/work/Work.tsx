@@ -1,6 +1,5 @@
 import "./work.css"
-import Works from "./Works.jsx";
-
+import Works from "./Works";
 
 const Work = () => {
     return(

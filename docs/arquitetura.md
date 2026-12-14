@@ -43,8 +43,9 @@ Nada do painel cruza a linha entre a máquina do dono e o build publicado: `scri
 ## Pastas
 | Pasta | Conteúdo | Situação |
 |---|---|---|
-| `src/components/` | Seções do site | Existe; passa a ler do conteúdo na BL-09 |
-| `src/content/` | `portfolio.json` e `schema.ts` | BL-09 |
+| `src/components/` | Seções do site, que leem o conteúdo por `useConteudo()` | Existe |
+| `src/content/` | `portfolio.json`, `schema.ts` e `conteudo.tsx` (`useConteudo()`) | Existe |
+| `public/uploads/` | Fotos, capas e CV citados pelo conteúdo | Existe |
 | `src/admin/` | Telas do painel, carregadas só no modo admin | BLs 16 a 20 |
 | `src/test/` | Configuração dos testes (jsdom, jest-dom) | Existe |
 | `scripts/` | Verificações do repositório e regras do CI | Existe |
@@ -53,4 +54,4 @@ Nada do painel cruza a linha entre a máquina do dono e o build publicado: `scri
 | `Dockerfile`, `compose.yaml` | Contêiner do painel | BL-21 |
 
 ## Estado hoje
-O site já roda em Vite + React + TypeScript com testes e CI (BLs 01, 02 e 04). O conteúdo ainda está dentro dos componentes, e o painel e o contêiner ainda não existem. Cada parte desta página que ainda não existe cita a BL que a constrói.
+O site já roda em Vite + React + TypeScript com testes e CI (BLs 01, 02 e 04), com os tokens da marca no Tailwind v4 (BL-08) e todo o conteúdo em `src/content/portfolio.json`, validado por zod e lido por `useConteudo()` (BL-09). O painel e o contêiner ainda não existem. Cada parte desta página que ainda não existe cita a BL que a constrói.
