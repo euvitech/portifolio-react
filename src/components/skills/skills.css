@@ -1,14 +1,14 @@
 .skills__container {
     grid-template-columns: repeat(2, 350px);
-    column-gap: 3.8rem;
+    column-gap: 2.489rem;
     justify-content: center;
 }
 
 .skills__content {
     background-color: var(--container-color);
-    border: 3px solid rgba(0, 0, 0, 0.1);
-    padding: 3.2rem 6.4rem;
-    border-radius: 2rem;
+    border: 3px solid var(--tema-linha);
+    padding: 2.096rem 4.192rem;
+    border-radius: 1.31rem;
 }
 
 .skills__title {
@@ -21,22 +21,22 @@
 .skills__box {
     display: flex;
     justify-content: center;
-    column-gap: 4rem;
+    column-gap: 2.62rem;
 }
 
 .skills__group {
     display: grid;
     align-items: flex-start;
-    row-gap: 1.6rem;
+    row-gap: 1.048rem;
 }
 
 .skills__data {
     display: flex;
-    column-gap: .8rem;
+    column-gap: 0.524rem;
 }
 
 .skills .bx-badge-check {
-    font-size: 1.6rem;
+    font-size: 1.048rem;
     color: var(--title-color);
 }
 
@@ -56,7 +56,7 @@
 @media screen and (max-width: 992px) {
     .skills__container {
         grid-template-columns: max-content;
-        row-gap: 2rem;
+        row-gap: 1.31rem;
     }
 }
   
@@ -67,13 +67,13 @@
     }
 
     .skills__content {
-        padding: 2.4rem;
+        padding: 1.572rem;
     }
 }
 
 @media screen and (max-width: 350px) {
     .skills__box {
-        column-gap: 2rem;
+        column-gap: 1.31rem;
     }
 
     .skills__name {

@@ -1,102 +1,105 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-  
+/* Estilo do site atual. Cores e fontes vêm dos tokens (src/styles/tokens.css, BL-08);
+   as medidas antigas saem quando o layout novo chegar (BL-10 a BL-15). */
 :root {
-  --header-height: 4.8rem;
 
-  --title-color: #6732d9;
-  --title-color-dark: #431111;
-  --text-color: #222e3b;
-  --body-color: #fff;
-  --container-color: #fff;
-  --color-text-black: #0e0e0e;
-  --color-comment: #607B96;
-  
-  --body-font: "Poppins", sans-serif;
+  --title-color: var(--tema-destaque);
+  --title-color-dark: var(--tema-texto);
+  --text-color: var(--tema-texto);
+  --body-color: var(--tema-fundo);
+  --container-color: var(--tema-superficie);
+  --color-text-black: var(--tema-texto);
+  --color-comment: var(--tema-apoio);
+  --color-background: var(--tema-fundo);
+
+  --body-font: var(--font-texto);
+  --title-font: var(--font-titulo);
 
   --font-normal: 400;
   --font-medium: 500;
   --font-semi-bold: 600;
 
-  --h1-font-size: 3.6rem;
-  --h2-font-size: 2.4rem;
-  --h3-font-size: 2.0rem;
+  --h1-font-size: 2.358rem;
+  --h2-font-size: 1.572rem;
+  --h3-font-size: 1.31rem;
   
-  --big-font-size: 5.6rem;
-  --normal-font-size: 1.6rem;
-  --small-font-size: 1.4rem;
-  --smaller-font-size: 1.3rem;
-  --tiny-font-size: 1.2rem;
+  --big-font-size: 3.668rem;
+  --normal-font-size: 1.048rem;
+  --small-font-size: 0.917rem;
+  --smaller-font-size: 0.8515rem;
+  --tiny-font-size: 0.786rem;
 
-  --mb-0-25: .4rem;
-  --mb-0-5: .8rem;
-  --mb-0-75: 1.2rem;
-  --mb-1: 1.6rem;
-  --mb-1-5: 2.4rem;
-  --mb-2: 3.2rem;
-  --mb-2-5: 4rem;
-  --mb-3: 4.8rem;
+  --mb-0-25: 0.262rem;
+  --mb-0-5: 0.524rem;
+  --mb-0-75: 0.786rem;
+  --mb-1: 1.048rem;
+  --mb-1-5: 1.572rem;
+  --mb-2: 2.096rem;
+  --mb-2-5: 2.62rem;
+  --mb-3: 3.144rem;
 
   --z-tooltip: 10;
   --z-fixed: 100;
   --z-modal: 1000;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  border: none;
-  text-decoration: none;
-  box-sizing: border-box;
-}
+/* Regras globais antigas em @layer base: assim os utilitários do Tailwind vencem (BL-10). */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    border: none;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
 
-html {
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  font-size: 65.5%;
-}
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
 
-body,
-button,
-input,
-textarea {
-  font-family: var(--body-font);
-  font-size: var(--normal-font-size);
-}
+  body,
+  button,
+  input,
+  textarea {
+    font-family: var(--body-font);
+    font-size: var(--normal-font-size);
+  }
 
-body {
-  background-color: var(--color-background);
-  margin: 0 auto
-}
+  body {
+    background-color: var(--color-background);
+    color: var(--text-color);
+    margin: 0 auto
+  }
 
-h1, h2, h3 {
-  color: var(--title-color);
-  font-weight: var(--font-semi-bold);
-}
+  h1, h2, h3 {
+    color: var(--title-color);
+    font-family: var(--title-font);
+    font-weight: var(--font-semi-bold);
+  }
 
-ul {
-  list-style: none;
-}
+  ul {
+    list-style: none;
+  }
 
-a {
-  text-decoration: none;
-}
+  a {
+    text-decoration: none;
+  }
 
-button {
-  cursor: pointer;
-  border: none;
-  outline: none;
-}
+  button {
+    cursor: pointer;
+    border: none;
+  }
 
-img {
-  max-width: 100%;
-  height: auto;
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* Reusable css classes */
 
 .section {
-  padding: 6rem 0 2rem;
+  padding: 3.93rem 0 1.31rem;
 }
 
 .center {
@@ -112,7 +115,7 @@ img {
 .section__subtitle {
   display: block;
   font-family: var(--small-font-size);
-  margin-bottom: 4rem;
+  margin-bottom: 2.62rem;
 }
 
 .section__title,
@@ -130,7 +133,7 @@ img {
 
 .grid {
   display: grid;
-  gap: 2.4rem;
+  gap: 1.572rem;
 }
 
 /* BUTTONS */
@@ -138,8 +141,8 @@ img {
   display: inline-block;
   background-color: var(--title-color);
   color: var(--container-color);
-  padding: 1.5rem 2rem;
-  border-radius: 1rem;
+  padding: 0.9825rem 1.31rem;
+  border-radius: 0.655rem;
   font-weight: var(--font-medium);
 }
 
@@ -149,6 +152,10 @@ img {
 
 .button__icon {
   margin-left: var(--mb-0-5);
+}
+
+.button__icon-traco {
+  fill: var(--container-color);
 }
 
 .button--flex {
@@ -163,13 +170,13 @@ img {
 /* Responsive typography */
 @media screen and (max-width: 992px) {
   :root {
-    --big-font-size: 4.4rem;
-    --h1-font-size: 2.4rem;
-    --h2-font-size: 2rem;
-    --h3-font-size: 1.6rem;
-    --normal-font-size: 1.5rem;
-    --small-font-size: 1.3rem;
-    --smaller-font-size: 1.2rem;
+    --big-font-size: 2.882rem;
+    --h1-font-size: 1.572rem;
+    --h2-font-size: 1.31rem;
+    --h3-font-size: 1.048rem;
+    --normal-font-size: 0.9825rem;
+    --small-font-size: 0.8515rem;
+    --smaller-font-size: 0.786rem;
   }
 }
 
@@ -182,7 +189,7 @@ img {
   }
 
   .button {
-    padding: 1.6rem 2.8rem;
+    padding: 1.048rem 1.834rem;
   }
 
   .button__icon {
@@ -195,12 +202,8 @@ img {
 
 /* For medium devices */
 @media screen and (max-width: 768px) {
-  body {
-    margin: 0 0 var(--header-height) 0;
-  }
-
   .section {
-    padding: 3.2rem 0 6.4rem;
+    padding: 2.096rem 0 4.192rem;
   }
 
   .section__subtitle {
@@ -212,7 +215,7 @@ img {
 /* For small devices */
 @media screen and (max-width: 350px) {
   :root {
-    --big-font-size: 3.6rem;
+    --big-font-size: 2.358rem;
   }
 
   .container {

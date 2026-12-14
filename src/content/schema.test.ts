@@ -1,0 +1,111 @@
+// @vitest-environment node
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { formatarConteudo, validarConteudo } from './schema';
+import { conteudoFicticio } from '../test/conteudo-ficticio';
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const textoDoRepositorio = readFileSync(join(raiz, 'src/content/portfolio.json'), 'utf8');
+const doRepositorio = JSON.parse(textoDoRepositorio);
+
+/** Copia o conteúdo fictício e aplica uma alteração, para cada caso inválido. */
+const com = (alterar: (c: typeof conteudoFicticio) => void) => {
+  const copia = structuredClone(conteudoFicticio);
+  alterar(copia);
+  return copia;
+};
+
+describe('portfolio.json do repositório', () => {
+  it('passa no schema', () => {
+    const resultado = validarConteudo(doRepositorio);
+    expect(resultado.erros).toEqual([]);
+    expect(resultado.ok).toBe(true);
+  });
+
+  it('está no formato que o painel grava, para o diff de cada salvamento mostrar só o que mudou', () => {
+    const resultado = validarConteudo(doRepositorio);
+    if (!resultado.ok) throw new Error(resultado.erros.join('\n'));
+    expect(textoDoRepositorio).toBe(formatarConteudo(resultado.conteudo));
+  });
+
+  it('todo arquivo local citado (foto, CV, capas) existe em public/', () => {
+    const caminhos = JSON.stringify(doRepositorio).match(/"\/uploads\/[^"]+"/g) ?? [];
+    expect(caminhos.length).toBeGreaterThan(0);
+    for (const c of caminhos) {
+      const arquivo = join(raiz, 'public', JSON.parse(c));
+      expect(existsSync(arquivo), `${c} não existe em public/`).toBe(true);
+    }
+  });
+
+  it('tem os dados que o site mostra hoje', () => {
+    expect(doRepositorio.perfil.nome).toBe('Vinicius P.');
+    expect(doRepositorio.projetos).toHaveLength(4);
+    expect(doRepositorio.habilidades.map((g: { grupo: string }) => g.grupo)).toEqual([
+      'Front-end Developer',
+      'Back-End Developer',
+      'Visual Designer',
+    ]);
+  });
+});
+
+describe('validarConteudo', () => {
+  it('aceita o conteúdo fictício dos testes', () => {
+    expect(validarConteudo(conteudoFicticio)).toEqual({ ok: true, erros: [], conteudo: expect.any(Object) });
+  });
+
+  it.each([
+    ['nome vazio', (c: typeof conteudoFicticio) => (c.perfil.nome = '   '), 'perfil.nome: o nome não pode ficar vazio'],
+    [
+      'link de projeto sem https',
+      (c: typeof conteudoFicticio) => (c.projetos[0].link = 'http://exemplo.com'),
+      'projetos.0.link: o link precisa começar com https://',
+    ],
+    [
+      'link de rede social sem https',
+      (c: typeof conteudoFicticio) => (c.links[0].url = 'exemplo.com'),
+      'links.0.url: o link precisa começar com https://',
+    ],
+    [
+      'categoria de projeto fora de web/design',
+      (c: typeof conteudoFicticio) => ((c.projetos[0] as { categoria: string }).categoria = 'jogos'),
+      'projetos.0.categoria: a categoria deve ser web ou design',
+    ],
+    [
+      'capa fora de /uploads/ e sem https',
+      (c: typeof conteudoFicticio) => (c.projetos[0].capa = 'C:\\fotos\\capa.jpg'),
+      'projetos.0.capa: use um arquivo em /uploads/ ou um link https://',
+    ],
+    [
+      'bio com mais de 280 caracteres',
+      (c: typeof conteudoFicticio) => (c.perfil.bio = 'a'.repeat(281)),
+      'perfil.bio: no máximo 280 caracteres',
+    ],
+    [
+      'e-mail inválido',
+      (c: typeof conteudoFicticio) => (c.perfil.contatos.email = 'sem-arroba'),
+      'perfil.contatos.email: e-mail inválido',
+    ],
+    [
+      'tema padrão desconhecido',
+      (c: typeof conteudoFicticio) => ((c.aparencia as { temaPadrao: string }).temaPadrao = 'roxo'),
+      'aparencia.temaPadrao: use claro, escuro ou sistema',
+    ],
+    [
+      'dois projetos com o mesmo id',
+      (c: typeof conteudoFicticio) => (c.projetos[1].id = c.projetos[0].id),
+      'projetos: id repetido: "projeto-a"',
+    ],
+  ])('recusa %s com mensagem clara', (_caso, alterar, mensagem) => {
+    const resultado = validarConteudo(com(alterar));
+    expect(resultado.ok).toBe(false);
+    expect(resultado.erros).toContain(mensagem);
+  });
+
+  it('recusa o que não é objeto, sem lançar exceção', () => {
+    const resultado = validarConteudo('não é conteúdo');
+    expect(resultado.ok).toBe(false);
+    expect(resultado.erros.length).toBeGreaterThan(0);
+  });
+});

@@ -1,0 +1,121 @@
+import { z } from 'zod';
+
+/*
+ * Schema do conteúdo do portfólio (ADR-002). O site, o painel (BL-16 em diante) e os testes
+ * usam este mesmo schema; campo novo entra aqui primeiro, com teste.
+ */
+
+const texto = (campo: string) => z.string().trim().min(1, `${campo} não pode ficar vazio`);
+
+const https = z
+  .string()
+  .trim()
+  .regex(/^https:\/\/\S+$/, 'o link precisa começar com https://');
+
+/** Arquivo salvo pelo painel em public/uploads/ ou imagem externa em https. */
+const arquivo = z
+  .string()
+  .trim()
+  .regex(/^(\/uploads\/[\w./-]+|https:\/\/\S+)$/, 'use um arquivo em /uploads/ ou um link https://')
+  .refine((c) => !c.includes('..'), 'o caminho não pode subir de pasta (..)');
+
+const perfil = z.object({
+  nome: texto('o nome'),
+  funcao: texto('a função'),
+  bio: texto('a bio').max(280, 'no máximo 280 caracteres'),
+  sobre: texto('o texto sobre').max(600, 'no máximo 600 caracteres'),
+  foto: arquivo,
+  fotoSobre: arquivo,
+  cv: arquivo,
+  contatos: z.object({
+    telefone: texto('o telefone'),
+    whatsapp: https,
+    email: z.email('e-mail inválido'),
+    instagram: z.object({ usuario: texto('o usuário'), url: https }),
+  }),
+});
+
+const link = z.object({
+  rede: z.enum(['github', 'linkedin', 'instagram', 'behance', 'dribbble', 'youtube', 'site'], {
+    error: 'rede desconhecida',
+  }),
+  url: https,
+});
+
+const projeto = z.object({
+  id: z
+    .string()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'o id deve ter só letras minúsculas, números e hífens'),
+  titulo: texto('o título'),
+  categoria: z.enum(['web', 'design'], { error: 'a categoria deve ser web ou design' }),
+  link: https,
+  capa: arquivo,
+  visivel: z.boolean(),
+  ordem: z.int('a ordem deve ser um número inteiro').nonnegative('a ordem não pode ser negativa'),
+});
+
+const experiencia = z.object({
+  tipo: z.enum(['trabalho', 'educacao'], { error: 'o tipo deve ser trabalho ou educacao' }),
+  cargo: texto('o cargo ou curso'),
+  instituicao: texto('a empresa ou instituição'),
+  periodo: texto('o período'),
+});
+
+const habilidade = z.object({
+  grupo: texto('o nome do grupo'),
+  itens: z.array(z.object({ nome: texto('o nome'), nivel: texto('o nível') })).min(1, 'o grupo precisa de uma habilidade'),
+});
+
+const servico = z.object({
+  titulo: texto('o título'),
+  descricao: texto('a descrição'),
+  itens: z.array(texto('o item')),
+});
+
+export const SECOES = ['sobre', 'habilidades', 'servicos', 'trajetoria', 'projetos', 'contato'] as const;
+
+const aparencia = z.object({
+  temaPadrao: z.enum(['claro', 'escuro', 'sistema'], { error: 'use claro, escuro ou sistema' }),
+  secoes: z.object(Object.fromEntries(SECOES.map((s) => [s, z.boolean()])) as Record<(typeof SECOES)[number], z.ZodBoolean>),
+  animacaoLogo: z.boolean(),
+  barraDeComando: z.boolean(),
+});
+
+const semRepetir = <T extends { id: string }>(itens: T[], ctx: z.RefinementCtx) => {
+  const vistos = new Set<string>();
+  for (const { id } of itens) {
+    if (vistos.has(id)) ctx.addIssue({ code: 'custom', message: `id repetido: "${id}"` });
+    vistos.add(id);
+  }
+};
+
+export const conteudoSchema = z.object({
+  perfil,
+  links: z.array(link),
+  numeros: z.array(z.object({ titulo: texto('o título'), valor: texto('o valor') })),
+  projetos: z.array(projeto).superRefine(semRepetir),
+  experiencias: z.array(experiencia),
+  habilidades: z.array(habilidade),
+  servicos: z.array(servico),
+  aparencia,
+});
+
+export type Conteudo = z.infer<typeof conteudoSchema>;
+export type Projeto = Conteudo['projetos'][number];
+
+export type ResultadoValidacao =
+  | { ok: true; erros: []; conteudo: Conteudo }
+  | { ok: false; erros: string[]; conteudo?: undefined };
+
+/** Texto do portfolio.json como o painel grava: 2 espaços e quebra de linha no fim. */
+export function formatarConteudo(conteudo: Conteudo): string {
+  return `${JSON.stringify(conteudo, null, 2)}\n`;
+}
+
+/** Valida qualquer valor e devolve as mensagens como "caminho.do.campo: motivo". */
+export function validarConteudo(dados: unknown): ResultadoValidacao {
+  const resultado = conteudoSchema.safeParse(dados);
+  if (resultado.success) return { ok: true, erros: [], conteudo: resultado.data };
+  const erros = resultado.error.issues.map((i) => `${i.path.length ? i.path.join('.') : 'conteúdo'}: ${i.message}`);
+  return { ok: false, erros };
+}

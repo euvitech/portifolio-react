@@ -1,30 +1,30 @@
 .about__container {
     grid-template-columns: repeat(2, 1fr);
     align-items: center;
-    column-gap: 6.4rem;
+    column-gap: 4.192rem;
 }
 
 .about__img {
     width: 320px;
-    border-radius: 2.4rem;
+    border-radius: 1.572rem;
 }
 
 .about__info {
     grid-template-columns: repeat(3, 140px);
-    gap: .8rem;
+    gap: 0.524rem;
     margin-bottom: var(--mb-2);
 }
 
 .about__box {
     background-color: var(--container-color);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 1.2rem;
+    border: 1px solid var(--tema-linha);
+    border-radius: 0.786rem;
     text-align: center;
-    padding: 1.6rem 2rem;
+    padding: 1.048rem 1.31rem;
 }
 
 .about__icon {
-    font-size: 2.4rem;
+    font-size: 1.572rem;
     color: var(--title-color);
     margin-bottom: var(--mb-0-5);
 }
@@ -39,7 +39,7 @@
 }
 
 .about__description {
-    padding: 0 4rem 0 0;
+    padding: 0 2.62rem 0 0;
     margin-bottom: var(--mb-2-5);
 }
 
@@ -50,7 +50,7 @@
   @media screen and (max-width: 768px) {
     .about__container {
         grid-template-columns: 1fr;
-        row-gap: 4.8rem;
+        row-gap: 3.144rem;
     }
 
     .about__img {
@@ -58,7 +58,7 @@
     }
 
     .about__box {
-        padding: 1rem .8rem;
+        padding: 0.655rem 0.524rem;
     }
 
     .about__data {
@@ -70,8 +70,8 @@
     }
 
     .about__description {
-        padding: 0 8rem;
-        margin-bottom: 3.2rem;
+        padding: 0 5.24rem;
+        margin-bottom: 2.096rem;
     }
   }
   

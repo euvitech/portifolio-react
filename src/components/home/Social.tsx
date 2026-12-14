@@ -1,27 +1,27 @@
+import { useConteudo } from "../../content/conteudo";
+import { REDES } from "../layout/redes";
 
 const Social = () => {
+    const { links, perfil } = useConteudo();
     return (
         <div className="home__social">
-            <a href="https://www.instagram.com/euvitech/" className="home__social-icon" target="_blank"
-            rel="noopener noreferrer">
-                <i className="uil uil-instagram"></i>
-            </a>
-
-            <a href="https://www.linkedin.com/in/euvitech/" className="home__social-icon" target="_blank" rel="noopener noreferrer">
-                <i className="uil uil-linkedin-alt"></i>
-            </a>
-
-            <a href="https://github.com/euvitech" className="home__social-icon" target="_blank"
-            rel="noopener noreferrer">
-                <i className="uil uil-github-alt"></i>
-            </a>
-
-            <a href="" className="home__social-icon" target="_blank"
-            rel="noopener noreferrer">
-                <i className="uil uil-document-layout-left"></i>
+            {links.map((link) => (
+                <a
+                    key={link.url}
+                    href={link.url}
+                    className="home__social-icon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${REDES[link.rede].nome} (abre em nova aba)`}
+                >
+                    <i className={REDES[link.rede].icone} aria-hidden="true"></i>
+                </a>
+            ))}
+            <a href={perfil.cv} download="" className="home__social-icon" aria-label="Baixar CV">
+                <i className="uil uil-document-layout-left" aria-hidden="true"></i>
             </a>
         </div>
-    )
-}
+    );
+};
 
-export default Social
+export default Social;
