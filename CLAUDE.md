@@ -1,0 +1,67 @@
+# CLAUDE.md — Portfólio @euvitech
+
+> Leia antes de qualquer tarefa. Este arquivo resume o processo; os detalhes estão nos links de "Onde está cada coisa".
+
+## O que é
+Site pessoal de portfólio do Vinicius P. (@euvitech), com dois temas (claro para RH e entrevistadores, escuro como padrão da marca) e, a partir da BL-16, um painel que roda só na máquina do dono para editar o conteúdo sem mexer em código. Ver [`docs/produto.md`](docs/produto.md).
+
+Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 (BL-08) · zod (BL-09) · Vitest + Testing Library · ESLint · Vercel. Decisões: [`docs/adr/`](docs/adr/README.md).
+
+## Regras que não se quebram
+1. **O repositório é público.** Nada de `.env`, chave, token, senha ou dado de terceiros no Git. Valores ficam em `.env.local` e nas variáveis da Vercel; o `.env.example` só tem nomes. Os contatos mostrados no site são públicos por escolha do dono. Nada de outros repositórios privados entra aqui.
+2. **O painel nunca é publicado** (ADR-003): código, rota e API do painel só existem em `--mode admin` e não podem aparecer em `dist/`.
+3. **Uma fonte de verdade para o conteúdo** (ADR-002): o que o site mostra vem de `src/content/portfolio.json` pelo hook `useConteudo()`. Componente não fixa texto de conteúdo nem importa o JSON direto.
+4. **Uma fonte de verdade para o visual:** cores, fontes, escala e espaçamento só nos tokens (BL-08). Nenhuma cor hexadecimal fora do arquivo de tokens.
+5. **Acessibilidade WCAG 2.2 AA:** contraste de 4,5:1 no texto e 3:1 em bordas de campo nos dois temas, foco visível, rótulo visível em todo campo, nada que dependa só de cor, respeito a `prefers-reduced-motion`.
+6. **Publicar é `git push` + PR** (ADR-004): nenhum token do GitHub no contêiner, no painel ou no repositório.
+7. **Nunca use `--no-verify`.** Se um hook ou o CI bloquear, corrija a causa.
+
+## Como trabalhar numa BL
+1. Leia a issue `BL-XX` inteira (objetivo, critérios, dependências). Se depende de BL aberta, avise e empilhe a branch sobre a dela.
+2. `git checkout main && git pull && git checkout -b bl-XX-descricao-curta`.
+3. Código: escreva o **teste primeiro**, veja falhar pelo motivo certo, implemente o mínimo, suíte verde. O CI recusa PR que muda `src/**/*.{ts,tsx}` sem mudar teste (exceção: rótulo `sem-teste-justificado`, com justificativa no PR).
+   Infra, config ou documentação: escreva antes **como verificar** (`scripts/verificar-*.sh`), veja falhar, faça, veja passar.
+4. Commits em Conventional Commits citando a BL: `test(site): ... (BL-12)` no vermelho, `feat(...)`/`fix(...)`/`docs(...)` no verde.
+5. Antes do PR, rode o mesmo que o CI (tabela abaixo).
+6. PR pelo modelo (`Closes #N`): o que muda, saída do vermelho e do verde, o que **não** foi testado e checklist. Rótulos `camada-*` e `tipo: *` iguais aos da issue.
+
+## Comandos (iguais ao CI)
+| Para quê | Comando |
+|---|---|
+| Lint | `npm run lint` |
+| Tipos | `npm run typecheck` |
+| Testes com piso de cobertura | `npm run test:coverage` |
+| Build de produção (`dist/`) | `npm run build` |
+| Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
+| Documento de produto completo | `bash scripts/verificar-produto.sh` |
+| Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |
+| Links internos, CLAUDE.md, skills, backlog | `bash scripts/verificar-docs.sh` |
+| PR que muda código precisa mudar teste | `node scripts/exigir-testes-no-pr.mjs --base origin/main` |
+
+Tudo de uma vez: `npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash -c 'set -e; for s in scripts/verificar-*.sh; do bash "$s"; done'`
+
+## Armadilhas conhecidas
+Erros que já aconteceram neste repositório. Não repita.
+- **TypeScript fica em 6.0.x:** o `typescript-eslint` exige versão abaixo de 6.1. Subir os dois juntos.
+- **`var(nome)` sem `--`** (`var(h3-font-size)`) era ignorado pelo navegador, mas derruba o build do Vite (lightningcss). Variável CSS sempre com `--`.
+- **Variáveis do EmailJS usam `REACT_APP_`:** o `envPrefix` do `vite.config.ts` aceita `VITE_` e `REACT_APP_` para não mudar o que já está na Vercel. Leia com `import.meta.env`, nunca `process.env`.
+- **Dependência sem tipos ou vulnerável:** o Swiper 9 não tinha tipos e tinha falha crítica; saiu junto com os depoimentos. Depois de mexer em dependências: `rm -rf node_modules && npm ci`, `npm audit` e o build.
+- **Pôr rótulo no PR dispara o CI de novo** e cancela o run anterior (`concurrency`). Um run "cancelled" seguido de um verde está certo.
+- **A proteção da `main` não pode ser configurada por esta automação** (a API de proteção é recusada). Ela é feita à mão em Settings → Branches.
+- **PRs empilhados:** quando uma BL depende de outra ainda aberta, a base do PR é a branch dela. Faça o merge na ordem e apague a branch depois de cada um, para o GitHub reapontar o seguinte para a `main`.
+- **Fixture de segredo nunca é literal**, nem a falsa: gere em tempo de execução, senão o GitGuardian acusa.
+
+## Onde está cada coisa
+| Assunto | Onde |
+|---|---|
+| Problema, personas, histórias, glossário | [`docs/produto.md`](docs/produto.md) |
+| Como as partes se ligam | [`docs/arquitetura.md`](docs/arquitetura.md) |
+| Decisões (ADRs) | [`docs/adr/README.md`](docs/adr/README.md) |
+| Backlog BL-01 a BL-25 e caminho crítico | [`docs/backlog.md`](docs/backlog.md) |
+| Uso de IA no projeto | [`docs/uso-de-ia.md`](docs/uso-de-ia.md) |
+| Skills do Claude Code | `.claude/skills/` (`tdd`, `criar-codigo`, `revisar-codigo`, `testes-ci`, `brainstorm`) |
+| Seções do site | `src/components/` |
+| Conteúdo e schema | `src/content/` (BL-09) |
+| Tokens da marca | `src/styles/` (BL-08) |
+| Verificações e regras do CI | `scripts/`, `.github/workflows/ci.yml` |
+| Modelos de issue e PR | `.github/` |

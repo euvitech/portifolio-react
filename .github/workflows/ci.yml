@@ -44,6 +44,8 @@ jobs:
         run: bash scripts/verificar-produto.sh
       - name: Arquitetura e ADRs completos (BL-06)
         run: bash scripts/verificar-arquitetura.sh
+      - name: Links internos, CLAUDE.md, skills e backlog (BL-07)
+        run: bash scripts/verificar-docs.sh
 
   exigir-testes:
     name: Exigir teste no PR
