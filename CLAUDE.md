@@ -41,6 +41,7 @@ Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 · zod · Vitest + 
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
 | Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |
 | Links internos, CLAUDE.md, skills, backlog | `bash scripts/verificar-docs.sh` |
+| README completo e ADR dos contatos | `bash scripts/verificar-readme.sh` |
 | PR que muda código precisa mudar teste | `node scripts/exigir-testes-no-pr.mjs --base origin/main` |
 
 Tudo de uma vez: `npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash -c 'set -e; for s in scripts/verificar-*.sh; do [ "$s" = scripts/verificar-site-publicado.sh ] || bash "$s"; done'` (o `verificar-container.sh` precisa do Docker rodando; o `verificar-site-publicado.sh` confere o site no ar e recebe a URL)

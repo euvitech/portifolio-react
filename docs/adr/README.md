@@ -10,3 +10,4 @@ Cada decisão relevante tem um arquivo com contexto, decisão, alternativas e co
 | [004](004-publicacao-por-git-push.md) | Publicação por `git push` manual, sem token no contêiner | Aceita |
 | [005](005-hospedagem-na-vercel.md) | Hospedagem na Vercel | Aceita |
 | [006](006-contato-pelo-emailjs.md) | Contato pelo EmailJS, chaves só em variáveis de ambiente | Aceita |
+| [007](007-contatos-publicos.md) | Contatos do site públicos por escolha do dono; segredos só na Vercel | Aceita |

@@ -1,6 +1,23 @@
 # Portfólio @euvitech
 
-Site pessoal de portfólio em React + TypeScript (Vite), publicado na Vercel.
+## O que é
+
+Portfólio pessoal do @euvitech, no ar em <https://portifolio-react-ashen.vercel.app>. Mostra apresentação, sobre, habilidades, serviços, trajetória, projetos e contato, nos temas claro e escuro.
+
+O conteúdo fica num arquivo só, `src/content/portfolio.json`, e muda por um **painel** que roda apenas na máquina do dono, nunca no site publicado. Publicar é fazer commit, `git push` e PR.
+
+## Stack
+
+| Parte | Ferramenta |
+|---|---|
+| Site | Vite, React 18 e TypeScript |
+| Estilo | Tailwind CSS v4, com os tokens da marca em `src/styles/tokens.css` |
+| Conteúdo | `src/content/portfolio.json`, validado por zod |
+| Formulário de contato | EmailJS (as chaves ficam só na Vercel) |
+| Testes | Vitest e Testing Library; Playwright (Chromium) para o celular de 390 px e o site publicado |
+| Painel local | Mesmo Vite em `--mode admin`, em contêiner Docker preso a 127.0.0.1 |
+| Hospedagem | Vercel: preview por PR e produção na `main` |
+| CI | GitHub Actions (`.github/workflows/`) |
 
 ## Rodar na máquina
 
@@ -34,13 +51,6 @@ npm run admin
 
 Nos dois casos, abra <http://127.0.0.1:5173/admin>. O painel lê e grava `src/content/portfolio.json` e as imagens em `public/uploads/` por uma API local que só existe nesse modo. Para parar o contêiner, `Ctrl+C` (ou `docker compose down`).
 
-Do painel ao site publicado:
-
-1. `npm run painel` e edite em <http://127.0.0.1:5173/admin>.
-2. Salve: o arquivo muda no repositório (`src/content/portfolio.json` e `public/uploads/`).
-3. `git diff` para revisar, `git checkout -b conteudo-...`, `git commit` e `git push`.
-4. Abra o PR: o CI valida o conteúdo e a Vercel gera o preview; o merge publica. Nada do painel vai para o site publicado: `scripts/verificar-build-vercel.sh` confere no build, e `scripts/verificar-site-publicado.sh` no site no ar ([publicação](docs/publicacao.md)).
-
 ### Comandos (iguais ao CI)
 
 | Para quê | Comando |
@@ -59,6 +69,7 @@ Do painel ao site publicado:
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
 | Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |
+| README completo e ADR dos contatos | `bash scripts/verificar-readme.sh` |
 | Links internos, CLAUDE.md, skills e backlog | `bash scripts/verificar-docs.sh` |
 | PR que muda código precisa mudar teste | `node scripts/exigir-testes-no-pr.mjs --base origin/main` |
 
@@ -70,10 +81,23 @@ npm run lint && npm run typecheck && npm run test:coverage && npm run build && b
 
 O piso de cobertura fica em `vite.config.ts` e só sobe. Um PR que muda `src/` sem mudar teste é recusado pelo CI, a menos que tenha o rótulo `sem-teste-justificado`.
 
+## Publicar
+
+Do painel ao site publicado:
+
+1. `npm run painel` e edite em <http://127.0.0.1:5173/admin>.
+2. Salve: o arquivo muda no repositório (`src/content/portfolio.json` e `public/uploads/`).
+3. `git diff` para revisar, `git checkout -b conteudo-...`, `git commit` e `git push`.
+4. Abra o PR: o CI valida o conteúdo e a Vercel gera o preview, com o link no próprio PR.
+5. O merge na `main` publica. Depois do deploy, o workflow "Site publicado" roda `scripts/verificar-site-publicado.sh` contra a produção.
+
+Nada do painel vai para o site publicado: `scripts/verificar-build-vercel.sh` confere no build, e `scripts/verificar-site-publicado.sh` no site no ar. A configuração da Vercel e o que fazer quando a verificação falha estão em [publicação](docs/publicacao.md).
+
 ## Documentação
 
 - [Produto](docs/produto.md): problema, personas, tarefas, histórias de usuário, glossário e restrições.
 - [Arquitetura](docs/arquitetura.md): como painel, conteúdo, GitHub, Vercel e EmailJS se ligam.
+- [Publicação](docs/publicacao.md): configuração da Vercel, verificação do site no ar e o que fazer quando ela falha.
 - [Decisões (ADRs)](docs/adr/README.md): por que cada escolha foi feita. Decisão nova vira ADR, a partir do [modelo](docs/adr/000-modelo.md).
 - [Backlog](docs/backlog.md): as 25 BLs, por fase, com dependências e caminho crítico.
 - [Uso de IA](docs/uso-de-ia.md): onde a IA ajudou e como o resultado é conferido.
