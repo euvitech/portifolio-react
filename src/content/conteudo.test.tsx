@@ -57,9 +57,9 @@ describe('o site mostra o que vem de useConteudo()', () => {
     renderizar();
     const titulos = () => screen.queryAllByRole('heading', { name: /^Projeto .* Fictício$/ }).map((h) => h.textContent);
     expect(titulos()).toEqual(['Projeto Beta Fictício', 'Projeto Alfa Fictício']);
-    fireEvent.click(screen.getByText('web', { selector: '.work__item' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Web/ }));
     expect(titulos()).toEqual(['Projeto Alfa Fictício']);
-    fireEvent.click(screen.getByText('Todos', { selector: '.work__item' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Todos/ }));
     expect(titulos()).toHaveLength(2);
   });
 

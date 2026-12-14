@@ -8,7 +8,7 @@ import Skills from './components/skills/Skills'
 import Services from './components/services/Services'
 import Qualification from './components/qualification/Qualification'
 import Contact from './components/contact/Contact'
-import Work from './components/work/Work'
+import Projetos from './components/projetos/Projetos'
 
 const App = () => {
     const { secoes } = useConteudo().aparencia;
@@ -27,7 +27,7 @@ const App = () => {
                 {secoes.habilidades && <Skills />}
                 {secoes.servicos && <Services />}
                 {secoes.trajetoria && <Qualification />}
-                {secoes.projetos && <Work />}
+                {secoes.projetos && <Projetos />}
                 {secoes.contato && <Contact />}
             </main>
             <Footer />

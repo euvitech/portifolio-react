@@ -17,7 +17,7 @@ export default defineConfig({
       include: ["src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
       exclude: ["**/*.test.*", "src/test/**", "**/*.d.ts", "src/main.tsx"],
       // Piso medido na BL-04, arredondado para baixo. Só sobe; nunca baixe para fazer o CI passar.
-      thresholds: { statements: 85, branches: 74, functions: 89, lines: 88 },
+      thresholds: { statements: 86, branches: 77, functions: 89, lines: 88 },
     },
   },
 });
