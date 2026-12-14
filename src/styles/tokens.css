@@ -87,6 +87,9 @@
   --spacing-34: 2.125rem;
   --spacing-55: 3.4375rem;
   --spacing-89: 5.5625rem;
+  /* Proporção áurea para capas e fotos (aspect-aurea). */
+  --aspect-aurea: 1.618 / 1;
+
   /* Alvo de toque mínimo no celular (44 px). */
   --spacing-alvo: 2.75rem;
 }
