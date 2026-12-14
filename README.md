@@ -23,12 +23,13 @@ npm run dev
 | Build de produção (`dist/`) | `npm run build` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
+| Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |
 | PR que muda código precisa mudar teste | `node scripts/exigir-testes-no-pr.mjs --base origin/main` |
 
 Antes de abrir o PR, rode tudo de uma vez:
 
 ```bash
-npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash scripts/verificar-gitignore.sh && bash scripts/verificar-produto.sh
+npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash scripts/verificar-gitignore.sh && bash scripts/verificar-produto.sh && bash scripts/verificar-arquitetura.sh
 ```
 
 O piso de cobertura fica em `vite.config.ts` e só sobe. Um PR que muda `src/` sem mudar teste é recusado pelo CI, a menos que tenha o rótulo `sem-teste-justificado`.
@@ -36,6 +37,8 @@ O piso de cobertura fica em `vite.config.ts` e só sobe. Um PR que muda `src/` s
 ## Documentação
 
 - [Produto](docs/produto.md): problema, personas, tarefas, histórias de usuário, glossário e restrições.
+- [Arquitetura](docs/arquitetura.md): como painel, conteúdo, GitHub, Vercel e EmailJS se ligam.
+- [Decisões (ADRs)](docs/adr/README.md): por que cada escolha foi feita. Decisão nova vira ADR, a partir do [modelo](docs/adr/000-modelo.md).
 
 ## Como trabalhamos
 

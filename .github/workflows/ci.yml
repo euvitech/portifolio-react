@@ -42,6 +42,8 @@ jobs:
         run: bash scripts/verificar-gitignore.sh
       - name: Documento de produto completo (BL-05)
         run: bash scripts/verificar-produto.sh
+      - name: Arquitetura e ADRs completos (BL-06)
+        run: bash scripts/verificar-arquitetura.sh
 
   exigir-testes:
     name: Exigir teste no PR
