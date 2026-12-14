@@ -32,7 +32,8 @@ Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 · zod · Vitest + 
 | Tipos | `npm run typecheck` |
 | Testes com piso de cobertura | `npm run test:coverage` |
 | Build de produção (`dist/`) | `npm run build` |
-| Painel fora do build publicado (precisa do `npm ci`) | `bash scripts/verificar-build-vercel.sh` |
+| Painel fora do build publicado e 404.html gerada (precisa do `npm ci`) | `bash scripts/verificar-build-vercel.sh` |
+| Celular de 390 px: sem rolagem lateral, alvos ≥ 44 px (Chromium do Playwright) | `bash scripts/verificar-responsivo.sh` |
 | Contêiner do painel só em 127.0.0.1 (precisa de Docker) | `bash scripts/verificar-container.sh` |
 | Painel local (não roda no CI) | `npm run painel` (Docker) ou `npm run admin`, depois abra `http://127.0.0.1:5173/admin` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
@@ -59,6 +60,7 @@ Erros que já aconteceram neste repositório. Não repita.
 - **Imagem e CV do conteúdo ficam em `public/uploads/`**, citados como `/uploads/...` no JSON. Import de `src/assets/` não funciona para o que o painel edita; `schema.test.ts` falha se o arquivo citado não existir.
 - **Teste de componente usa conteúdo fictício** (`src/test/conteudo-ficticio.ts`) no `ConteudoProvider`. Assim o teste prova que o texto vem do conteúdo, e nada real fica fixo no componente.
 - **O CORS padrão do Vite libera qualquer origem local** e roda antes da API do painel. O `pluginAdmin()` desliga (`server.cors: false`); não religue. A API também confere cabeçalho `X-Portfolio-Admin`, `Host` e `Origin` (`servidor/api-admin.ts`).
+- **`.container` é também um utilitário do Tailwind v4 (`width: 100%`).** Somado às margens laterais do CSS antigo, fazia a página rolar para o lado no celular; `App.css` força `width: auto`. `verificar-responsivo.sh` pega a volta do problema (BL-15).
 - **O painel só pode ser importado atrás de `import.meta.env.MODE === "admin"`** (em `main.tsx`). Import estático de `src/admin/` em qualquer outro lugar leva o painel para `dist/`; `verificar-build-vercel.sh` falha.
 - **`servidor/` roda no Node ao carregar o `vite.config.ts`:** import relativo ali precisa da extensão `.ts`, e o código não pode usar nada do navegador.
 - **`portfolio.json` fica no formato que o painel grava** (`formatarConteudo`: 2 espaços, chaves na ordem do schema). Editou à mão? Mantenha o formato, senão `schema.test.ts` falha e o próximo salvamento vira um diff do arquivo inteiro.

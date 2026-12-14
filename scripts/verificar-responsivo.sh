@@ -16,12 +16,13 @@ limpar() {
 }
 trap limpar EXIT
 
-npx vite build --outDir "$tmp/dist" --emptyOutDir --logLevel error
-npx vite preview --outDir "$tmp/dist" --port "$porta" --strictPort --host 127.0.0.1 >"$tmp/preview.log" 2>&1 &
+node_modules/.bin/vite build --outDir "$tmp/dist" --emptyOutDir --logLevel error
+# Chama o vite direto (sem npx): assim $! é o próprio servidor e o trap consegue pará-lo.
+node_modules/.bin/vite preview --outDir "$tmp/dist" --port "$porta" --strictPort --host 127.0.0.1 >"$tmp/preview.log" 2>&1 &
 pid=$!
 
 for _ in $(seq 1 30); do
-  if curl -fsS -o /dev/null "http://127.0.0.1:$porta/"; then break; fi
+  if curl -fs -o /dev/null "http://127.0.0.1:$porta/"; then break; fi
   sleep 1
 done
 if ! curl -fsS -o /dev/null "http://127.0.0.1:$porta/"; then

@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
 import "./App.css";
-import App from "./App";
+import Raiz from "./Raiz";
 import { aplicarTema, temaGuardado } from "./components/layout/tema";
 
 // Aplica a escolha guardada antes de montar, para não piscar o tema claro.
@@ -20,7 +20,7 @@ if (import.meta.env.MODE === "admin" && window.location.pathname.startsWith("/ad
 } else {
   ReactDOM.createRoot(raiz).render(
     <React.StrictMode>
-      <App />
+      <Raiz caminho={window.location.pathname} />
     </React.StrictMode>,
   );
 }

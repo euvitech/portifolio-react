@@ -32,8 +32,12 @@ jobs:
         run: npm run test:coverage
       - name: Build de produção (dist/)
         run: npm run build
-      - name: Painel fora do build publicado (BL-16)
+      - name: Painel fora do build publicado e 404.html (BL-16, BL-15)
         run: bash scripts/verificar-build-vercel.sh
+      - name: Chromium para a checagem no celular
+        run: npx playwright install --with-deps chromium
+      - name: Celular de 390 px sem rolagem lateral e alvos de 44 px (BL-15)
+        run: bash scripts/verificar-responsivo.sh
 
   repo:
     name: Verificações do repositório

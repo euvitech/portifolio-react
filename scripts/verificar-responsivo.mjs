@@ -5,6 +5,7 @@
 //     (exceção do WCAG 2.5.8);
 //   - a 404 também cabe na tela.
 // Uso: node scripts/verificar-responsivo.mjs <url-base>   (scripts/verificar-responsivo.sh sobe o preview)
+/* global document, getComputedStyle -- as funções passadas a pagina.evaluate rodam no navegador. */
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -23,6 +24,10 @@ const navegador = await chromium.launch(executavel ? { executablePath: executave
 const falhas = [];
 let alvosVistos = 0;
 
+/**
+ * @param {string} caminho
+ * @param {string} tema
+ */
 async function conferir(caminho, tema) {
   const pagina = await navegador.newPage({ viewport: { width: LARGURA, height: 844 }, deviceScaleFactor: 1 });
   await pagina.addInitScript((t) => localStorage.setItem('tema', t), tema);
@@ -41,12 +46,14 @@ async function conferir(caminho, tema) {
   }
 
   const pequenos = await pagina.evaluate((min) => {
+    /** @param {Element} el */
     const visivel = (el) => {
       const r = el.getBoundingClientRect();
       const estilo = getComputedStyle(el);
       return r.width > 0 && r.height > 0 && estilo.visibility !== 'hidden' && !el.closest('[aria-hidden="true"], .sr-only');
     };
     // Link no meio de um parágrafo é exceção do WCAG 2.5.8.
+    /** @param {Element} el */
     const noTexto = (el) => el.tagName === 'A' && el.parentElement?.closest('p') && getComputedStyle(el).display === 'inline';
     const alvos = [...document.querySelectorAll('a[href], button, input, select, textarea, [role="button"]')].filter(
       (el) => visivel(el) && !noTexto(el),
@@ -56,7 +63,7 @@ async function conferir(caminho, tema) {
       pequenos: alvos
         .map((el) => ({ el, r: el.getBoundingClientRect() }))
         .filter(({ r }) => r.width < min - 0.5 || r.height < min - 0.5)
-        .map(({ el, r }) => `${el.getAttribute('aria-label') || el.textContent.trim().slice(0, 30) || el.tagName} (${Math.round(r.width)}×${Math.round(r.height)})`),
+        .map(({ el, r }) => `${el.getAttribute('aria-label') || (el.textContent ?? '').trim().slice(0, 30) || el.tagName} (${Math.round(r.width)}×${Math.round(r.height)})`),
     };
   }, ALVO);
   alvosVistos += pequenos.total;
