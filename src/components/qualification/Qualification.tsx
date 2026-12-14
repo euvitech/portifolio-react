@@ -14,7 +14,7 @@ const Qualification = () => {
     const [aba, setAba] = useState<Aba>("educacao");
 
     return(
-        <section className="qualification section">
+        <section className="qualification section" id="qualification">
             <h2 className="section__title">Minhas Qualificações</h2>
             <span className="section__subtitle">Minha jornada pessoal</span>
 

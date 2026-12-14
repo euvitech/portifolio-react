@@ -33,3 +33,28 @@ describe('tamanho de fonte da raiz', () => {
     for (const corpo of htmls) expect(corpo).not.toMatch(/font-size/);
   });
 });
+
+describe('cascata com o CSS antigo', () => {
+  it('o reset e as regras de elemento do App.css ficam em @layer base, abaixo dos utilitários', () => {
+    const app = ler('src/App.css');
+    const inicio = app.indexOf('@layer base {');
+    expect(inicio, 'App.css sem @layer base').toBeGreaterThanOrEqual(0);
+    // fecha o bloco contando chaves
+    let nivel = 0;
+    let fim = -1;
+    for (let i = app.indexOf('{', inicio); i < app.length; i++) {
+      if (app[i] === '{') nivel++;
+      if (app[i] === '}' && --nivel === 0) {
+        fim = i;
+        break;
+      }
+    }
+    const dentro = app.slice(inicio, fim);
+    const fora = app.slice(0, inicio) + app.slice(fim + 1);
+    for (const seletor of ['*', 'html', 'body', 'button', 'a', 'ul', 'img']) {
+      const regra = new RegExp(`(^|[},])\\s*${seletor.replace('*', '\\*')}\\s*\\{`, 'm');
+      expect(regra.test(dentro), `"${seletor} {" deveria estar em @layer base`).toBe(true);
+      expect(regra.test(fora), `"${seletor} {" fora de @layer base vence os utilitários do Tailwind`).toBe(false);
+    }
+  });
+});
