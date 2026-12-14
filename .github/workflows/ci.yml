@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site (lint, tipos, testes, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Tipos
+        run: npm run typecheck
+      - name: Testes com piso de cobertura
+        run: npm run test:coverage
+      - name: Build de produção (dist/)
+        run: npm run build
+
+  repo:
+    name: Verificações do repositório
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Segredos e build fora do Git (BL-02)
+        run: bash scripts/verificar-gitignore.sh
+
+  exigir-testes:
+    name: Exigir teste no PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: PR que muda código precisa mudar teste (BL-04)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          ROTULOS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: node scripts/exigir-testes-no-pr.mjs --base "origin/$BASE_REF" --rotulos "$ROTULOS"

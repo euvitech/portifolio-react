@@ -11,5 +11,12 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
+      exclude: ["**/*.test.*", "src/test/**", "**/*.d.ts", "src/main.tsx"],
+      // Piso medido na BL-04, arredondado para baixo. Só sobe; nunca baixe para fazer o CI passar.
+      thresholds: { statements: 64, branches: 44, functions: 58, lines: 67 },
+    },
   },
 });
