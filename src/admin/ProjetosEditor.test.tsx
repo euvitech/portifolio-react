@@ -186,7 +186,7 @@ describe('aba Projetos (BL-18)', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Mostrar Projeto Alfa Fictício no site' }));
     const enviado = await salvarE();
     expect(enviado.perfil.nome).toBe('Nome Salvo Pela Aba Perfil');
-    expect(await screen.findByRole('status')).toHaveTextContent('Salvo');
+    expect(await screen.findByText(/^Salvo em src\/content\/portfolio\.json/)).toBeInTheDocument();
     expect(botao('Salvar')).toBeDisabled();
   });
 

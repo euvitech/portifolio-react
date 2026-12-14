@@ -1,27 +1,54 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { Conteudo } from '../content/schema';
 import { lerConteudo } from './api';
 import PerfilEditor from './PerfilEditor';
+import ProjetosEditor from './ProjetosEditor';
 
 /*
- * Painel (BL-16). Lê o conteúdo do disco pela API local e abre a aba Perfil (BL-17).
- * As outras abas (Projetos, Trajetória, Aparência) chegam nas BLs 18 e 19.
+ * Painel (BL-16). Lê o conteúdo do disco pela API local e abre as abas Perfil (BL-17) e
+ * Projetos (BL-18). As abas ficam montadas: trocar de aba não perde o rascunho. Cada aba
+ * salva só a sua parte por cima do que está salvo agora (base).
  */
+
+const ABAS = [
+  { id: 'perfil', rotulo: 'Perfil' },
+  { id: 'projetos', rotulo: 'Projetos' },
+] as const;
+type Aba = (typeof ABAS)[number]['id'];
 
 type Estado = { tipo: 'carregando' } | { tipo: 'pronto'; conteudo: Conteudo } | { tipo: 'erro'; mensagem: string };
 
 export default function Painel() {
   const [estado, setEstado] = useState<Estado>({ tipo: 'carregando' });
+  const [salvo, setSalvo] = useState<Conteudo | null>(null);
+  const [aba, setAba] = useState<Aba>('perfil');
+  const botoes = useRef<Record<string, HTMLButtonElement | null>>({});
+  const prefixo = useId();
 
   useEffect(() => {
     let ativo = true;
     lerConteudo()
-      .then((conteudo) => ativo && setEstado({ tipo: 'pronto', conteudo }))
+      .then((conteudo) => {
+        if (!ativo) return;
+        setEstado({ tipo: 'pronto', conteudo });
+        setSalvo(conteudo);
+      })
       .catch((erro: unknown) => ativo && setEstado({ tipo: 'erro', mensagem: erro instanceof Error ? erro.message : String(erro) }));
     return () => {
       ativo = false;
     };
   }, []);
+
+  // Padrão de abas do ARIA: setas trocam de aba e levam o foco junto.
+  const teclas = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const passo = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!passo) return;
+    e.preventDefault();
+    const atual = ABAS.findIndex((a) => a.id === aba);
+    const proxima = ABAS[(atual + passo + ABAS.length) % ABAS.length].id;
+    setAba(proxima);
+    botoes.current[proxima]?.focus();
+  };
 
   return (
     <div className="min-h-screen bg-fundo font-texto text-corpo text-texto">
@@ -48,12 +75,45 @@ export default function Painel() {
             Carregando o conteúdo…
           </p>
         ) : (
-          <section aria-labelledby="aba-perfil" className="flex flex-col gap-21">
-            <h2 id="aba-perfil" className="font-titulo text-subtitulo">
-              Perfil
-            </h2>
-            <PerfilEditor inicial={estado.conteudo} />
-          </section>
+          <div className="flex flex-col gap-21">
+            <div role="tablist" aria-label="Partes do conteúdo" className="flex gap-8 border-b border-linha">
+              {ABAS.map((a) => (
+                <button
+                  key={a.id}
+                  ref={(el) => {
+                    botoes.current[a.id] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`${prefixo}-aba-${a.id}`}
+                  aria-controls={`${prefixo}-painel-${a.id}`}
+                  aria-selected={aba === a.id}
+                  tabIndex={aba === a.id ? 0 : -1}
+                  onClick={() => setAba(a.id)}
+                  onKeyDown={teclas}
+                  className="-mb-px min-h-alvo border-b-2 border-transparent px-21 font-titulo text-apoio aria-selected:border-destaque aria-selected:text-texto"
+                >
+                  {a.rotulo}
+                </button>
+              ))}
+            </div>
+            <section
+              role="tabpanel"
+              id={`${prefixo}-painel-perfil`}
+              aria-labelledby={`${prefixo}-aba-perfil`}
+              hidden={aba !== 'perfil'}
+            >
+              <PerfilEditor inicial={estado.conteudo} base={salvo ?? undefined} onSalvo={setSalvo} />
+            </section>
+            <section
+              role="tabpanel"
+              id={`${prefixo}-painel-projetos`}
+              aria-labelledby={`${prefixo}-aba-projetos`}
+              hidden={aba !== 'projetos'}
+            >
+              <ProjetosEditor inicial={estado.conteudo} base={salvo ?? undefined} onSalvo={setSalvo} />
+            </section>
+          </div>
         )}
       </main>
     </div>

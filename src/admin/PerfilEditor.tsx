@@ -3,7 +3,7 @@ import type { Conteudo } from '../content/schema';
 import Home from '../components/home/Home';
 import About from '../components/about/About';
 import { enviarArquivo, salvarConteudo } from './api';
-import type { PastaUpload } from './protocolo';
+import { tiposAceitos, type PastaUpload } from './protocolo';
 import PreviaSite from './PreviaSite';
 import { alterado, definir, errosPorCaminho, ler } from './rascunho';
 
@@ -27,12 +27,12 @@ const CAMPOS: Campo[] = [
   { caminho: 'perfil.contatos.instagram.url', rotulo: 'Link do Instagram', tipo: 'url' },
 ];
 
-type Arquivo = { caminho: string; rotulo: string; pasta: PastaUpload; aceita: string };
+type Arquivo = { caminho: string; rotulo: string; pasta: PastaUpload };
 
 const ARQUIVOS: Arquivo[] = [
-  { caminho: 'perfil.foto', rotulo: 'Trocar a foto', pasta: 'perfil', aceita: 'image/png,image/jpeg,image/webp' },
-  { caminho: 'perfil.fotoSobre', rotulo: 'Trocar a foto de Sobre', pasta: 'perfil', aceita: 'image/png,image/jpeg,image/webp' },
-  { caminho: 'perfil.cv', rotulo: 'Trocar o CV (PDF)', pasta: 'cv', aceita: 'application/pdf' },
+  { caminho: 'perfil.foto', rotulo: 'Trocar a foto', pasta: 'perfil' },
+  { caminho: 'perfil.fotoSobre', rotulo: 'Trocar a foto de Sobre', pasta: 'perfil' },
+  { caminho: 'perfil.cv', rotulo: 'Trocar o CV (PDF)', pasta: 'cv' },
 ];
 
 const ORDEM = [...CAMPOS.map((c) => c.caminho), ...ARQUIVOS.map((a) => a.caminho)];
@@ -43,7 +43,14 @@ const rotuloClasse = 'font-titulo text-nota uppercase tracking-wider text-apoio'
 const campoClasse =
   'w-full rounded-md border border-borda-campo bg-superficie px-13 py-8 text-corpo text-texto aria-[invalid=true]:border-erro';
 
-export default function PerfilEditor({ inicial, onSalvo }: { inicial: Conteudo; onSalvo?: (c: Conteudo) => void }) {
+type Props = {
+  inicial: Conteudo;
+  /** O que está salvo agora, se outra aba salvou depois de abrir esta. Esta aba salva só o perfil por cima. */
+  base?: Conteudo;
+  onSalvo?: (c: Conteudo) => void;
+};
+
+export default function PerfilEditor({ inicial, base, onSalvo }: Props) {
   const [salvo, setSalvo] = useState(inicial);
   const [rascunho, setRascunho] = useState(inicial);
   const [tocados, setTocados] = useState<Set<string>>(new Set());
@@ -96,13 +103,15 @@ export default function PerfilEditor({ inicial, onSalvo }: { inicial: Conteudo; 
       return;
     }
     setEstado({ tipo: 'salvando' });
+    const novo = { ...(base ?? salvo), perfil: rascunho.perfil };
     try {
-      await salvarConteudo(rascunho);
-      setSalvo(rascunho);
+      await salvarConteudo(novo);
+      setSalvo(novo);
+      setRascunho(novo);
       setTocados(new Set());
       setTentouSalvar(false);
       setEstado({ tipo: 'salvo' });
-      onSalvo?.(rascunho);
+      onSalvo?.(novo);
     } catch (erro) {
       setEstado({ tipo: 'erro', mensagem: erro instanceof Error ? erro.message : String(erro) });
     }
@@ -178,7 +187,7 @@ export default function PerfilEditor({ inicial, onSalvo }: { inicial: Conteudo; 
               <input
                 id={idCampo}
                 type="file"
-                accept={arquivo.aceita}
+                accept={tiposAceitos(arquivo.pasta)}
                 disabled={enviando !== null}
                 aria-invalid={erro ? 'true' : undefined}
                 aria-describedby={erro ? `${idCampo}-erro` : undefined}

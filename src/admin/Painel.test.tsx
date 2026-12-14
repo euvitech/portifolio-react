@@ -79,8 +79,8 @@ describe('Painel', () => {
     );
     vi.stubGlobal('fetch', fetch);
     render(<Painel />);
-    const projetos = within(await screen.findByRole('tabpanel', { name: 'Projetos', hidden: true }));
-    fireEvent.click(screen.getByRole('tab', { name: 'Projetos' }));
+    fireEvent.click(await screen.findByRole('tab', { name: 'Projetos' }));
+    const projetos = within(screen.getByRole('tabpanel', { name: 'Projetos' }));
     fireEvent.click(projetos.getByRole('checkbox', { name: 'Mostrar Projeto Alfa Fictício no site' }));
     fireEvent.click(projetos.getByRole('button', { name: 'Salvar' }));
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));

@@ -3,7 +3,15 @@ import { open, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import { formatarConteudo, validarConteudo } from '../src/content/schema.ts';
-import { CABECALHO_ADMIN, PASTAS_UPLOAD, ROTA_CONTEUDO, ROTA_UPLOAD, type PastaUpload } from '../src/admin/protocolo.ts';
+import {
+  CABECALHO_ADMIN,
+  LIMITE_UPLOAD,
+  PASTAS_UPLOAD,
+  ROTA_CONTEUDO,
+  ROTA_UPLOAD,
+  mensagemTipo,
+  type PastaUpload,
+} from '../src/admin/protocolo.ts';
 
 export { CABECALHO_ADMIN };
 
@@ -33,11 +41,6 @@ export interface OpcoesApi {
 type Tipo = 'png' | 'jpg' | 'webp' | 'pdf';
 
 const ACEITOS: Record<PastaUpload, Tipo[]> = { perfil: ['png', 'jpg', 'webp'], projetos: ['png', 'jpg', 'webp'], cv: ['pdf'] };
-const MENSAGEM_TIPO: Record<PastaUpload, string> = {
-  perfil: 'envie uma imagem PNG, JPG ou WebP',
-  projetos: 'envie uma imagem PNG, JPG ou WebP',
-  cv: 'envie o CV em PDF',
-};
 
 const HOST_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d{1,5})?$/;
 
@@ -153,7 +156,7 @@ async function gravarSemSobrescrever(pasta: string, base: string, extensao: stri
   throw new ErroHttp(409, 'já existem arquivos demais com esse nome');
 }
 
-export function criarApiAdmin({ raiz, limiteJson = 1024 * 1024, limiteUpload = 8 * 1024 * 1024 }: OpcoesApi): Middleware {
+export function criarApiAdmin({ raiz, limiteJson = 1024 * 1024, limiteUpload = LIMITE_UPLOAD }: OpcoesApi): Middleware {
   const arquivoConteudo = path.join(raiz, 'src', 'content', 'portfolio.json');
   const pastaUploads = path.join(raiz, 'public', 'uploads');
 
@@ -187,7 +190,7 @@ export function criarApiAdmin({ raiz, limiteJson = 1024 * 1024, limiteUpload = 8
     const bytes = await lerCorpo(req, limiteUpload);
     if (bytes.length === 0) throw new ErroHttp(400, 'o arquivo está vazio');
     const tipo = tipoDoArquivo(bytes);
-    if (!tipo || !ACEITOS[destino].includes(tipo)) throw new ErroHttp(415, MENSAGEM_TIPO[destino]);
+    if (!tipo || !ACEITOS[destino].includes(tipo)) throw new ErroHttp(415, mensagemTipo(destino));
     const nome = await gravarSemSobrescrever(path.join(pastaUploads, destino), nomeSeguro(url.searchParams.get('nome') ?? ''), tipo, bytes);
     responder(res, 201, { caminho: `/uploads/${destino}/${nome}` });
   }
