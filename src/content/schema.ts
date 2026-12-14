@@ -107,6 +107,11 @@ export type ResultadoValidacao =
   | { ok: true; erros: []; conteudo: Conteudo }
   | { ok: false; erros: string[]; conteudo?: undefined };
 
+/** Texto do portfolio.json como o painel grava: 2 espaços e quebra de linha no fim. */
+export function formatarConteudo(conteudo: Conteudo): string {
+  return `${JSON.stringify(conteudo, null, 2)}\n`;
+}
+
 /** Valida qualquer valor e devolve as mensagens como "caminho.do.campo: motivo". */
 export function validarConteudo(dados: unknown): ResultadoValidacao {
   const resultado = conteudoSchema.safeParse(dados);

@@ -16,6 +16,11 @@ export default tseslint.config(
     },
   },
   {
+    // API local do painel (BL-16): roda no Node, dentro do servidor do Vite.
+    files: ["servidor/**/*.ts"],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ["scripts/**/*.{js,mjs}", "*.config.{js,ts}"],
     extends: [js.configs.recommended],
     languageOptions: { ecmaVersion: 2022, globals: globals.node },

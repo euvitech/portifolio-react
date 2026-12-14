@@ -3,11 +3,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { validarConteudo } from './schema';
+import { formatarConteudo, validarConteudo } from './schema';
 import { conteudoFicticio } from '../test/conteudo-ficticio';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const doRepositorio = JSON.parse(readFileSync(join(raiz, 'src/content/portfolio.json'), 'utf8'));
+const textoDoRepositorio = readFileSync(join(raiz, 'src/content/portfolio.json'), 'utf8');
+const doRepositorio = JSON.parse(textoDoRepositorio);
 
 /** Copia o conteúdo fictício e aplica uma alteração, para cada caso inválido. */
 const com = (alterar: (c: typeof conteudoFicticio) => void) => {
@@ -21,6 +22,12 @@ describe('portfolio.json do repositório', () => {
     const resultado = validarConteudo(doRepositorio);
     expect(resultado.erros).toEqual([]);
     expect(resultado.ok).toBe(true);
+  });
+
+  it('está no formato que o painel grava, para o diff de cada salvamento mostrar só o que mudou', () => {
+    const resultado = validarConteudo(doRepositorio);
+    if (!resultado.ok) throw new Error(resultado.erros.join('\n'));
+    expect(textoDoRepositorio).toBe(formatarConteudo(resultado.conteudo));
   });
 
   it('todo arquivo local citado (foto, CV, capas) existe em public/', () => {

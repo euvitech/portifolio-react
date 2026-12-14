@@ -32,6 +32,8 @@ jobs:
         run: npm run test:coverage
       - name: Build de produção (dist/)
         run: npm run build
+      - name: Painel fora do build publicado (BL-16)
+        run: bash scripts/verificar-build-vercel.sh
 
   repo:
     name: Verificações do repositório

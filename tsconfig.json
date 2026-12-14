@@ -28,6 +28,7 @@
   },
   "include": [
     "src",
+    "servidor",
     "scripts",
     "vite.config.ts"
   ]

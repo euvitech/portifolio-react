@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // exigir-testes-no-pr.mjs (BL-04)
 //
-// Falha se o PR muda código do site (src/**/*.ts(x), fora de testes) sem mudar nenhum teste.
+// Falha se o PR muda código (src/**/*.ts(x) e servidor/**/*.ts, fora de testes) sem mudar nenhum teste.
 // Olha o PR inteiro: tudo desde que a branch saiu da base.
 //
 // Exceção: rótulo `sem-teste-justificado`, para mudança que não altera comportamento
@@ -16,7 +16,7 @@ import { pathToFileURL } from "node:url";
 export const ROTULO_EXCECAO = "sem-teste-justificado";
 
 const TESTE = [/\.test\.(ts|tsx|mjs|js)$/, /^src\/test\//];
-const CODIGO = [/^src\/.+\.(ts|tsx)$/];
+const CODIGO = [/^src\/.+\.(ts|tsx)$/, /^servidor\/.+\.ts$/];
 const IGNORADOS = [/\.d\.ts$/];
 
 /** @param {string} caminho */
