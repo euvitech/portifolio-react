@@ -40,6 +40,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Segredos e build fora do Git (BL-02)
         run: bash scripts/verificar-gitignore.sh
+      - name: Documento de produto completo (BL-05)
+        run: bash scripts/verificar-produto.sh
 
   exigir-testes:
     name: Exigir teste no PR
