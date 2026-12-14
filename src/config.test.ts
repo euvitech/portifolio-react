@@ -29,3 +29,16 @@ describe("configuração do Vite (BL-01)", () => {
     expect(JSON.parse(ler("vercel.json"))).toMatchObject({ framework: "vite", outputDirectory: "dist" });
   });
 });
+
+describe("vercel.json (BL-22)", () => {
+  const vercel = JSON.parse(ler("vercel.json"));
+
+  it("constrói com o Vite e publica dist/", () => {
+    expect(vercel).toMatchObject({ framework: "vite", buildCommand: "npm run build", outputDirectory: "dist" });
+  });
+
+  it("não reescreve endereço nenhum para o index.html: o que não existe recebe 404.html com status 404", () => {
+    // Um rewrite "/(.*)" -> "/index.html" faria /admin e /api/admin/* responderem 200.
+    for (const chave of ["rewrites", "routes", "redirects"]) expect(vercel, chave).not.toHaveProperty(chave);
+  });
+});
