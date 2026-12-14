@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "admin": "vite --mode admin --host 127.0.0.1 --strictPort",
+    "painel": "docker compose up --build",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

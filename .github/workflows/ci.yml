@@ -49,6 +49,14 @@ jobs:
       - name: Links internos, CLAUDE.md, skills e backlog (BL-07)
         run: bash scripts/verificar-docs.sh
 
+  conteiner:
+    name: Contêiner do painel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Painel em contêiner só em 127.0.0.1, sem root e sem segredo (BL-21)
+        run: bash scripts/verificar-container.sh
+
   exigir-testes:
     name: Exigir teste no PR
     if: github.event_name == 'pull_request'

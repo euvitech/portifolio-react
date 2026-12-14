@@ -14,23 +14,46 @@ npm run dev
 
 ### Painel (só na sua máquina)
 
+Com Docker (recomendado: fixa a versão do Node e deixa a porta só em 127.0.0.1):
+
+```bash
+npm run painel
+```
+
+No Linux, rode com o seu usuário, para o contêiner conseguir gravar nas pastas do repositório:
+
+```bash
+PORTFOLIO_UID=$(id -u) PORTFOLIO_GID=$(id -g) npm run painel
+```
+
+Sem Docker, direto no Node:
+
 ```bash
 npm run admin
 ```
 
-Abra <http://127.0.0.1:5173/admin>. O painel lê e grava `src/content/portfolio.json` e as imagens em `public/uploads/` por uma API local que só existe nesse modo. Para publicar, revise o `git diff`, faça o commit numa branch, dê `git push` e abra o PR. Nada do painel vai para o site publicado: `scripts/verificar-build-vercel.sh` confere.
+Nos dois casos, abra <http://127.0.0.1:5173/admin>. O painel lê e grava `src/content/portfolio.json` e as imagens em `public/uploads/` por uma API local que só existe nesse modo. Para parar o contêiner, `Ctrl+C` (ou `docker compose down`).
+
+Do painel ao site publicado:
+
+1. `npm run painel` e edite em <http://127.0.0.1:5173/admin>.
+2. Salve: o arquivo muda no repositório (`src/content/portfolio.json` e `public/uploads/`).
+3. `git diff` para revisar, `git checkout -b conteudo-...`, `git commit` e `git push`.
+4. Abra o PR: o CI valida o conteúdo e a Vercel gera o preview; o merge publica. Nada do painel vai para o site publicado: `scripts/verificar-build-vercel.sh` confere.
 
 ### Comandos (iguais ao CI)
 
 | Para quê | Comando |
 |---|---|
 | Servidor de desenvolvimento | `npm run dev` |
-| Painel local em `/admin` (modo admin) | `npm run admin` |
+| Painel em contêiner, em `/admin` | `npm run painel` |
+| Painel sem Docker, em `/admin` | `npm run admin` |
 | Lint | `npm run lint` |
 | Tipos | `npm run typecheck` |
 | Testes com piso de cobertura | `npm run test:coverage` |
 | Build de produção (`dist/`) | `npm run build` |
 | Painel fora do build publicado | `bash scripts/verificar-build-vercel.sh` |
+| Contêiner do painel só em 127.0.0.1 (precisa de Docker) | `bash scripts/verificar-container.sh` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
 | Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |
