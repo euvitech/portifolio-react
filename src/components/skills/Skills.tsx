@@ -1,4 +1,3 @@
-import React from "react"
 import "./skills.css"
 import Frontend from "./Frontend"
 import Backend from "./Backend"

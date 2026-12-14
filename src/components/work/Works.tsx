@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { projectsData } from "./Data";
+import { useEffect, useState, type MouseEvent } from "react";
+import { projectsData, type Projeto } from "./Data";
 import { projectsNav } from "./Data";
 import WorkItems from './WorkItems'
 
 const Works = () => {
     const[item, setItem] = useState({ name: 'Todos' });
-    const[projects, setProjects] = useState([]);
+    const[projects, setProjects] = useState<Projeto[]>([]);
     const[active, setActive] = useState(0);
 
     useEffect(() => {
@@ -19,8 +19,8 @@ const Works = () => {
         }
     }, [item])
 
-    const handleClick = (e, index) => {
-        setItem({name: e.target.textContent})
+    const handleClick = (e: MouseEvent<HTMLSpanElement>, index: number) => {
+        setItem({name: e.currentTarget.textContent ?? ""})
         setActive(index)
     }
     return(
@@ -35,7 +35,7 @@ const Works = () => {
                         </span>
                     )
                 })}
-            </div>,
+            </div>
 
             <div className="work__container container grid">
               {projects.map((item) => {

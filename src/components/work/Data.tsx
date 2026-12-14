@@ -4,7 +4,15 @@ import Work3 from "../../assets/work3.jpg"
 import Work4 from "../../assets/work4.jpg"
 
 
-export const projectsData = [
+export type Projeto = {
+    id: number;
+    image: string;
+    title: string;
+    category: string;
+    link: string;
+};
+
+export const projectsData: Projeto[] = [
     {
         id: 1,
         image: Work1,

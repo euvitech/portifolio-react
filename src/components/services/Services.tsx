@@ -1,11 +1,10 @@
-import React from "react";
 import { useState } from "react";
 import "./services.css";
 
 const Services = () => {
     const [ToggleState, setToggleState] = useState(0)
 
-    const toggleTab = (index) => {
+    const toggleTab = (index: number) => {
         setToggleState(index)
     }
     
