@@ -76,6 +76,12 @@ describe('tokens da marca', () => {
     expect(escuro).toEqual(claro);
   });
 
+  it('o Vite processa o CSS com o plugin do Tailwind', () => {
+    const config = ler('vite.config.ts');
+    expect(config).toMatch(/import tailwindcss from ["']@tailwindcss\/vite["']/);
+    expect(config).toMatch(/plugins:\s*\[[^\]]*tailwindcss\(\)/);
+  });
+
   it('o tema claro é o padrão do <html>', () => {
     expect(ler('index.html')).toMatch(/<html[^>]*\bdata-tema="claro"/);
   });

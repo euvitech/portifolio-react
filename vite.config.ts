@@ -1,9 +1,10 @@
 /// <reference types="vitest/config" />
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   // O EmailJS já está configurado na Vercel com variáveis REACT_APP_ (herança do CRA).
   envPrefix: ["VITE_", "REACT_APP_"],
   // O CV em PDF é importado como arquivo estático.

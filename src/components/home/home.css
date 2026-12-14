@@ -29,6 +29,18 @@
     margin-bottom: var(--mb-0-25);
 }
 
+.home__hand-luz {
+    fill: var(--tema-destaque);
+}
+
+.home__hand-sombra {
+    fill: color-mix(in srgb, var(--tema-destaque) 70%, var(--tema-texto));
+}
+
+.home__hand-brilho {
+    fill: var(--tema-superficie);
+}
+
 .home__hand {
     width: 45px;
     height: 45px;
@@ -63,7 +75,7 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    box-shadow: inset 0 0 0 9px rgb(255 255 255 / 10%);
+    box-shadow: inset 0 0 0 9px color-mix(in srgb, var(--tema-superficie) 10%, transparent);
     order: 1;
     justify-self: center;
     width: 300px;
@@ -148,7 +160,7 @@
     .home__img {
         width: 250px;
         height: 250px;
-        box-shadow: inset 0 0 0 8px rgb(255 255 255 / 10%);
+        box-shadow: inset 0 0 0 8px color-mix(in srgb, var(--tema-superficie) 10%, transparent);
     }
 
     .home__scroll {
@@ -187,7 +199,7 @@
     }
 
     .home__img {
-        box-shadow: inset 0 0 0 6px rgb(255 255 255 / 10%);
+        box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--tema-superficie) 10%, transparent);
         width: 200px;
         height: 200px;
     }
