@@ -12,13 +12,25 @@ cp .env.example .env.local   # preencha as chaves do EmailJS (opcional)
 npm run dev
 ```
 
+### Comandos (iguais ao CI)
+
 | Para quê | Comando |
 |---|---|
 | Servidor de desenvolvimento | `npm run dev` |
-| Testes | `npm test` |
+| Lint | `npm run lint` |
 | Tipos | `npm run typecheck` |
+| Testes com piso de cobertura | `npm run test:coverage` |
 | Build de produção (`dist/`) | `npm run build` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
+| PR que muda código precisa mudar teste | `node scripts/exigir-testes-no-pr.mjs --base origin/main` |
+
+Antes de abrir o PR, rode tudo de uma vez:
+
+```bash
+npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash scripts/verificar-gitignore.sh
+```
+
+O piso de cobertura fica em `vite.config.ts` e só sobe. Um PR que muda `src/` sem mudar teste é recusado pelo CI, a menos que tenha o rótulo `sem-teste-justificado`.
 
 ## Como trabalhamos
 
