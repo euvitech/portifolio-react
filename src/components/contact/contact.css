@@ -145,3 +145,29 @@
 @media screen and (max-width: 350px) {
 
 }
+/* BL-14: erro em texto logo abaixo do campo, na folga entre os campos (--mb-2). */
+.contact__form-erro {
+    position: absolute;
+    top: calc(100% + 0.3rem);
+    left: 0;
+    font-size: var(--smaller-font-size);
+    color: var(--tema-erro);
+}
+
+.contact__form-input[aria-invalid="true"] {
+    border-color: var(--tema-erro);
+}
+
+/* Avisos do formulário (indisponível, enviada, erro). */
+.contact__aviso {
+    margin-bottom: var(--mb-2);
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--tema-linha);
+    border-radius: 0.5rem;
+    color: var(--tema-texto);
+}
+
+.contact__aviso--erro {
+    border-color: var(--tema-erro);
+    color: var(--tema-erro);
+}
