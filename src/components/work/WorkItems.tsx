@@ -1,12 +1,12 @@
-import type { Projeto } from "./Data";
+import type { Projeto } from "../../content/schema";
 
 const WorkItems = ({ item }: { item: Projeto }) => {
     return (
-        <div className="work__card" key={item.id}>
-            <img src={item.image} alt="" className="Work__image"/>
-            <h3 className="work__title">{item.title}</h3>
+        <div className="work__card">
+            <img src={item.capa} alt={`Capa do projeto ${item.titulo}`} className="Work__image"/>
+            <h3 className="work__title">{item.titulo}</h3>
             <a href={item.link} className="work__button">
-                código fonte <i className="bx bx-right-arrow-alt work__button-icon"></i>
+                código fonte <i className="bx bx-right-arrow-alt work__button-icon" aria-hidden="true"></i>
             </a>
         </div>
     )

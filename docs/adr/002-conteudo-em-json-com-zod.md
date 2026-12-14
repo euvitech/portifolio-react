@@ -1,6 +1,6 @@
 # ADR-002 — Conteúdo em `portfolio.json` validado por zod
 
-**Status:** Aceita (implementação na BL-09)
+**Status:** Aceita (implementada na BL-09)
 **Data:** 14/12/2026
 **BL:** BL-09
 

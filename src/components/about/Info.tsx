@@ -1,26 +1,21 @@
+import { useConteudo } from "../../content/conteudo";
+
+// Ícones na ordem dos números do conteúdo; repetem se houver mais números.
+const ICONES = ["bx bx-award", "bx bxs-coin-stack", "bx bxs-castle"];
 
 const Info = () => {
-    return(
+    const { numeros } = useConteudo();
+    return (
         <div className="about__info grid">
-            <div className="about__box">
-                <i className="bx bx-award about__icon" ></i>
-                <h3 className="about__title">experiência</h3>
-                <span className="about__subtitle">3 Anos de trabalho</span>
-            </div>
-
-            <div className="about__box">
-                <i className='bx bxs-coin-stack about__icon'></i>
-                <h3 className="about__title">Projetos</h3>
-                <span className="about__subtitle">+ 5</span>
-            </div>
-
-            <div className="about__box">
-                <i className='bx bxs-castle about__icon'></i>
-                <h3 className="about__title">Completados</h3>
-                <span className="about__subtitle">3 + Projetos</span>
-            </div>
+            {numeros.map((numero, i) => (
+                <div className="about__box" key={numero.titulo}>
+                    <i className={`${ICONES[i % ICONES.length]} about__icon`} aria-hidden="true"></i>
+                    <h3 className="about__title">{numero.titulo}</h3>
+                    <span className="about__subtitle">{numero.valor}</span>
+                </div>
+            ))}
         </div>
-    )
-}
+    );
+};
 
-export default Info
+export default Info;

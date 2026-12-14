@@ -5,7 +5,7 @@ Cada decisão relevante tem um arquivo com contexto, decisão, alternativas e co
 | ADR | Decisão | Status |
 |---|---|---|
 | [001](001-vite-react-typescript.md) | Vite + React + TypeScript + Tailwind v4 + Vitest | Aceita |
-| [002](002-conteudo-em-json-com-zod.md) | Conteúdo em `src/content/portfolio.json` validado por zod | Aceita (BL-09) |
+| [002](002-conteudo-em-json-com-zod.md) | Conteúdo em `src/content/portfolio.json` validado por zod | Aceita |
 | [003](003-painel-local-em-conteiner.md) | Painel privado só local, em contêiner ligado a 127.0.0.1 | Aceita (BLs 16 e 21) |
 | [004](004-publicacao-por-git-push.md) | Publicação por `git push` manual, sem token no contêiner | Aceita |
 | [005](005-hospedagem-na-vercel.md) | Hospedagem na Vercel | Aceita |

@@ -154,6 +154,10 @@ img {
   margin-left: var(--mb-0-5);
 }
 
+.button__icon-traco {
+  fill: var(--container-color);
+}
+
 .button--flex {
   display: inline-flex;
   align-items: center;

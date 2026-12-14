@@ -1,12 +1,17 @@
 import { useState } from "react";
 import "./qualification.css"
+import { useConteudo } from "../../content/conteudo";
+
+type Aba = "educacao" | "trabalho";
+
+const ABAS: { id: Aba; rotulo: string; icone: string }[] = [
+    { id: "educacao", rotulo: "Educação", icone: "uil uil-graduation-cap" },
+    { id: "trabalho", rotulo: "Experiência", icone: "uil uil-briefcase-alt" },
+];
 
 const Qualification = () => {
-    const [ToggleState, setToggleState] = useState(0)
-
-    const toggleTab = (index: number) => {
-        setToggleState(index)
-    }
+    const { experiencias } = useConteudo();
+    const [aba, setAba] = useState<Aba>("educacao");
 
     return(
         <section className="qualification section">
@@ -15,112 +20,56 @@ const Qualification = () => {
 
             <div className="qualification__container container">
                 <div className="qualification__tabs">
-                    <div className={
-                        ToggleState === 1 
-                        ? "qualification__button qualification__active button--flex" 
-                        : "qualification__button button--flex"
-                        }
-                        onClick={() => toggleTab(1)}
-                    >
-                        <i className="uil uil-graduation-cap qualification__icon"></i>
-                        Educação
-                    </div>
-
-                    <div className={
-                        ToggleState === 2 
-                        ? "qualification__button qualification__active button--flex" 
-                        : "qualification__button button--flex"
-                        }
-                        onClick={() => toggleTab(2)}
-                    >
-                        <i className="uil uil-briefcase-alt qualification__icon"></i>
-                        Experience
-                    </div>
+                    {ABAS.map((a) => (
+                        <div
+                            key={a.id}
+                            className={aba === a.id ? "qualification__button qualification__active button--flex" : "qualification__button button--flex"}
+                            onClick={() => setAba(a.id)}
+                        >
+                            <i className={`${a.icone} qualification__icon`} aria-hidden="true"></i>
+                            {a.rotulo}
+                        </div>
+                    ))}
                 </div>
 
                 <div className="qualification__sections">
-                    <div className={
-                        ToggleState === 1
-                            ? "qualification__content qualification__content-active" 
-                            : "qualification__content "
-                        }
-                    >
-                        <div className="qualification__data">
-                            <div>
-                                <h3 className="qualification__title">Desenvolvedor Front-End</h3>
-                                <span className="qualification__subtitle">
-                                    UnderShip
-                                </span>
-                                <div className="qualification__calendar">
-                                    <i className="uil uil-calendar-alt"></i>
-                                    10/2021 - 08/2022
-                                </div>
-                            </div>
-                            <div>
-                                <span className="qualification__rounder"></span>
-                                <span className="qualification__line"></span>
-                            </div>
+                    {ABAS.map((a) => (
+                        <div
+                            key={a.id}
+                            className={aba === a.id ? "qualification__content qualification__content-active" : "qualification__content"}
+                        >
+                            {experiencias
+                                .filter((e) => e.tipo === a.id)
+                                .map((e, i) => {
+                                    const dados = (
+                                        <div>
+                                            <h3 className="qualification__title">{e.cargo}</h3>
+                                            <span className="qualification__subtitle">{e.instituicao}</span>
+                                            <div className="qualification__calendar">
+                                                <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                                                {e.periodo}
+                                            </div>
+                                        </div>
+                                    );
+                                    const linha = (
+                                        <div>
+                                            <span className="qualification__rounder"></span>
+                                            <span className="qualification__line"></span>
+                                        </div>
+                                    );
+                                    // Linha do tempo em zigue-zague: pares à esquerda, ímpares à direita.
+                                    return (
+                                        <div className="qualification__data" key={`${e.cargo}-${e.periodo}`}>
+                                            {i % 2 === 0 ? (
+                                                <>{dados}{linha}</>
+                                            ) : (
+                                                <><div></div>{linha}{dados}</>
+                                            )}
+                                        </div>
+                                    );
+                                })}
                         </div>
-
-                        <div className="qualification__data">
-                                <div></div>
-                                <div>
-                                    <span className="qualification__rounder"></span>
-                                    <span className="qualification__line"></span>
-                                </div>   
-                                <div>
-                                    <h3 className="qualification__title">Software</h3>
-                                    <span className="qualification__subtitle">
-                                        IESB - Faculdade
-                                    </span>
-                                    <div className="qualification__calendar">
-                                        <i className="uil uil-calendar-alt"></i>
-                                        2022 - Atual
-                                    </div>
-                                </div>                     
-                        </div>
-                    </div>
-
-                    <div className={
-                        ToggleState === 2
-                            ? "qualification__content qualification__content-active" 
-                            : "qualification__content "
-                        }>
-                        <div className="qualification__data">
-                            <div>
-                                <h3 className="qualification__title">Front-End</h3>
-                                <span className="qualification__subtitle">
-                                    UnderShip
-                                </span>
-                                <div className="qualification__calendar">
-                                    <i className="uil uil-calendar-alt"></i>
-                                    10/2021 - 08/2022
-                                </div>
-                            </div>
-                            <div>
-                                <span className="qualification__rounder"></span>
-                                <span className="qualification__line"></span>
-                            </div>
-                        </div>
-
-                        <div className="qualification__data">
-                                <div></div>
-                                <div>
-                                    <span className="qualification__rounder"></span>
-                                    <span className="qualification__line"></span>
-                                </div>   
-                                <div>
-                                    <h3 className="qualification__title">Software</h3>
-                                    <span className="qualification__subtitle">
-                                        IESB - Faculdade
-                                    </span>
-                                    <div className="qualification__calendar">
-                                        <i className="uil uil-calendar-alt"></i>
-                                        2022 - Atual
-                                    </div>
-                                </div>                     
-                        </div>
-                    </div>
+                    ))}
                 </div>
             </div>
         </section>
@@ -128,9 +77,3 @@ const Qualification = () => {
 }
 
 export default Qualification
-
-// className={
-//     ToggleState === 2
-//         ? "qualification__content qualification__content-active" 
-//         : "qualification__content"
-//     }

@@ -5,7 +5,7 @@
 ## O que é
 Site pessoal de portfólio do Vinicius P. (@euvitech), com dois temas (claro para RH e entrevistadores, escuro como padrão da marca) e, a partir da BL-16, um painel que roda só na máquina do dono para editar o conteúdo sem mexer em código. Ver [`docs/produto.md`](docs/produto.md).
 
-Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 (BL-08) · zod (BL-09) · Vitest + Testing Library · ESLint · Vercel. Decisões: [`docs/adr/`](docs/adr/README.md).
+Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 · zod · Vitest + Testing Library · ESLint · Vercel. Decisões: [`docs/adr/`](docs/adr/README.md).
 
 ## Regras que não se quebram
 1. **O repositório é público.** Nada de `.env`, chave, token, senha ou dado de terceiros no Git. Valores ficam em `.env.local` e nas variáveis da Vercel; o `.env.example` só tem nomes. Os contatos mostrados no site são públicos por escolha do dono. Nada de outros repositórios privados entra aqui.
@@ -52,6 +52,8 @@ Erros que já aconteceram neste repositório. Não repita.
 - **Tailwind v4 só funciona com o plugin no `vite.config.ts`** (`tailwindcss()`); sem ele o `@theme` vai cru para o CSS e as fontes caem no padrão do navegador, sem erro no build. `tokens.test.ts` confere.
 - **Tokens que o CSS antigo usa direto** (`--font-*`, `--text-*`, `--spacing-*`) ficam em `@theme static`: sem `static`, o Tailwind só emite a variável se algum utilitário a usar.
 - **Sem preflight até a BL-10:** o reset do Tailwind mudaria o layout antigo; o `src/index.css` importa só `theme` e `utilities`.
+- **Imagem e CV do conteúdo ficam em `public/uploads/`**, citados como `/uploads/...` no JSON. Import de `src/assets/` não funciona para o que o painel edita; `schema.test.ts` falha se o arquivo citado não existir.
+- **Teste de componente usa conteúdo fictício** (`src/test/conteudo-ficticio.ts`) no `ConteudoProvider`. Assim o teste prova que o texto vem do conteúdo, e nada real fica fixo no componente.
 - **Fixture de segredo nunca é literal**, nem a falsa: gere em tempo de execução, senão o GitGuardian acusa.
 
 ## Onde está cada coisa
@@ -64,7 +66,8 @@ Erros que já aconteceram neste repositório. Não repita.
 | Uso de IA no projeto | [`docs/uso-de-ia.md`](docs/uso-de-ia.md) |
 | Skills do Claude Code | `.claude/skills/` (`tdd`, `criar-codigo`, `revisar-codigo`, `testes-ci`, `brainstorm`) |
 | Seções do site | `src/components/` |
-| Conteúdo e schema | `src/content/` (BL-09) |
+| Conteúdo, schema e `useConteudo()` | [`src/content/portfolio.json`](src/content/portfolio.json), [`schema.ts`](src/content/schema.ts), [`conteudo.tsx`](src/content/conteudo.tsx) |
+| Fotos, capas e CV | `public/uploads/` (o conteúdo aponta para `/uploads/...`) |
 | Tokens da marca (cores dos temas, fontes, escala, espaçamento, grade áurea) | [`src/styles/tokens.css`](src/styles/tokens.css) |
 | Verificações e regras do CI | `scripts/`, `.github/workflows/ci.yml` |
 | Modelos de issue e PR | `.github/` |

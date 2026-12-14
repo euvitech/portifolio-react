@@ -24,7 +24,10 @@ describe('o site mostra o que vem de useConteudo()', () => {
     expect(screen.getByText('Bio curta fictícia para o início.')).toBeInTheDocument();
     expect(screen.getByText('Texto fictício da seção sobre.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /download cv/i })).toHaveAttribute('href', '/uploads/cv/cv-ficticio.pdf');
-    expect(screen.getByRole('img', { name: /Fulana de Tal/ })).toHaveAttribute('src', '/uploads/perfil/sobre-ficticia.png');
+    expect(screen.getByRole('img', { name: 'Foto de Fulana de Tal' })).toHaveAttribute('src', '/uploads/perfil/sobre-ficticia.png');
+    expect(screen.getByRole('img', { name: 'Foto de perfil de Fulana de Tal' }).style.backgroundImage).toContain(
+      '/uploads/perfil/foto-ficticia.png',
+    );
   });
 
   it('nada do conteúdo real fica fixo nos componentes', () => {

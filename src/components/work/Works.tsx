@@ -1,51 +1,43 @@
-import { useEffect, useState, type MouseEvent } from "react";
-import { projectsData, type Projeto } from "./Data";
-import { projectsNav } from "./Data";
-import WorkItems from './WorkItems'
+import { useState } from "react";
+import { useConteudo } from "../../content/conteudo";
+import type { Projeto } from "../../content/schema";
+import WorkItems from "./WorkItems";
+
+type Filtro = "Todos" | Projeto["categoria"];
+const FILTROS: Filtro[] = ["Todos", "web", "design"];
+
+/** Projetos visíveis, na ordem definida pelo dono, filtrados por categoria. */
+export function projetosVisiveis(projetos: Projeto[], filtro: Filtro): Projeto[] {
+    return projetos
+        .filter((p) => p.visivel && (filtro === "Todos" || p.categoria === filtro))
+        .sort((a, b) => a.ordem - b.ordem);
+}
 
 const Works = () => {
-    const[item, setItem] = useState({ name: 'Todos' });
-    const[projects, setProjects] = useState<Projeto[]>([]);
-    const[active, setActive] = useState(0);
+    const { projetos } = useConteudo();
+    const [filtro, setFiltro] = useState<Filtro>("Todos");
 
-    useEffect(() => {
-        if(item.name == "Todos") {
-            setProjects(projectsData);
-        } else {
-            const newProjects = projectsData.filter((project) => {
-                return project.category === item.name
-            })
-            setProjects(newProjects)
-        }
-    }, [item])
-
-    const handleClick = (e: MouseEvent<HTMLSpanElement>, index: number) => {
-        setItem({name: e.currentTarget.textContent ?? ""})
-        setActive(index)
-    }
     return(
         <div>
             <div className="work__filters">
-                {projectsNav.map((item, index) => {
-                    return(
-                        <span onClick={(e) => {
-                            handleClick(e, index)
-                            }} className={`${active === index ? 'active-work' : ''} work__item`} key={index}>
-                            {item.name}
-                        </span>
-                    )
-                })}
+                {FILTROS.map((f) => (
+                    <span
+                        onClick={() => setFiltro(f)}
+                        className={`${filtro === f ? 'active-work' : ''} work__item`}
+                        key={f}
+                    >
+                        {f}
+                    </span>
+                ))}
             </div>
 
             <div className="work__container container grid">
-              {projects.map((item) => {
-                return <WorkItems item={item} key={item.id} />
-              })}
+                {projetosVisiveis(projetos, filtro).map((projeto) => (
+                    <WorkItems item={projeto} key={projeto.id} />
+                ))}
             </div>
         </div>
-    
     );
-
 };
 
-export default Works
+export default Works;
