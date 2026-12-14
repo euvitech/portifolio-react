@@ -12,15 +12,25 @@ cp .env.example .env.local   # preencha as chaves do EmailJS (opcional)
 npm run dev
 ```
 
+### Painel (só na sua máquina)
+
+```bash
+npm run admin
+```
+
+Abra <http://127.0.0.1:5173/admin>. O painel lê e grava `src/content/portfolio.json` e as imagens em `public/uploads/` por uma API local que só existe nesse modo. Para publicar, revise o `git diff`, faça o commit numa branch, dê `git push` e abra o PR. Nada do painel vai para o site publicado: `scripts/verificar-build-vercel.sh` confere.
+
 ### Comandos (iguais ao CI)
 
 | Para quê | Comando |
 |---|---|
 | Servidor de desenvolvimento | `npm run dev` |
+| Painel local em `/admin` (modo admin) | `npm run admin` |
 | Lint | `npm run lint` |
 | Tipos | `npm run typecheck` |
 | Testes com piso de cobertura | `npm run test:coverage` |
 | Build de produção (`dist/`) | `npm run build` |
+| Painel fora do build publicado | `bash scripts/verificar-build-vercel.sh` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
 | Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |

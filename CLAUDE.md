@@ -32,6 +32,8 @@ Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 · zod · Vitest + 
 | Tipos | `npm run typecheck` |
 | Testes com piso de cobertura | `npm run test:coverage` |
 | Build de produção (`dist/`) | `npm run build` |
+| Painel fora do build publicado (precisa do `npm ci`) | `bash scripts/verificar-build-vercel.sh` |
+| Painel local (não roda no CI) | `npm run admin`, depois abra `http://127.0.0.1:5173/admin` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
 | Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |
@@ -55,6 +57,10 @@ Erros que já aconteceram neste repositório. Não repita.
 - **O `<html>` não reduz a fonte:** o antigo `font-size: 65.5%` saiu na BL-10 e os `rem` do CSS antigo foram multiplicados por 0,655, sem mudar o tamanho na tela. `1rem` agora vale 16 px, como nos tokens.
 - **Imagem e CV do conteúdo ficam em `public/uploads/`**, citados como `/uploads/...` no JSON. Import de `src/assets/` não funciona para o que o painel edita; `schema.test.ts` falha se o arquivo citado não existir.
 - **Teste de componente usa conteúdo fictício** (`src/test/conteudo-ficticio.ts`) no `ConteudoProvider`. Assim o teste prova que o texto vem do conteúdo, e nada real fica fixo no componente.
+- **O CORS padrão do Vite libera qualquer origem local** e roda antes da API do painel. O `pluginAdmin()` desliga (`server.cors: false`); não religue. A API também confere cabeçalho `X-Portfolio-Admin`, `Host` e `Origin` (`servidor/api-admin.ts`).
+- **O painel só pode ser importado atrás de `import.meta.env.MODE === "admin"`** (em `main.tsx`). Import estático de `src/admin/` em qualquer outro lugar leva o painel para `dist/`; `verificar-build-vercel.sh` falha.
+- **`servidor/` roda no Node ao carregar o `vite.config.ts`:** import relativo ali precisa da extensão `.ts`, e o código não pode usar nada do navegador.
+- **`portfolio.json` fica no formato que o painel grava** (`formatarConteudo`: 2 espaços, chaves na ordem do schema). Editou à mão? Mantenha o formato, senão `schema.test.ts` falha e o próximo salvamento vira um diff do arquivo inteiro.
 - **Fixture de segredo nunca é literal**, nem a falsa: gere em tempo de execução, senão o GitGuardian acusa.
 
 ## Onde está cada coisa
@@ -70,5 +76,7 @@ Erros que já aconteceram neste repositório. Não repita.
 | Conteúdo, schema e `useConteudo()` | [`src/content/portfolio.json`](src/content/portfolio.json), [`schema.ts`](src/content/schema.ts), [`conteudo.tsx`](src/content/conteudo.tsx) |
 | Fotos, capas e CV | `public/uploads/` (o conteúdo aponta para `/uploads/...`) |
 | Tokens da marca (cores dos temas, fontes, escala, espaçamento, grade áurea) | [`src/styles/tokens.css`](src/styles/tokens.css) |
+| Painel: API local, plugin do Vite | `servidor/` (`api-admin.ts`, `plugin-admin.ts`) |
+| Painel: telas e cliente da API | `src/admin/` |
 | Verificações e regras do CI | `scripts/`, `.github/workflows/ci.yml` |
 | Modelos de issue e PR | `.github/` |
