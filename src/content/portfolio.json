@@ -88,13 +88,15 @@
       "tipo": "trabalho",
       "cargo": "Desenvolvedor Front-End",
       "instituicao": "UnderShip",
-      "periodo": "10/2021 - 08/2022"
+      "periodo": "10/2021 - 08/2022",
+      "inicio": "2021-10"
     },
     {
       "tipo": "educacao",
       "cargo": "Software",
       "instituicao": "IESB - Faculdade",
-      "periodo": "2022 - Atual"
+      "periodo": "2022 - Atual",
+      "inicio": "2022"
     }
   ],
   "habilidades": [

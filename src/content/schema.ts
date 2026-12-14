@@ -54,11 +54,18 @@ const projeto = z.object({
   ordem: z.int('a ordem deve ser um número inteiro').nonnegative('a ordem não pode ser negativa'),
 });
 
+/** Ano (AAAA) ou ano e mês (AAAA-MM). Ordena como texto, então a lista sai em ordem de data. */
+const inicio = z
+  .string()
+  .regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'o início deve ser AAAA ou AAAA-MM, como 2021-10');
+
 const experiencia = z.object({
   tipo: z.enum(['trabalho', 'educacao'], { error: 'o tipo deve ser trabalho ou educacao' }),
   cargo: texto('o cargo ou curso'),
   instituicao: texto('a empresa ou instituição'),
+  // Texto que o site mostra (ex.: "10/2021 - 08/2022"); a ordem vem de `inicio`.
   periodo: texto('o período'),
+  inicio,
 });
 
 const habilidade = z.object({
