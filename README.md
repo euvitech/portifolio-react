@@ -1,13 +1,45 @@
-# Portfólio feito em React
+# Portfólio @euvitech
 
-### 🤝 Contribuições
+Site pessoal de portfólio em React + TypeScript (Vite), publicado na Vercel.
 
-<p><strong>Euvitech</strong> - Essa é minha nova versão no ramo principal </p>
+## Rodar na máquina
 
-### 📫 Para contribuir, siga estas etapas:
+Precisa de Node 22.12 ou mais novo.
 
-1. git pull sempre.
-2. Crie um branch: `git checkout -b <nome_branch>`.
-3. Faça suas alterações e confirme-as: `git commit -m '<mensagem_commit>'`
-4. Envie para o branch original: `git push origin <nome_do_projeto> / <local>`
-5. Crie a solicitação de pull.
+```bash
+npm install
+cp .env.example .env.local   # preencha as chaves do EmailJS (opcional)
+npm run dev
+```
+
+| Para quê | Comando |
+|---|---|
+| Servidor de desenvolvimento | `npm run dev` |
+| Testes | `npm test` |
+| Tipos | `npm run typecheck` |
+| Build de produção (`dist/`) | `npm run build` |
+| Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
+
+## Como trabalhamos
+
+O trabalho é organizado em itens de backlog (**BL**). Cada BL é uma issue, e **BL-N é a issue #N**.
+
+- **Uma BL, uma branch, um PR:** branch `bl-NN-descricao` a partir da `main`; PR com `Closes #N` seguindo o modelo do repositório.
+- **Teste primeiro:** em código, escreva o teste, veja falhar pelo motivo certo, implemente o mínimo e deixe a suíte verde. Em infraestrutura ou configuração, escreva antes a verificação (`scripts/verificar-*.sh`), veja falhar, configure e veja passar.
+- **Commits em Conventional Commits citando a BL:** `test(site): ... (BL-12)` no vermelho, `feat(site): ...`/`fix(...)` no verde.
+- **Nunca use `--no-verify`.** Se um hook bloquear, corrija a causa.
+- **`main` protegida:** só muda por PR.
+
+### Rótulos
+
+| Rótulo | Uso |
+|---|---|
+| `camada-0: obrigatório` | Sem isso o site não funciona ou não pode publicar |
+| `camada-1: essencial` | Importante, mas o site funciona sem |
+| `camada-2: se der` | Melhoria se sobrar tempo |
+| `tipo: feature`, `tipo: infra`, `tipo: ci/cd`, `tipo: docs`, `tipo: segurança`, `tipo: teste` | Natureza da BL |
+| `sem-teste-justificado` | PR que muda código sem mudar comportamento (renomear, mover, comentário); justifique na descrição |
+
+### Regras do repositório
+
+O repositório é **público**. Nunca versione `.env`, chave, token ou senha: os valores ficam só na sua máquina (`.env.local`) e nas variáveis da Vercel. O `.env.example` traz apenas os nomes. Os contatos exibidos no site são públicos por escolha do dono.
