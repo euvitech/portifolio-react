@@ -87,6 +87,8 @@
   --spacing-34: 2.125rem;
   --spacing-55: 3.4375rem;
   --spacing-89: 5.5625rem;
+  /* Alvo de toque mínimo no celular (44 px). */
+  --spacing-alvo: 2.75rem;
 }
 
 /* Grade áurea: 61,8% / 38,2%; vira uma coluna no celular. */
@@ -105,5 +107,24 @@
   gap: var(--spacing-34);
   @media (width < 48rem) {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Foco sempre visível (WCAG 2.2: 2.4.7 e 2.4.11), na cor de destaque do tema. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--tema-destaque);
+    outline-offset: 3px;
+  }
+
+  /* Âncoras não ficam escondidas atrás da navegação fixa. */
+  [id] {
+    scroll-margin-top: var(--spacing-89);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

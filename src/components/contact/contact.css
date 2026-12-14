@@ -1,8 +1,8 @@
 .contact__container {
     grid-template-columns: repeat(2, max-content);
     justify-content: center;
-    column-gap: 9.6rem;
-    padding-bottom: 4.2rem;
+    column-gap: 6.288rem;
+    padding-bottom: 2.751rem;
 }
 
 .contact__title {
@@ -14,20 +14,20 @@
 
 .contact__info {
     display: grid;
-    row-gap: 1.6rem;
+    row-gap: 1.048rem;
     grid-template-columns: 300px;
 }
 
 .contact__card {
     background-color: var(--container-color);
     border: 1px solid var(--tema-linha);
-    padding: 1.6rem;
-    border-radius: 1.2rem;
+    padding: 1.048rem;
+    border-radius: 0.786rem;
     text-align: center;
 }
 
 .contact__card-icon {
-    font-size: 2.4rem;
+    font-size: 1.572rem;
     color: var(--title-color);
     margin-bottom: var(--mb-0-25);
 }
@@ -52,16 +52,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    column-gap: .4rem;
+    column-gap: 0.262rem;
 }
 
 .contact__button-icon {
-    font-size: 1.6rem;
+    font-size: 1.048rem;
     transition: .3s;
 }
 
 .contact__button:hover .contact__button-icon {
-    transform: translate(0.4rem);
+    transform: translate(0.262rem);
 }
 
 .contact__form {
@@ -71,7 +71,7 @@
 .contact__form-div {
     position: relative;
     margin-bottom: var(--mb-2);
-    height: 6.4rem;
+    height: 4.192rem;
 }
 
 .contact__form-input {
@@ -83,24 +83,23 @@
     border: 2px solid var(--tema-borda-campo);
     background: none;
     color: var(--text-color);
-    outline: none;
-    border-radius: 1rem;
-    padding: 2.4rem;
+    border-radius: 0.655rem;
+    padding: 1.572rem;
     z-index: 1;
 }
 
 .contact__form-tag {
     position: absolute;
     top: -1rem;
-    left: 2rem;
+    left: 1.31rem;
     font-size: var(--smaller-font-size);
-    padding: .4rem;
+    padding: 0.262rem;
     background-color: var(--body-color);
     z-index: 10;
 }
 
 .contact__form-area {
-    height: 17.6rem;
+    height: 11.528rem;
 }
 
 .contact__form-area textarea {
@@ -111,7 +110,7 @@
 /* For large devices */
 @media screen and (max-width: 992px) {
     .contact__container {
-        column-gap: 4.8rem;
+        column-gap: 3.144rem;
     }
 }
   
@@ -119,7 +118,7 @@
 @media screen and (max-width: 768px) {
     .contact__container {
         grid-template-columns: 1fr;
-        row-gap: 4.8rem;
+        row-gap: 3.144rem;
     }
 
     .contact__info {

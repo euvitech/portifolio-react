@@ -51,7 +51,8 @@ Erros que já aconteceram neste repositório. Não repita.
 - **PRs empilhados:** quando uma BL depende de outra ainda aberta, a base do PR é a branch dela. Faça o merge na ordem e apague a branch depois de cada um, para o GitHub reapontar o seguinte para a `main`.
 - **Tailwind v4 só funciona com o plugin no `vite.config.ts`** (`tailwindcss()`); sem ele o `@theme` vai cru para o CSS e as fontes caem no padrão do navegador, sem erro no build. `tokens.test.ts` confere.
 - **Tokens que o CSS antigo usa direto** (`--font-*`, `--text-*`, `--spacing-*`) ficam em `@theme static`: sem `static`, o Tailwind só emite a variável se algum utilitário a usar.
-- **Sem preflight até a BL-10:** o reset do Tailwind mudaria o layout antigo; o `src/index.css` importa só `theme` e `utilities`.
+- **CSS antigo fora de camada vence o Tailwind:** regra sem `@layer` ganha de qualquer utilitário, mesmo com seletor mais fraco. O reset e as regras de elemento do `App.css` ficam em `@layer base` (`foco.test.ts` confere); CSS novo usa utilitários. Sem o preflight do Tailwind enquanto houver seções antigas.
+- **O `<html>` não reduz a fonte:** o antigo `font-size: 65.5%` saiu na BL-10 e os `rem` do CSS antigo foram multiplicados por 0,655, sem mudar o tamanho na tela. `1rem` agora vale 16 px, como nos tokens.
 - **Imagem e CV do conteúdo ficam em `public/uploads/`**, citados como `/uploads/...` no JSON. Import de `src/assets/` não funciona para o que o painel edita; `schema.test.ts` falha se o arquivo citado não existir.
 - **Teste de componente usa conteúdo fictício** (`src/test/conteudo-ficticio.ts`) no `ConteudoProvider`. Assim o teste prova que o texto vem do conteúdo, e nada real fica fixo no componente.
 - **Fixture de segredo nunca é literal**, nem a falsa: gere em tempo de execução, senão o GitGuardian acusa.

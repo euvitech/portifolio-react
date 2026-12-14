@@ -1,22 +1,22 @@
 .home__container {
-    row-gap: 11.2rem;
+    row-gap: 7.336rem;
 }
 
 .home__content {
     grid-template-columns: 116px repeat(2, 1fr);
-    padding-top: 8.8rem;
-    column-gap: 3.2rem;
+    padding-top: 5.764rem;
+    column-gap: 2.096rem;
     align-items: center;
 }
 
 .home__social {
     display: grid;
     grid-template-columns: max-content;
-    row-gap: 1.6rem;
+    row-gap: 1.048rem;
 }
 
 .home__social-icon {
-    font-size: 2rem;
+    font-size: 1.31rem;
     color: var(--title-color);
 }
 
@@ -44,12 +44,12 @@
 .home__hand {
     width: 45px;
     height: 45px;
-    margin-left: .64rem;
+    margin-left: 0.4192rem;
 }
 
 .home__subtitle {
     position: relative;
-    padding-left: 8rem;
+    padding-left: 5.24rem;
     font-weight: var(--font-normal);
     margin-bottom: var(--mb-1);
 }
@@ -61,7 +61,7 @@
     height: 1px;
     background-color: var(--text-color);
     left: 0;
-    top: 1.5rem;
+    top: 0.9825rem;
 }
 
 .home__description {
@@ -99,7 +99,7 @@
 }
 
 .home__scroll {
-    margin-left: 14.8rem;
+    margin-left: 9.694rem;
 }
 
 .wheel {
@@ -112,7 +112,7 @@
     }
 
     30% {
-        transform: translateY(6rem);
+        transform: translateY(3.93rem);
     }
 }
 
@@ -124,7 +124,7 @@
 }
 
 .home__scroll-arrow {
-    font-size: 2rem;
+    font-size: 1.31rem;
     color: var(--title-color);
 }
 
@@ -134,7 +134,7 @@
   @media screen and (max-width: 992px) {
     .home__content {
         grid-template-columns: 100px repeat(2, 1fr);
-        column-gap: 2rem;
+        column-gap: 1.31rem;
     }
 
     .home__hand {
@@ -143,13 +143,13 @@
     }
 
     .home__subtitle {
-        padding-left: 6rem;
+        padding-left: 3.93rem;
         margin-bottom: var(--mb-1);
     }
 
     .home__subtitle::before {
         width: 42px;
-        top: 1.3rem;
+        top: 0.8515rem;
     }
 
     .home__description {
@@ -164,7 +164,7 @@
     }
 
     .home__scroll {
-        margin-left: 12rem;
+        margin-left: 7.86rem;
     }
   }
   
@@ -185,13 +185,13 @@
     }
 
     .home__subtitle {
-        padding-left: 2.5rem;
+        padding-left: 1.6375rem;
         margin-bottom: var(--mb-1);
     }
 
     .home__subtitle::before {
         width: 20px;
-        top: 1.3rem;
+        top: 0.8515rem;
     }
 
     .home__description {

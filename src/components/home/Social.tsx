@@ -1,24 +1,5 @@
 import { useConteudo } from "../../content/conteudo";
-
-const ICONES: Record<string, string> = {
-    instagram: "uil uil-instagram",
-    linkedin: "uil uil-linkedin-alt",
-    github: "uil uil-github-alt",
-    behance: "uil uil-behance",
-    dribbble: "uil uil-dribbble",
-    youtube: "uil uil-youtube",
-    site: "uil uil-globe",
-};
-
-const NOMES: Record<string, string> = {
-    instagram: "Instagram",
-    linkedin: "LinkedIn",
-    github: "GitHub",
-    behance: "Behance",
-    dribbble: "Dribbble",
-    youtube: "YouTube",
-    site: "Site",
-};
+import { REDES } from "../layout/redes";
 
 const Social = () => {
     const { links, perfil } = useConteudo();
@@ -31,9 +12,9 @@ const Social = () => {
                     className="home__social-icon"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${NOMES[link.rede]} (abre em nova aba)`}
+                    aria-label={`${REDES[link.rede].nome} (abre em nova aba)`}
                 >
-                    <i className={ICONES[link.rede]} aria-hidden="true"></i>
+                    <i className={REDES[link.rede].icone} aria-hidden="true"></i>
                 </a>
             ))}
             <a href={perfil.cv} download="" className="home__social-icon" aria-label="Baixar CV">
