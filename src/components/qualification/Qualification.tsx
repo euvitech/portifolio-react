@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./qualification.css"
 import { useConteudo } from "../../content/conteudo";
+import { ordenarExperiencias } from "./experiencias";
 
 type Aba = "educacao" | "trabalho";
 
@@ -38,7 +39,7 @@ const Qualification = () => {
                             key={a.id}
                             className={aba === a.id ? "qualification__content qualification__content-active" : "qualification__content"}
                         >
-                            {experiencias
+                            {ordenarExperiencias(experiencias)
                                 .filter((e) => e.tipo === a.id)
                                 .map((e, i) => {
                                     const dados = (

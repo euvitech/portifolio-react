@@ -109,3 +109,30 @@ describe('validarConteudo', () => {
     expect(resultado.erros.length).toBeGreaterThan(0);
   });
 });
+
+describe('experiências: início ordenável (BL-13)', () => {
+  it.each([
+    ['ano e mês', '2021-10'],
+    ['só o ano', '2022'],
+  ])('aceita início com %s', (_, inicio) => {
+    const copia = com((c) => (c.experiencias[0].inicio = inicio));
+    expect(validarConteudo(copia).ok).toBe(true);
+  });
+
+  it.each([
+    ['formato brasileiro (mês/ano)', '10/2021'],
+    ['mês que não existe', '2021-13'],
+    ['texto livre', 'atual'],
+    ['vazio', ''],
+  ])('recusa início com %s', (_, inicio) => {
+    const resultado = validarConteudo(com((c) => (c.experiencias[0].inicio = inicio)));
+    expect(resultado.ok).toBe(false);
+    expect(resultado.erros.some((e) => e.startsWith('experiencias.0.inicio:'))).toBe(true);
+  });
+
+  it('o portfolio.json do repositório tem início em toda experiência', () => {
+    for (const e of doRepositorio.experiencias) {
+      expect(typeof e.inicio, `${e.cargo} sem início`).toBe('string');
+    }
+  });
+});
