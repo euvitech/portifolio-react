@@ -1,0 +1,18 @@
+# Contêiner do painel (BL-21). Nada de segredo, histórico do Git ou dependências da máquina na imagem.
+.git
+.github
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+node_modules
+dist
+coverage
+.vercel
+npm-debug.log*
+.DS_Store
+# Conteúdo e imagens chegam pelos volumes do compose.yaml, não pela imagem.
+src/content/portfolio.json
+public/uploads

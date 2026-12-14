@@ -1,0 +1,32 @@
+# Painel do portfólio (BL-21, ADR-003). Uso: `npm run painel` e abra http://127.0.0.1:5173/admin
+services:
+  painel:
+    build: .
+    # No Linux, o contêiner precisa gravar com o seu usuário: PORTFOLIO_UID=$(id -u) PORTFOLIO_GID=$(id -g).
+    # No Windows e no macOS (Docker Desktop) o padrão serve. Nunca use 0 (root).
+    user: "${PORTFOLIO_UID:-1000}:${PORTFOLIO_GID:-1000}"
+    # Só esta máquina alcança o painel. Nunca troque por "5173:5173" (abriria para a rede).
+    ports:
+      - "127.0.0.1:5173:5173"
+    # O que o painel salva aparece direto no repositório, pronto para o commit.
+    volumes:
+      - ./src/content:/app/src/content
+      - ./public/uploads:/app/public/uploads
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/node_modules/.vite
+      - /app/node_modules/.vite-temp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5173/api/admin/conteudo',{headers:{'X-Portfolio-Admin':'1'}}).then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 3s
+      timeout: 5s
+      retries: 40

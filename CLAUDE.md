@@ -33,14 +33,15 @@ Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 · zod · Vitest + 
 | Testes com piso de cobertura | `npm run test:coverage` |
 | Build de produção (`dist/`) | `npm run build` |
 | Painel fora do build publicado (precisa do `npm ci`) | `bash scripts/verificar-build-vercel.sh` |
-| Painel local (não roda no CI) | `npm run admin`, depois abra `http://127.0.0.1:5173/admin` |
+| Contêiner do painel só em 127.0.0.1 (precisa de Docker) | `bash scripts/verificar-container.sh` |
+| Painel local (não roda no CI) | `npm run painel` (Docker) ou `npm run admin`, depois abra `http://127.0.0.1:5173/admin` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
 | Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |
 | Links internos, CLAUDE.md, skills, backlog | `bash scripts/verificar-docs.sh` |
 | PR que muda código precisa mudar teste | `node scripts/exigir-testes-no-pr.mjs --base origin/main` |
 
-Tudo de uma vez: `npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash -c 'set -e; for s in scripts/verificar-*.sh; do bash "$s"; done'`
+Tudo de uma vez: `npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash -c 'set -e; for s in scripts/verificar-*.sh; do bash "$s"; done'` (o `verificar-container.sh` precisa do Docker rodando)
 
 ## Armadilhas conhecidas
 Erros que já aconteceram neste repositório. Não repita.
@@ -61,6 +62,11 @@ Erros que já aconteceram neste repositório. Não repita.
 - **O painel só pode ser importado atrás de `import.meta.env.MODE === "admin"`** (em `main.tsx`). Import estático de `src/admin/` em qualquer outro lugar leva o painel para `dist/`; `verificar-build-vercel.sh` falha.
 - **`servidor/` roda no Node ao carregar o `vite.config.ts`:** import relativo ali precisa da extensão `.ts`, e o código não pode usar nada do navegador.
 - **`portfolio.json` fica no formato que o painel grava** (`formatarConteudo`: 2 espaços, chaves na ordem do schema). Editou à mão? Mantenha o formato, senão `schema.test.ts` falha e o próximo salvamento vira um diff do arquivo inteiro.
+- **A porta do painel é `127.0.0.1:5173:5173`**, nunca `5173:5173`: sem o IP, o Docker abre o painel para a rede. `verificar-container.sh` testa pelo IP da máquina.
+- **A imagem não leva conteúdo nem segredo:** `.dockerignore` tira `.env*`, `.git`, `node_modules`, o `portfolio.json` e `public/uploads/`, que chegam pelos volumes. Arquivo novo que o painel grava precisa de volume no `compose.yaml`.
+- **O contêiner é `read_only`:** o Vite escreve só nos `tmpfs` (`node_modules/.vite` e `.vite-temp`). Se o painel passar a gravar em outro lugar, monte esse lugar.
+- **No Linux, o contêiner grava com `PORTFOLIO_UID`/`PORTFOLIO_GID`** (padrão 1000). Usuário diferente sem essas variáveis dá 500 ao salvar.
+- **A imagem é Alpine (BusyBox):** `grep` sem `--exclude-dir`, `wget` limitado. Comando que roda dentro do contêiner precisa funcionar no BusyBox; erro de comando não pode passar como "não achou".
 - **Fixture de segredo nunca é literal**, nem a falsa: gere em tempo de execução, senão o GitGuardian acusa.
 
 ## Onde está cada coisa
@@ -78,5 +84,6 @@ Erros que já aconteceram neste repositório. Não repita.
 | Tokens da marca (cores dos temas, fontes, escala, espaçamento, grade áurea) | [`src/styles/tokens.css`](src/styles/tokens.css) |
 | Painel: API local, plugin do Vite | `servidor/` (`api-admin.ts`, `plugin-admin.ts`) |
 | Painel: telas e cliente da API | `src/admin/` |
+| Contêiner do painel | `Dockerfile`, `compose.yaml`, `.dockerignore` |
 | Verificações e regras do CI | `scripts/`, `.github/workflows/ci.yml` |
 | Modelos de issue e PR | `.github/` |

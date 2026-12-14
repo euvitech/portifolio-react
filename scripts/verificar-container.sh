@@ -104,8 +104,12 @@ for caminho in /app/.env.local /app/.git /app/node_modules/isca-da-maquina; do
     falhar "a imagem contém $caminho (falta no .dockerignore)"
   fi
 done
-if "${compose[@]}" exec -T painel grep -rqsF --exclude-dir=node_modules -- "$isca" /app; then
-  falhar "a isca gerada por este script apareceu dentro do contêiner"
+# find + grep do BusyBox (a imagem é Alpine): sem --exclude-dir. Erro na busca também é falha.
+if ! achados="$("${compose[@]}" exec -T painel sh -c \
+  'find /app -path /app/node_modules -prune -o -type f -exec grep -lF -- "$1" {} +; [ $? -le 1 ]' sh "$isca")"; then
+  falhar "não foi possível procurar a isca dentro do contêiner"
+elif [[ -n "$achados" ]]; then
+  falhar "a isca gerada por este script apareceu dentro do contêiner: $achados"
 fi
 
 fim
