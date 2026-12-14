@@ -18,6 +18,12 @@ describe('pluginAdmin', () => {
     expect(aplica({}, ambiente('build', 'production'))).toBe(false);
   });
 
+  it('desliga o CORS do Vite no modo admin, para outra página local não passar do preflight', () => {
+    const { config } = pluginAdmin();
+    const resultado = (config as () => { server?: { cors?: unknown } })();
+    expect(resultado.server?.cors).toBe(false);
+  });
+
   it('pendura a API no servidor do Vite, na raiz do projeto', () => {
     const use = vi.fn();
     const servidor = { config: { root: '/tmp/projeto-ficticio' }, middlewares: { use } } as unknown as ViteDevServer;
