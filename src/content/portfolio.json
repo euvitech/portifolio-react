@@ -5,7 +5,7 @@
     "frase": "Desenvolvedor front-end que também desenha a interface.",
     "bio": "Autodidata em código, aprendi design na prática. Gosto de transformar assuntos complexos em ideias simples, e de construir com IA ao lado.",
     "local": "Brasília · DF",
-    "sobre": "Nascido em 2003, nascido no Brasil. Autodidata em codificação, aprendeu design na prática. Adoro destilar assuntos altamente complexos em premissas limpas como um simples pensador que duvida. Explorar com minhas mãos e olhos, tocando e examinando o mundo com racionalismo e curiosidades. Eu sou um criador natural, Atualmente, participando como programador Front-end em serviços B2B",
+    "sobre": "Nasci em 2003, no Brasil. Aprendi a programar sozinho e aprendi design na prática, explorando com as mãos e os olhos, com racionalismo e curiosidade.\n\nAtualmente atuo como programador front-end em serviços B2B e estudo Software no IESB.",
     "foto": "/uploads/perfil/foto.webp",
     "fotoSobre": "/uploads/perfil/sobre.webp",
     "cv": "/uploads/cv/vinicius-cv.pdf",
@@ -35,16 +35,16 @@
   ],
   "numeros": [
     {
-      "titulo": "experiência",
-      "valor": "3 Anos de trabalho"
+      "titulo": "anos de trabalho",
+      "valor": "3"
     },
     {
-      "titulo": "Projetos",
-      "valor": "+ 5"
+      "titulo": "projetos",
+      "valor": "+5"
     },
     {
-      "titulo": "Completados",
-      "valor": "3 + Projetos"
+      "titulo": "concluídos",
+      "valor": "3"
     }
   ],
   "projetos": [
@@ -103,7 +103,7 @@
   ],
   "habilidades": [
     {
-      "grupo": "Front-end Developer",
+      "grupo": "Front-end",
       "itens": [
         {
           "nome": "HTML",
@@ -122,20 +122,24 @@
           "nivel": "Intermediário"
         },
         {
-          "nome": "Bootstrap",
+          "nome": "Tailwind",
           "nivel": "Intermediário"
         },
         {
-          "nome": "Tailwind",
+          "nome": "Bootstrap",
           "nivel": "Intermediário"
         }
       ]
     },
     {
-      "grupo": "Back-End Developer",
+      "grupo": "Back-end",
       "itens": [
         {
-          "nome": "PHP",
+          "nome": "MySQL",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Node.js",
           "nivel": "Básico"
         },
         {
@@ -143,32 +147,28 @@
           "nivel": "Básico"
         },
         {
-          "nome": "NodeJs",
+          "nome": "PHP",
           "nivel": "Básico"
-        },
-        {
-          "nome": "MySQL",
-          "nivel": "Intermediário"
         }
       ]
     },
     {
-      "grupo": "Visual Designer",
+      "grupo": "Design",
       "itens": [
         {
-          "nome": "PhotoShop",
+          "nome": "Photoshop",
           "nivel": "Avançado"
-        },
-        {
-          "nome": "Illustrator",
-          "nivel": "Intermediário"
         },
         {
           "nome": "Premiere",
           "nivel": "Avançado"
         },
         {
-          "nome": "DaVinci",
+          "nome": "UX/UI",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Illustrator",
           "nivel": "Intermediário"
         },
         {
@@ -176,7 +176,7 @@
           "nivel": "Intermediário"
         },
         {
-          "nome": "UX/UI",
+          "nome": "DaVinci",
           "nivel": "Intermediário"
         }
       ]

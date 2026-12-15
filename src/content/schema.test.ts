@@ -44,11 +44,13 @@ describe('portfolio.json do repositório', () => {
     expect(doRepositorio.perfil.frase).toBe('Desenvolvedor front-end que também desenha a interface.');
     expect(doRepositorio.perfil.local).toBe('Brasília · DF');
     expect(doRepositorio.projetos).toHaveLength(4);
-    expect(doRepositorio.habilidades.map((g: { grupo: string }) => g.grupo)).toEqual([
-      'Front-end Developer',
-      'Back-End Developer',
-      'Visual Designer',
+    expect(doRepositorio.habilidades.map((g: { grupo: string }) => g.grupo)).toEqual(['Front-end', 'Back-end', 'Design']);
+    expect(doRepositorio.numeros).toEqual([
+      { titulo: 'anos de trabalho', valor: '3' },
+      { titulo: 'projetos', valor: '+5' },
+      { titulo: 'concluídos', valor: '3' },
     ]);
+    expect(doRepositorio.perfil.sobre.split('\n\n')).toHaveLength(2);
   });
 });
 
@@ -106,6 +108,11 @@ describe('validarConteudo', () => {
       'cidade com mais de 40 caracteres',
       (c: typeof conteudoFicticio) => (c.perfil.local = 'a'.repeat(41)),
       'perfil.local: no máximo 40 caracteres',
+    ],
+    [
+      'número com mais de 6 caracteres (não cabe na caixa)',
+      (c: typeof conteudoFicticio) => (c.numeros[0].valor = '1234567'),
+      'numeros.0.valor: no máximo 6 caracteres',
     ],
     [
       'e-mail inválido',

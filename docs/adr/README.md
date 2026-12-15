@@ -13,3 +13,4 @@ Cada decisão relevante tem um arquivo com contexto, decisão, alternativas e co
 | [007](007-contatos-publicos.md) | Contatos do site públicos por escolha do dono; segredos só na Vercel | Aceita |
 | [008](008-secoes-do-design.md) | Menu e seções seguem o design; Serviços sai do site | Aceita (BL-54) |
 | [009](009-inicio-sem-foto.md) | Início segue o design: card áureo no lugar da foto | Aceita (BL-55) |
+| [010](010-sobre-com-habilidades.md) | Sobre segue o design, com as habilidades dentro | Aceita (BL-56) |
