@@ -5,7 +5,7 @@ import Icone from '../icones/Icone';
 const Skills = () => {
   const { habilidades } = useConteudo();
   return (
-    <section className="skills section" id="skills">
+    <section className="skills section" id="habilidades" aria-label="Habilidades">
       <h2 className="section__title">Minhas Skills</h2>
       <span className="section__subtitle">Meu nível Tecnico</span>
 

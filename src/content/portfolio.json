@@ -180,45 +180,13 @@
       ]
     }
   ],
-  "servicos": [
-    {
-      "titulo": "Desenvolvedor Front-End",
-      "descricao": "Serviço com 2 anos de experiência. Provendo um trabalho de qualidade para meus clientes e empresas.",
-      "itens": [
-        "Desenvolvi projetos de UI com foco na usabilidade do usuário.",
-        "Realizei melhorias no SEO com o objetivo de posicionar o conteúdo nas primeiras páginas do Google Search.",
-        "Colaborei com o time para integração com APIs RESTful e implementação de funcionalidades que requerem interação com o servidor.",
-        "Utilizei o framework Bootstrap para criar interfaces responsivas e agradáveis aos usuários."
-      ]
-    },
-    {
-      "titulo": "UI/UX Designer",
-      "descricao": "Serviço com 1 ano de experiência. Provendo um trabalho de qualidade para meus clientes e empresas.",
-      "itens": [
-        "Eu desenvolvi uma interface de usuário",
-        "Desenvolvedor Web",
-        "Eu criei elementos de interação com UX"
-      ]
-    },
-    {
-      "titulo": "Visual Designer",
-      "descricao": "Serviço com 2 anos de experiência. Provendo um trabalho de qualidade para meus clientes e empresas.",
-      "itens": [
-        "Desenvolvo criativos para redes sociais e anúncios",
-        "Dou vida a arte usando motion design",
-        "Eu posiciono o brand da sua empresa",
-        "Design and mockups de produtos para empresa"
-      ]
-    }
-  ],
   "aparencia": {
     "temaPadrao": "claro",
     "secoes": {
+      "projetos": true,
       "sobre": true,
       "habilidades": true,
-      "servicos": true,
       "trajetoria": true,
-      "projetos": true,
       "contato": true
     },
     "animacaoLogo": true,

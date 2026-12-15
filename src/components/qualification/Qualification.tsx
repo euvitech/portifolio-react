@@ -3,6 +3,7 @@ import './qualification.css';
 import { useConteudo } from '../../content/conteudo';
 import { ordenarExperiencias } from './experiencias';
 import Icone from '../icones/Icone';
+import Secao from '../layout/Secao';
 import type { NomeDoIcone } from '../icones/svgs';
 
 type Aba = 'educacao' | 'trabalho';
@@ -17,10 +18,7 @@ const Qualification = () => {
   const [aba, setAba] = useState<Aba>('educacao');
 
   return (
-    <section className="qualification section" id="qualification">
-      <h2 className="section__title">Minhas Qualificações</h2>
-      <span className="section__subtitle">Minha jornada pessoal</span>
-
+    <Secao secao="trajetoria" titulo="Trajetória">
       <div className="qualification__container container">
         <div className="qualification__tabs">
           {ABAS.map((a) => (
@@ -83,7 +81,7 @@ const Qualification = () => {
           ))}
         </div>
       </div>
-    </section>
+    </Secao>
   );
 };
 

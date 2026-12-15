@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { Conteudo } from '../content/schema';
-import { SECOES } from '../components/layout/secoes';
+import { ROTULOS_NO_PAINEL } from '../components/layout/secoes';
 import ConteudoDoSite from '../ConteudoDoSite';
 import PreviaSite from './PreviaSite';
 import { BarraSalvar, rotuloClasse, useAba, type PropsDaAba } from './aba';
@@ -69,7 +69,7 @@ export default function AparenciaEditor(props: PropsDaAba) {
         <fieldset className="flex flex-col gap-5">
           <legend className={rotuloClasse}>Seções do site</legend>
           <p className="text-nota text-apoio">Desmarcada, a seção some do site e do menu.</p>
-          {SECOES.map(({ id: secao, rotulo }) => (
+          {ROTULOS_NO_PAINEL.map(({ id: secao, rotulo }) => (
             <label key={secao} className={linhaDeEscolha}>
               <input
                 type="checkbox"

@@ -31,7 +31,7 @@ const Footer = () => {
             </li>
           ))}
         </ul>
-        <a href="#home" className="inline-flex min-h-alvo items-center text-texto hover:text-destaque">
+        <a href="#inicio" className="inline-flex min-h-alvo items-center text-texto hover:text-destaque">
           Voltar ao topo <span aria-hidden="true">&nbsp;↑</span>
         </a>
       </div>

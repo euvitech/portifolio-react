@@ -103,7 +103,7 @@ describe('seção Projetos', () => {
 
   it('a seção tem a âncora da navegação e um título', () => {
     const { container } = renderizar();
-    expect(container.querySelector('section#portfolio')).not.toBeNull();
+    expect(container.querySelector('section#projetos')).not.toBeNull();
     expect(screen.getByRole('region', { name: 'O que eu construí' })).toBeInTheDocument();
   });
 });

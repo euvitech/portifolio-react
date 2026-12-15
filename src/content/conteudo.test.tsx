@@ -82,21 +82,17 @@ describe('o site mostra o que vem de useConteudo()', () => {
     );
   });
 
-  it('habilidades, serviços e trajetória', () => {
+  it('habilidades e trajetória', () => {
     renderizar();
     expect(screen.getByText('Grupo Fictício')).toBeInTheDocument();
     expect(screen.getByText('Ferramenta X')).toBeInTheDocument();
-    expect(screen.getAllByText('Serviço Fictício').length).toBeGreaterThan(0);
-    // Os itens do serviço ficam no diálogo, que só existe depois de abrir (BL-24).
-    fireEvent.click(screen.getByRole('button', { name: 'Ver mais sobre Serviço Fictício' }));
-    expect(screen.getByText('Item fictício 1')).toBeInTheDocument();
     expect(screen.getByText('Cargo Fictício')).toBeInTheDocument();
     expect(screen.getByText('Curso Fictício')).toBeInTheDocument();
   });
 
   it('contatos', () => {
     renderizar();
-    const contato = screen.getByRole('region', { name: /entre em contato/i });
+    const contato = screen.getByRole('region', { name: 'Vamos conversar?' });
     expect(within(contato).getByText('(00) 00000-0000')).toBeInTheDocument();
     expect(within(contato).getByText('fulana@exemplo.com')).toBeInTheDocument();
     expect(within(contato).getByText('@fulana.ficticia')).toBeInTheDocument();

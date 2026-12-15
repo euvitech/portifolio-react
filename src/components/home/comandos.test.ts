@@ -7,9 +7,9 @@ const todas = { sobre: true, projetos: true, contato: true };
 
 describe('interpretarComando', () => {
   it('atalho válido leva à seção', () => {
-    expect(interpretarComando('projetos', todas)).toEqual({ tipo: 'ir', destino: 'portfolio' });
-    expect(interpretarComando('sobre', todas)).toEqual({ tipo: 'ir', destino: 'about' });
-    expect(interpretarComando('contato', todas)).toEqual({ tipo: 'ir', destino: 'contact' });
+    expect(interpretarComando('projetos', todas)).toEqual({ tipo: 'ir', destino: 'projetos' });
+    expect(interpretarComando('sobre', todas)).toEqual({ tipo: 'ir', destino: 'sobre' });
+    expect(interpretarComando('contato', todas)).toEqual({ tipo: 'ir', destino: 'contato' });
   });
 
   it('cv baixa o currículo', () => {
@@ -17,7 +17,7 @@ describe('interpretarComando', () => {
   });
 
   it('aceita maiúsculas, espaços em volta e barra no começo, como num terminal', () => {
-    expect(interpretarComando('  /Projetos ', todas)).toEqual({ tipo: 'ir', destino: 'portfolio' });
+    expect(interpretarComando('  /Projetos ', todas)).toEqual({ tipo: 'ir', destino: 'projetos' });
     expect(interpretarComando('CV', todas)).toEqual({ tipo: 'cv' });
   });
 
