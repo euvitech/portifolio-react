@@ -58,12 +58,8 @@ export const conteudoFicticio: Conteudo = {
     { tipo: 'trabalho', cargo: 'Cargo Fictício', instituicao: 'Empresa Exemplo', periodo: '2020 - 2021', inicio: '2020' },
     { tipo: 'educacao', cargo: 'Curso Fictício', instituicao: 'Escola Exemplo', periodo: '2019 - Atual', inicio: '2019' },
   ],
-  habilidades: [
-    { grupo: 'Grupo Fictício', itens: [{ nome: 'Ferramenta X', nivel: 'Avançado' }] },
-  ],
-  servicos: [
-    { titulo: 'Serviço Fictício', descricao: 'Descrição fictícia do serviço.', itens: ['Item fictício 1'] },
-  ],
+  habilidades: [{ grupo: 'Grupo Fictício', itens: [{ nome: 'Ferramenta X', nivel: 'Avançado' }] }],
+  servicos: [{ titulo: 'Serviço Fictício', descricao: 'Descrição fictícia do serviço.', itens: ['Item fictício 1'] }],
   aparencia: {
     temaPadrao: 'claro',
     secoes: { sobre: true, habilidades: true, servicos: true, trajetoria: true, projetos: true, contato: true },

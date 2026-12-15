@@ -9,9 +9,7 @@ export const FILTROS: { id: Filtro; rotulo: string }[] = [
 
 /** Projetos visíveis, na ordem definida pelo dono, filtrados por categoria. */
 export function projetosVisiveis(projetos: Projeto[], filtro: Filtro): Projeto[] {
-  return projetos
-    .filter((p) => p.visivel && (filtro === 'todos' || p.categoria === filtro))
-    .sort((a, b) => a.ordem - b.ordem);
+  return projetos.filter((p) => p.visivel && (filtro === 'todos' || p.categoria === filtro)).sort((a, b) => a.ordem - b.ordem);
 }
 
 /** Quantos projetos visíveis há em cada filtro. */

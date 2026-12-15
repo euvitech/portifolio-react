@@ -22,7 +22,10 @@ afterEach(() => vi.clearAllMocks());
 const renderizar = (inicial = conteudoFicticio) => render(<ProjetosEditor inicial={inicial} />);
 const botao = (nome: string) => screen.getByRole('button', { name: nome });
 const lista = () => within(screen.getByRole('list', { name: 'Projetos, na ordem do site' }));
-const titulosNaLista = () => lista().getAllByRole('listitem').map((item) => within(item).getByRole('heading').textContent);
+const titulosNaLista = () =>
+  lista()
+    .getAllByRole('listitem')
+    .map((item) => within(item).getByRole('heading').textContent);
 const previa = () => within(screen.getByRole('region', { name: 'Prévia do site' }));
 
 async function salvarE() {
@@ -52,7 +55,9 @@ describe('aba Projetos (BL-18)', () => {
     fireEvent.click(descer);
     expect(titulosNaLista()).toEqual(['Projeto Alfa Fictício', 'Projeto Beta Fictício', 'Projeto Oculto Fictício']);
     expect(botao('Descer Projeto Beta Fictício')).toHaveFocus();
-    const titulosPrevia = previa().getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    const titulosPrevia = previa()
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent);
     expect(titulosPrevia).toEqual(['Projeto Alfa Fictício', 'Projeto Beta Fictício']);
     const enviado = await salvarE();
     expect(enviado.projetos.map((p) => [p.id, p.ordem])).toEqual([
@@ -164,7 +169,9 @@ describe('aba Projetos (BL-18)', () => {
     expect(screen.getByText('o link precisa começar com https://')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Link do projeto'), { target: { value: 'https://exemplo.com/novo' } });
     enviar.mockResolvedValue('/uploads/projetos/novo.png');
-    fireEvent.change(screen.getByLabelText('Trocar a capa'), { target: { files: [new File(['x'], 'novo.png', { type: 'image/png' })] } });
+    fireEvent.change(screen.getByLabelText('Trocar a capa'), {
+      target: { files: [new File(['x'], 'novo.png', { type: 'image/png' })] },
+    });
     await screen.findByText('/uploads/projetos/novo.png');
     const enviado = await salvarE();
     expect(enviado.projetos.at(-1)).toMatchObject({ id: 'novo-projeto', link: 'https://exemplo.com/novo', ordem: 4 });

@@ -15,7 +15,10 @@ export default function PreviaSite({ conteudo, children }: { conteudo: Conteudo;
   };
 
   return (
-    <section aria-label="Prévia do site" className="overflow-hidden rounded-md border border-linha lg:sticky lg:top-21 lg:self-start">
+    <section
+      aria-label="Prévia do site"
+      className="overflow-hidden rounded-md border border-linha lg:sticky lg:top-21 lg:self-start"
+    >
       <p className="border-b border-linha bg-superficie px-13 py-8 font-titulo text-nota uppercase tracking-wider text-apoio">
         Prévia no tema {tema}
       </p>

@@ -79,3 +79,29 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
           ROTULOS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: node scripts/exigir-testes-no-pr.mjs --base "origin/$BASE_REF" --rotulos "$ROTULOS"
+
+  pre-commit:
+    name: Hooks do pre-commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pre-commit
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+      - name: Hooks em todos os arquivos (BL-03)
+        run: pre-commit run --all-files --show-diff-on-failure
+        env:
+          # O CI também roda no push para a main; a regra vale para o commit local.
+          SKIP: no-commit-to-branch
+      - name: Os hooks bloqueiam segredo, chave, código fora do padrão e commit na main (BL-03)
+        run: bash scripts/verificar-pre-commit.sh

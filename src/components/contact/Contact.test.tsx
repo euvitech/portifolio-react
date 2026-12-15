@@ -80,7 +80,12 @@ describe('formulário de contato (BL-14)', () => {
     preencher('Ana', 'ana@exemplo.com', 'Quero um site');
     enviarFormulario();
     await waitFor(() =>
-      expect(enviar).toHaveBeenCalledWith('svc_teste', 'tpl_teste', { name: 'Ana', email: 'ana@exemplo.com', project: 'Quero um site' }, 'chave_teste'),
+      expect(enviar).toHaveBeenCalledWith(
+        'svc_teste',
+        'tpl_teste',
+        { name: 'Ana', email: 'ana@exemplo.com', project: 'Quero um site' },
+        'chave_teste',
+      ),
     );
   });
 

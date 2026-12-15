@@ -33,7 +33,9 @@ export default function Painel() {
         setEstado({ tipo: 'pronto', conteudo });
         setSalvo(conteudo);
       })
-      .catch((erro: unknown) => ativo && setEstado({ tipo: 'erro', mensagem: erro instanceof Error ? erro.message : String(erro) }));
+      .catch(
+        (erro: unknown) => ativo && setEstado({ tipo: 'erro', mensagem: erro instanceof Error ? erro.message : String(erro) }),
+      );
     return () => {
       ativo = false;
     };
@@ -63,7 +65,8 @@ export default function Painel() {
       <main className="mx-auto flex max-w-7xl flex-col gap-21 px-21 py-34">
         <p className="text-apoio">
           Este painel só existe na sua máquina (<code className="font-titulo">npm run admin</code>). O que você salvar vai para{' '}
-          <code className="font-titulo">src/content/portfolio.json</code>; para publicar, faça o commit, o <code className="font-titulo">git push</code> e o PR.
+          <code className="font-titulo">src/content/portfolio.json</code>; para publicar, faça o commit, o{' '}
+          <code className="font-titulo">git push</code> e o PR.
         </p>
         {estado.tipo === 'erro' ? (
           <div role="alert" className="rounded-md border border-erro p-21 text-erro">

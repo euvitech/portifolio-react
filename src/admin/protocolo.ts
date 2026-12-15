@@ -34,6 +34,7 @@ const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(1).replace('.
 /** Motivo para recusar o arquivo antes de enviar, ou null se ele pode seguir para a API. */
 export function checarArquivo(pasta: PastaUpload, arquivo: { type: string; size: number }): string | null {
   if (!TIPOS[pasta].mime.includes(arquivo.type)) return TIPOS[pasta].mensagem;
-  if (arquivo.size > LIMITE_UPLOAD) return `o arquivo tem ${megabytes(arquivo.size)} MB; o limite é ${LIMITE_UPLOAD / 1024 / 1024} MB`;
+  if (arquivo.size > LIMITE_UPLOAD)
+    return `o arquivo tem ${megabytes(arquivo.size)} MB; o limite é ${LIMITE_UPLOAD / 1024 / 1024} MB`;
   return null;
 }

@@ -8,32 +8,32 @@
 :root,
 [data-tema="claro"] {
   color-scheme: light;
-  --tema-fundo: #F5F7F4;
-  --tema-superficie: #FFFFFF;
-  --tema-linha: #DCE5DF;
-  --tema-borda-campo: #6B8277;
-  --tema-texto: #0F1D17;
-  --tema-apoio: #4E6259;
-  --tema-destaque: #0B7A55;
-  --tema-sobre-destaque: #FFFFFF;
-  --tema-erro: #B42318;
-  --tema-alerta: #8A5A00;
+  --tema-fundo: #f5f7f4;
+  --tema-superficie: #ffffff;
+  --tema-linha: #dce5df;
+  --tema-borda-campo: #6b8277;
+  --tema-texto: #0f1d17;
+  --tema-apoio: #4e6259;
+  --tema-destaque: #0b7a55;
+  --tema-sobre-destaque: #ffffff;
+  --tema-erro: #b42318;
+  --tema-alerta: #8a5a00;
   --tema-sombra: rgb(15 29 23 / 0.12);
   --tema-veu: rgb(15 29 23 / 0.55);
 }
 
 [data-tema="escuro"] {
   color-scheme: dark;
-  --tema-fundo: #07110D;
-  --tema-superficie: #0D1A15;
-  --tema-linha: #1E3229;
-  --tema-borda-campo: #4F7263;
-  --tema-texto: #E4EFE9;
-  --tema-apoio: #8FA89C;
-  --tema-destaque: #46D29E;
-  --tema-sobre-destaque: #07110D;
-  --tema-erro: #FF8A80;
-  --tema-alerta: #F2C94C;
+  --tema-fundo: #07110d;
+  --tema-superficie: #0d1a15;
+  --tema-linha: #1e3229;
+  --tema-borda-campo: #4f7263;
+  --tema-texto: #e4efe9;
+  --tema-apoio: #8fa89c;
+  --tema-destaque: #46d29e;
+  --tema-sobre-destaque: #07110d;
+  --tema-erro: #ff8a80;
+  --tema-alerta: #f2c94c;
   --tema-sombra: rgb(0 0 0 / 0.4);
   --tema-veu: rgb(0 0 0 / 0.65);
 }

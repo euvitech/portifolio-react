@@ -10,7 +10,7 @@ interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
 
-declare module "*.pdf" {
+declare module '*.pdf' {
   const url: string;
   export default url;
 }
