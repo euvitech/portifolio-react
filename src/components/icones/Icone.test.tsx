@@ -24,8 +24,8 @@ describe('ícones em SVG (BL-24)', () => {
     expect(readFileSync(resolve(raiz, 'src/components/icones/svgs.ts'), 'utf8')).toBe(gerarIcones(raiz));
   });
 
-  it('acha os ícones do código, inclusive os de marcas (bxl-)', () => {
-    expect(iconesUsados(raiz)).toEqual(expect.arrayContaining(['uil-github-alt', 'bx-mail-send', 'bxl-whatsapp']));
+  it('acha os ícones do código, inclusive os das redes do rodapé', () => {
+    expect(iconesUsados(raiz)).toEqual(expect.arrayContaining(['uil-github-alt', 'uil-linkedin-alt', 'uil-instagram']));
   });
 
   it('desenha um SVG decorativo do tamanho da letra, na cor do texto', () => {

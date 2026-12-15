@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import emailjs from '@emailjs/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConteudoProvider } from '../../content/conteudo';
@@ -25,7 +25,7 @@ const renderizar = () =>
 const preencher = (nome: string, email: string, projeto: string) => {
   fireEvent.change(screen.getByLabelText('Nome'), { target: { value: nome } });
   fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: email } });
-  fireEvent.change(screen.getByLabelText('Projeto'), { target: { value: projeto } });
+  fireEvent.change(screen.getByLabelText('Mensagem'), { target: { value: projeto } });
 };
 
 const enviarFormulario = () => fireEvent.click(screen.getByRole('button', { name: /Enviar mensagem|Enviando/ }));
@@ -44,7 +44,7 @@ describe('formulário de contato (BL-14)', () => {
     renderizar();
     expect(screen.getByLabelText('Nome')).toBeInTheDocument();
     expect(screen.getByLabelText('E-mail')).toBeInTheDocument();
-    expect(screen.getByLabelText('Projeto')).toBeInTheDocument();
+    expect(screen.getByLabelText('Mensagem')).toBeInTheDocument();
   });
 
   it('sem as chaves do EmailJS, avisa e não deixa enviar, em vez de quebrar', () => {
@@ -97,7 +97,7 @@ describe('formulário de contato (BL-14)', () => {
     const botao = await screen.findByRole('button', { name: 'Enviando…' });
     expect(botao).toBeDisabled();
     expect(screen.getByLabelText('Nome')).toHaveValue('Ana');
-    expect(screen.getByLabelText('Projeto')).toHaveValue('Olá');
+    expect(screen.getByLabelText('Mensagem')).toHaveValue('Olá');
   });
 
   it('sucesso: confirma e só então limpa os campos', async () => {
@@ -108,7 +108,7 @@ describe('formulário de contato (BL-14)', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Mensagem enviada');
     expect(screen.getByLabelText('Nome')).toHaveValue('');
     expect(screen.getByLabelText('E-mail')).toHaveValue('');
-    expect(screen.getByLabelText('Projeto')).toHaveValue('');
+    expect(screen.getByLabelText('Mensagem')).toHaveValue('');
   });
 
   it('falha: alerta com "tentar de novo", campos mantidos e botão de volta', async () => {
@@ -119,7 +119,46 @@ describe('formulário de contato (BL-14)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/Não foi possível enviar/);
     expect(screen.getByRole('alert')).toHaveTextContent(/tente de novo/i);
     expect(screen.getByLabelText('Nome')).toHaveValue('Ana');
-    expect(screen.getByLabelText('Projeto')).toHaveValue('Meu projeto');
+    expect(screen.getByLabelText('Mensagem')).toHaveValue('Meu projeto');
     expect(screen.getByRole('button', { name: 'Enviar mensagem' })).toBeEnabled();
+  });
+});
+
+describe('Contato como no design (BL-58)', () => {
+  it('frase de apoio e a lista de contatos: rótulo mono à esquerda, valor à direita, alvo de 44 px', () => {
+    renderizar();
+    expect(screen.getByText('Escreva sobre a vaga ou o projeto. Respondo por e-mail ou WhatsApp.')).toBeInTheDocument();
+    const lista = screen.getByRole('list', { name: 'Contatos' });
+    const links = within(lista).getAllByRole('link');
+    expect(links.map((a) => a.firstElementChild?.textContent)).toEqual(['E-mail', 'WhatsApp', 'GitHub', 'LinkedIn', 'Instagram']);
+    for (const a of links) {
+      expect(a).toHaveClass('min-h-alvo', 'justify-between', 'border-b');
+      expect(a.firstElementChild).toHaveClass('font-titulo', 'uppercase');
+    }
+    expect(within(lista).getByRole('link', { name: /E-mail.*fulana@exemplo\.com/ })).toHaveAttribute(
+      'href',
+      'mailto:fulana@exemplo.com',
+    );
+  });
+
+  it('formulário num card, com rótulos mono em caixa-alta acima dos campos de 48 px e botão em pílula', () => {
+    const { container } = renderizar();
+    const form = container.querySelector('form')!;
+    expect(form).toHaveClass('rounded-[21px]', 'border', 'bg-superficie');
+    for (const rotulo of ['Nome', 'E-mail']) {
+      const campo = screen.getByLabelText(rotulo);
+      expect(campo).toHaveClass('min-h-[3rem]');
+      const label = form.querySelector(`label[for="${campo.id}"]`)!;
+      expect(label).toHaveClass('font-titulo', 'uppercase');
+      expect(label.compareDocumentPosition(campo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    expect(screen.getByRole('button', { name: 'Enviar mensagem' })).toHaveClass('rounded-full', 'uppercase');
+  });
+
+  it('sem os cartões "Fale comigo" nem rótulo flutuante', () => {
+    const { container } = renderizar();
+    expect(screen.queryByText('Fale comigo')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Escreva-me/)).not.toBeInTheDocument();
+    expect(container.querySelector('.contact__card, .contact__form-tag')).toBeNull();
   });
 });
