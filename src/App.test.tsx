@@ -8,17 +8,28 @@ describe('App (BL-01)', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Vinicius P\./ })).toBeInTheDocument();
   });
 
-  it('renderiza as seções do site', () => {
+  it('renderiza as seções na ordem do design: início, projetos, sobre, experiência e contato (BL-54)', () => {
     const { container } = render(<App />);
-    for (const id of ['home', 'about', 'skills', 'services', 'portfolio', 'contact']) {
-      expect(container.querySelector(`section#${id}`), `seção #${id}`).not.toBeNull();
-    }
+    const ordem = [...container.querySelectorAll('main section[id]')].map((s) => s.id);
+    expect(ordem.filter((id) => ['inicio', 'projetos', 'sobre', 'experiencia', 'contato'].includes(id))).toEqual([
+      'inicio',
+      'projetos',
+      'sobre',
+      'experiencia',
+      'contato',
+    ]);
+  });
+
+  it('serviços não é mais uma seção do site (ADR-008)', () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('#services, #servicos')).toBeNull();
+    expect(screen.queryByRole('heading', { name: /servi[çc]os/i })).toBeNull();
   });
 
   it('mantém o formulário de contato com nome, e-mail e projeto', () => {
     const { container } = render(<App />);
-    // O início também tem um formulário (a barra de comando, BL-11): o de contato fica em #contact.
-    const form = container.querySelector('#contact form');
+    // O início também tem um formulário (a barra de comando, BL-11): o de contato fica em #contato.
+    const form = container.querySelector('#contato form');
     expect(form).not.toBeNull();
     for (const nome of ['name', 'email', 'project']) {
       expect(form?.querySelector(`[name="${nome}"]`), `campo ${nome}`).not.toBeNull();

@@ -55,6 +55,19 @@ describe('validarConteudo', () => {
     expect(validarConteudo(conteudoFicticio)).toEqual({ ok: true, erros: [], conteudo: expect.any(Object) });
   });
 
+  it('serviços saíram do conteúdo (ADR-008): um arquivo antigo ainda vale, e o campo é descartado', () => {
+    const antigo = {
+      ...structuredClone(conteudoFicticio),
+      servicos: [{ titulo: 'Serviço antigo', descricao: 'Descrição.', itens: [] }],
+      aparencia: { ...conteudoFicticio.aparencia, secoes: { ...conteudoFicticio.aparencia.secoes, servicos: true } },
+    };
+    const resultado = validarConteudo(antigo);
+    expect(resultado.ok).toBe(true);
+    if (!resultado.ok) return;
+    expect(resultado.conteudo).not.toHaveProperty('servicos');
+    expect(resultado.conteudo.aparencia.secoes).not.toHaveProperty('servicos');
+  });
+
   it.each([
     ['nome vazio', (c: typeof conteudoFicticio) => (c.perfil.nome = '   '), 'perfil.nome: o nome não pode ficar vazio'],
     [

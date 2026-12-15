@@ -23,21 +23,18 @@ const renderizar = (alterar: (c: Conteudo) => void = () => {}) => {
 const nav = () => screen.getByRole('navigation', { name: 'Principal' });
 
 describe('navegação fixa', () => {
-  it('tem um link para cada seção ligada e o botão Baixar CV', () => {
+  it('o menu tem os 4 itens do design, na ordem da página (BL-54), e o botão Baixar CV', () => {
     renderizar();
-    const links = within(nav())
+    const lista = within(nav()).getByRole('list');
+    const links = within(lista)
       .getAllByRole('link')
       .map((a) => [a.textContent?.trim(), a.getAttribute('href')]);
-    expect(links).toEqual(
-      expect.arrayContaining([
-        ['Sobre', '#about'],
-        ['Habilidades', '#skills'],
-        ['Serviços', '#services'],
-        ['Trajetória', '#qualification'],
-        ['Projetos', '#portfolio'],
-        ['Contato', '#contact'],
-      ]),
-    );
+    expect(links).toEqual([
+      ['Projetos', '#projetos'],
+      ['Sobre', '#sobre'],
+      ['Experiência', '#experiencia'],
+      ['Contato', '#contato'],
+    ]);
     const cv = within(nav()).getByRole('link', { name: 'Baixar CV' });
     expect(cv).toHaveAttribute('href', '/uploads/cv/cv-ficticio.pdf');
     expect(cv).toHaveAttribute('download');
@@ -46,18 +43,18 @@ describe('navegação fixa', () => {
   it('seção desligada no conteúdo não aparece na nav nem na página', () => {
     const { container } = renderizar((c) => {
       c.aparencia.secoes.projetos = false;
-      c.aparencia.secoes.servicos = false;
+      c.aparencia.secoes.contato = false;
     });
     expect(within(nav()).queryByRole('link', { name: 'Projetos' })).toBeNull();
-    expect(within(nav()).queryByRole('link', { name: 'Serviços' })).toBeNull();
-    expect(container.querySelector('#portfolio')).toBeNull();
-    expect(container.querySelector('#services')).toBeNull();
-    expect(container.querySelector('#about')).not.toBeNull();
+    expect(within(nav()).queryByRole('link', { name: 'Contato' })).toBeNull();
+    expect(container.querySelector('#projetos')).toBeNull();
+    expect(container.querySelector('#contato')).toBeNull();
+    expect(container.querySelector('#sobre')).not.toBeNull();
   });
 
   it('o logo leva ao início', () => {
     renderizar();
-    expect(within(nav()).getByRole('link', { name: /início/i })).toHaveAttribute('href', '#home');
+    expect(within(nav()).getByRole('link', { name: /início/i })).toHaveAttribute('href', '#inicio');
   });
 
   it('o menu antigo (abrir e fechar no celular) saiu', () => {
@@ -122,7 +119,7 @@ describe('rodapé', () => {
       .getAllByRole('link')
       .map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(
-      expect.arrayContaining(['https://github.com/fulana-ficticia', 'https://linkedin.com/in/fulana-ficticia', '#home']),
+      expect.arrayContaining(['https://github.com/fulana-ficticia', 'https://linkedin.com/in/fulana-ficticia', '#inicio']),
     );
     expect(hrefs.every((h) => h && h.trim() !== '')).toBe(true);
     expect(rodape).toHaveTextContent(String(new Date().getFullYear()));

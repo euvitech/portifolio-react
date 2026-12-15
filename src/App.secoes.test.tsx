@@ -8,12 +8,11 @@ import type { Conteudo } from './content/schema';
 
 // Cada seção da aparência aparece no site só quando o conteúdo a liga (BL-13 e BL-19).
 const ANCORA: Record<(typeof SECOES)[number], string> = {
-  sobre: 'about',
-  habilidades: 'skills',
-  servicos: 'services',
-  trajetoria: 'qualification',
-  projetos: 'portfolio',
-  contato: 'contact',
+  projetos: 'projetos',
+  sobre: 'sobre',
+  habilidades: 'habilidades',
+  trajetoria: 'experiencia',
+  contato: 'contato',
 };
 
 const comSecoes = (secoes: Partial<Conteudo['aparencia']['secoes']>): Conteudo => ({
@@ -39,7 +38,7 @@ describe('seções desligáveis pelo conteúdo (BL-13)', () => {
 
   it('desligar uma seção não mexe nas outras', () => {
     const container = renderizar(comSecoes({ sobre: false }));
-    expect(container.querySelector('section#skills')).not.toBeNull();
-    expect(container.querySelector('section#contact')).not.toBeNull();
+    expect(container.querySelector('section#habilidades')).not.toBeNull();
+    expect(container.querySelector('section#contato')).not.toBeNull();
   });
 });

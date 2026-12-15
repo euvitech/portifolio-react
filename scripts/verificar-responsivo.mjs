@@ -3,6 +3,7 @@
 //   - sem rolagem horizontal (nem no tema claro nem no escuro);
 //   - todo alvo de toque (link, botão, campo) com pelo menos 44 × 44 px, exceto link no meio de texto
 //     (exceção do WCAG 2.5.8);
+//   - o menu cabe numa linha (BL-54);
 //   - a 404 também cabe na tela.
 // Uso: node scripts/verificar-responsivo.mjs <url-base>   (scripts/verificar-responsivo.sh sobe o preview)
 /* global document, getComputedStyle -- as funções passadas a pagina.evaluate rodam no navegador. */
@@ -66,6 +67,15 @@ async function conferir(caminho, tema) {
     };
   }, ALVO);
   alvosVistos += pequenos.total;
+
+  // O menu do design (BL-54) cabe numa linha no celular: os itens têm o mesmo topo.
+  if (caminho === '/') {
+    const topos = await pagina.evaluate(() =>
+      [...document.querySelectorAll('nav[aria-label="Principal"] ul a')].map((a) => Math.round(a.getBoundingClientRect().top)),
+    );
+    if (topos.length === 0) falhas.push(`${rotulo}: o menu não tem itens`);
+    else if (new Set(topos).size > 1) falhas.push(`${rotulo}: o menu quebrou em ${new Set(topos).size} linhas`);
+  }
   for (const p of pequenos.pequenos) falhas.push(`${rotulo}: alvo menor que ${ALVO} px: ${p}`);
   await pagina.close();
 }

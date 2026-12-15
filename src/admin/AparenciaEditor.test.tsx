@@ -73,12 +73,11 @@ describe('aba Aparência: tema padrão (BL-19)', () => {
 
 describe('aba Aparência: seções (BL-19)', () => {
   const SECOES = [
-    ['Sobre', 'sobre', 'about'],
-    ['Habilidades', 'habilidades', 'skills'],
-    ['Serviços', 'servicos', 'services'],
-    ['Trajetória', 'trajetoria', 'qualification'],
-    ['Projetos', 'projetos', 'portfolio'],
-    ['Contato', 'contato', 'contact'],
+    ['Projetos', 'projetos', 'projetos'],
+    ['Sobre', 'sobre', 'sobre'],
+    ['Habilidades', 'habilidades', 'habilidades'],
+    ['Experiência', 'trajetoria', 'experiencia'],
+    ['Contato', 'contato', 'contato'],
   ] as const;
 
   for (const [rotulo, chave, ancora] of SECOES) {

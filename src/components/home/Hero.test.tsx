@@ -28,9 +28,9 @@ const renderizar = (conteudo: Conteudo = conteudoFicticio) =>
   render(
     <ConteudoProvider conteudo={conteudo}>
       <Home />
-      <section id="about" />
-      <section id="portfolio" />
-      <section id="contact" />
+      <section id="sobre" />
+      <section id="projetos" />
+      <section id="contato" />
     </ConteudoProvider>,
   );
 
@@ -96,8 +96,8 @@ describe('barra de comando (BL-11)', () => {
   it('comando válido leva à seção e põe o foco nela', () => {
     renderizar();
     digitar('projetos');
-    expect(window.location.hash).toBe('#portfolio');
-    expect(document.getElementById('portfolio')).toHaveFocus();
+    expect(window.location.hash).toBe('#projetos');
+    expect(document.getElementById('projetos')).toHaveFocus();
   });
 
   it('comando inválido mostra ajuda em texto e não sai do lugar', () => {
