@@ -130,6 +130,32 @@ describe('validarConteudo', () => {
       'projetos.0.descricao: no máximo 90 caracteres',
     ],
     [
+      'frente da Stack sem nome (BL-66)',
+      (c: typeof conteudoFicticio) => (c.stack.frentes[0].nome = ' '),
+      'stack.frentes.0.nome: o nome da frente não pode ficar vazio',
+    ],
+    [
+      'frente da Stack sem capacidade (BL-66)',
+      (c: typeof conteudoFicticio) => (c.stack.frentes[0].capacidades = []),
+      'stack.frentes.0.capacidades: a frente precisa de uma capacidade',
+    ],
+    [
+      'frente da Stack com mais de 4 capacidades (BL-66)',
+      (c: typeof conteudoFicticio) =>
+        (c.stack.frentes[0].capacidades = Array.from({ length: 5 }, (_, i) => ({ titulo: `T${i}`, texto: 'Texto.' }))),
+      'stack.frentes.0.capacidades: no máximo 4 capacidades',
+    ],
+    [
+      'capacidade sem título (BL-66)',
+      (c: typeof conteudoFicticio) => (c.stack.frentes[0].capacidades[0].titulo = ''),
+      'stack.frentes.0.capacidades.0.titulo: o título não pode ficar vazio',
+    ],
+    [
+      'capacidade com texto de mais de 120 caracteres (BL-66)',
+      (c: typeof conteudoFicticio) => (c.stack.frentes[0].capacidades[0].texto = 'a'.repeat(121)),
+      'stack.frentes.0.capacidades.0.texto: no máximo 120 caracteres',
+    ],
+    [
       'dois projetos com o mesmo id',
       (c: typeof conteudoFicticio) => (c.projetos[1].id = c.projetos[0].id),
       'projetos: id repetido: "projeto-a"',
@@ -176,6 +202,17 @@ describe('experiências: início ordenável (BL-13)', () => {
     const resultado = validarConteudo(JSON.parse(textoDoRepositorio));
     if (!resultado.ok) throw new Error(resultado.erros.join('\n'));
     for (const p of resultado.conteudo.projetos.filter((p) => p.visivel)) expect(p.descricao, p.id).toBeTruthy();
+  });
+
+  it('o portfolio.json do repositório liga cada frente da Stack a um grupo de habilidades, com 4 capacidades (BL-66)', () => {
+    const resultado = validarConteudo(JSON.parse(textoDoRepositorio));
+    if (!resultado.ok) throw new Error(resultado.erros.join('\n'));
+    const grupos = resultado.conteudo.habilidades.map((h) => h.grupo);
+    expect(resultado.conteudo.stack.frentes.length).toBeGreaterThan(0);
+    for (const f of resultado.conteudo.stack.frentes) {
+      expect(grupos, f.nome).toContain(f.grupo);
+      expect(f.capacidades, f.nome).toHaveLength(4);
+    }
   });
 
   it('o portfolio.json do repositório tem início em toda experiência', () => {

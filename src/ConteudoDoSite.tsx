@@ -4,6 +4,7 @@ import About from './components/about/About';
 import Qualification from './components/qualification/Qualification';
 import Contact from './components/contact/Contact';
 import Projetos from './components/projetos/Projetos';
+import Stack from './components/stack/Stack';
 
 /**
  * As seções do site na ordem do design (BL-54), respeitando as que a aparência desliga.
@@ -16,6 +17,7 @@ export default function ConteudoDoSite() {
       <Home />
       {secoes.projetos && <Projetos />}
       {secoes.sobre && <About />}
+      {secoes.habilidades && <Stack />}
       {secoes.trajetoria && <Qualification />}
       {secoes.contato && <Contact />}
     </>

@@ -1,15 +1,16 @@
 import type { Conteudo } from '../../content/schema';
 
 export type SecaoDoConteudo = keyof Conteudo['aparencia']['secoes'];
-export type SecaoDaPagina = Exclude<SecaoDoConteudo, 'habilidades'>;
+export type SecaoDaPagina = SecaoDoConteudo;
 
 /**
- * Seções da página na ordem do design (BL-54), com a âncora e o rótulo do menu. Habilidades não é
- * seção própria: fica dentro do Sobre (BL-56), e por isso não entra no menu nem na numeração.
+ * Seções da página na ordem do design (BL-54), com a âncora e o rótulo do menu. A chave
+ * "habilidades" do conteúdo liga a seção Stack (BL-66), que mostra as habilidades.
  */
 export const SECOES: { id: SecaoDaPagina; ancora: string; rotulo: string }[] = [
   { id: 'projetos', ancora: 'projetos', rotulo: 'Projetos' },
   { id: 'sobre', ancora: 'sobre', rotulo: 'Sobre' },
+  { id: 'habilidades', ancora: 'stack', rotulo: 'Stack' },
   { id: 'trajetoria', ancora: 'experiencia', rotulo: 'Experiência' },
   { id: 'contato', ancora: 'contato', rotulo: 'Contato' },
 ];
@@ -18,7 +19,7 @@ export const SECOES: { id: SecaoDaPagina; ancora: string; rotulo: string }[] = [
 export const ROTULOS_NO_PAINEL: { id: SecaoDoConteudo; rotulo: string }[] = [
   { id: 'projetos', rotulo: 'Projetos' },
   { id: 'sobre', rotulo: 'Sobre' },
-  { id: 'habilidades', rotulo: 'Habilidades' },
+  { id: 'habilidades', rotulo: 'Stack' },
   { id: 'trajetoria', rotulo: 'Experiência' },
   { id: 'contato', rotulo: 'Contato' },
 ];

@@ -25,7 +25,7 @@ O portfólio precisa mostrar o trabalho do dono de forma clara para quem avalia 
 | Quem | Tarefa | Onde |
 |---|---|---|
 | Quem avalia | Ver os projetos e abrir o que interessa | Seção Projetos |
-| Quem avalia | Ver a experiência e as habilidades | Seções Sobre, Habilidades e Experiência |
+| Quem avalia | Ver a experiência e as habilidades | Seções Sobre, Stack e Experiência |
 | Quem avalia | Baixar o CV | Botão "Baixar CV" na navegação |
 | Quem avalia | Entrar em contato | Formulário de contato e links sociais |
 | Dono | Atualizar o conteúdo (perfil, projetos, trajetória, aparência) | Painel local, depois `git push` |
@@ -39,7 +39,7 @@ Como quem avalia, quero passar pelos projetos um a um, com uma linha sobre cada,
 
 ### H2. Entender a experiência (BL-13, BL-56, BL-57, BL-66, BL-69)
 Como quem avalia, quero ver a trajetória e as habilidades num lugar só, para comparar com o que a vaga pede.
-- **Aceite:** experiências da mais recente para a mais antiga, com ano, empresa e cargo; habilidades com texto, nunca só barra de cor.
+- **Aceite:** experiências da mais recente para a mais antiga, com ano, empresa e cargo. Na Stack, cada tecnologia mostra o nível num ícone e em texto, nunca só com cor; as abas por frente mostram o que faço em cada uma.
 
 ### H3. Baixar o CV (BL-15)
 Como quem avalia, quero baixar o CV em um clique de qualquer parte do site, para anexar à candidatura.

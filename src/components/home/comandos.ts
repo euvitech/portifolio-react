@@ -3,13 +3,20 @@
  * conteúdo e diz o que fazer. Seção desligada não vira atalho nem aparece na ajuda.
  */
 
-export type SecoesDaBarra = { sobre: boolean; projetos: boolean; trajetoria: boolean; contato: boolean };
+export type SecoesDaBarra = {
+  sobre: boolean;
+  projetos: boolean;
+  habilidades: boolean;
+  trajetoria: boolean;
+  contato: boolean;
+};
 
 export type Acao = { tipo: 'ir'; destino: string } | { tipo: 'cv' } | { tipo: 'ajuda'; mensagem: string };
 
 const ATALHOS: { comando: string; outros?: string[]; secao: keyof SecoesDaBarra; destino: string }[] = [
   { comando: 'projetos', secao: 'projetos', destino: 'projetos' },
   { comando: 'sobre', secao: 'sobre', destino: 'sobre' },
+  { comando: 'stack', outros: ['habilidades', 'tecnologias'], secao: 'habilidades', destino: 'stack' },
   { comando: 'experiência', outros: ['experiencia'], secao: 'trajetoria', destino: 'experiencia' },
   { comando: 'contato', secao: 'contato', destino: 'contato' },
 ];

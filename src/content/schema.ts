@@ -71,6 +71,22 @@ const experiencia = z.object({
   inicio,
 });
 
+const capacidade = z.object({
+  titulo: texto('o título').max(40, 'no máximo 40 caracteres'),
+  texto: texto('o texto').max(120, 'no máximo 120 caracteres'),
+});
+
+/**
+ * Frente da seção Stack (BL-66): o nome vira a aba, e o grupo de `habilidades` com o mesmo nome
+ * tem as tecnologias destacadas no radar. Grupo que não existe só não destaca nada: o painel pode
+ * renomear um grupo sem travar o salvamento.
+ */
+const frente = z.object({
+  nome: texto('o nome da frente').max(24, 'no máximo 24 caracteres'),
+  grupo: texto('o grupo de habilidades'),
+  capacidades: z.array(capacidade).min(1, 'a frente precisa de uma capacidade').max(4, 'no máximo 4 capacidades'),
+});
+
 const habilidade = z.object({
   grupo: texto('o nome do grupo'),
   itens: z.array(z.object({ nome: texto('o nome'), nivel: texto('o nível') })).min(1, 'o grupo precisa de uma habilidade'),
@@ -107,6 +123,7 @@ export const conteudoSchema = z.object({
   projetos: z.array(projeto).superRefine(semRepetir),
   experiencias: z.array(experiencia),
   habilidades: z.array(habilidade),
+  stack: z.object({ frentes: z.array(frente) }),
   aparencia,
 });
 

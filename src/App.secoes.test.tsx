@@ -7,11 +7,11 @@ import { conteudoFicticio } from './test/conteudo-ficticio';
 import type { Conteudo } from './content/schema';
 
 // Cada seção da aparência aparece no site só quando o conteúdo a liga (BL-13 e BL-19).
-// Habilidades é um bloco dentro do Sobre desde a BL-56.
+// A chave "habilidades" liga a seção Stack desde a BL-66 (antes era um bloco do Sobre, BL-56).
 const ALVO: Record<(typeof SECOES)[number], string> = {
   projetos: 'section#projetos',
   sobre: 'section#sobre',
-  habilidades: 'section#sobre #habilidades',
+  habilidades: 'section#stack',
   trajetoria: 'section#experiencia',
   contato: 'section#contato',
 };
