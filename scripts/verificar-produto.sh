@@ -70,6 +70,13 @@ if "Tarefas principais" in corpos:
 
 # Histórias: formato "Como…, quero…, para…", critério de aceite e BL existente.
 historias_ligadas = set()
+# As BLs que existem são as listadas no backlog (01–25 e, desde a fase 5, 54–58).
+caminho_backlog = Path("docs/backlog.md")
+bls_do_backlog = (
+    {int(n) for n in re.findall(r"^\| \[BL-(\d+)\]", caminho_backlog.read_text(encoding="utf-8"), flags=re.M)}
+    if caminho_backlog.exists()
+    else set()
+)
 if "Histórias de usuário" in corpos:
     historias = [(t, c) for t, c in subsecoes(corpos["Histórias de usuário"]) if re.match(r"H\d+\b", t)]
     if len(historias) < 8:
@@ -84,8 +91,8 @@ if "Histórias de usuário" in corpos:
         if not bls:
             falha(f"história '{titulo}' não cita a BL que a entrega")
         for n in bls:
-            if not 1 <= int(n) <= 25:
-                falha(f"história '{titulo}' cita BL-{n}, que não existe no backlog (01–25)")
+            if int(n) not in bls_do_backlog:
+                falha(f"história '{titulo}' cita BL-{n}, que não está em docs/backlog.md")
             historias_ligadas.add(int(n))
 
 # Glossário: os termos que confundem.

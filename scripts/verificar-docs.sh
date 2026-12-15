@@ -61,13 +61,13 @@ for nome in ["revisar-codigo", "criar-codigo", "brainstorm", "testes-ci", "tdd"]
     if not d or not re.search(r"\b(Use|Usar) (ao|quando|para|antes)\b", d.group(1)):
         falha(f"{p}: 'description' deve dizer quando usar ('Use ao/quando/para/antes ...')")
 
-# 4. Backlog com BL-01…BL-25 e caminho crítico.
+# 4. Backlog com BL-01…BL-25, BL-54…BL-58 (fase 5, fiel ao design) e caminho crítico.
 backlog = Path("docs/backlog.md")
 if not backlog.exists():
     falha("falta docs/backlog.md")
 else:
     t = backlog.read_text(encoding="utf-8")
-    for n in range(1, 26):
+    for n in [*range(1, 26), *range(54, 59)]:
         if not re.search(rf"^\| \[BL-{n:02d}\]\(https://github\.com/euvitech/portifolio-react/issues/{n}\) \|", t, flags=re.M):
             falha(f"docs/backlog.md não lista BL-{n:02d} com link para a issue #{n}")
     if not re.search(r"^## Caminho crítico\s*$", t, flags=re.M):

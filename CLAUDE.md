@@ -90,7 +90,7 @@ Erros que já aconteceram neste repositório. Não repita.
 | Problema, personas, histórias, glossário | [`docs/produto.md`](docs/produto.md) |
 | Como as partes se ligam | [`docs/arquitetura.md`](docs/arquitetura.md) |
 | Decisões (ADRs) | [`docs/adr/README.md`](docs/adr/README.md) |
-| Backlog BL-01 a BL-25 e caminho crítico | [`docs/backlog.md`](docs/backlog.md) |
+| Backlog (BL-01 a BL-25 e a fase 5, BL-54 a BL-58, fiel ao design) e caminho crítico | [`docs/backlog.md`](docs/backlog.md) |
 | Uso de IA no projeto | [`docs/uso-de-ia.md`](docs/uso-de-ia.md) |
 | Skills do Claude Code | `.claude/skills/` (`tdd`, `criar-codigo`, `revisar-codigo`, `testes-ci`, `brainstorm`) |
 | Seções do site | `src/components/` |

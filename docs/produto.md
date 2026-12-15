@@ -33,11 +33,11 @@ O portfólio precisa mostrar o trabalho do dono de forma clara para quem avalia 
 ## Histórias de usuário
 Cada história diz quem, o quê e para quê, com o critério de aceite e a BL que a entrega.
 
-### H1. Achar os projetos que importam (BL-12)
+### H1. Achar os projetos que importam (BL-12, BL-54)
 Como quem avalia, quero ver os projetos filtrados por categoria, para achar rápido os que têm a ver com a vaga.
 - **Aceite:** só aparecem projetos visíveis, na ordem definida pelo dono; o filtro todos/web/design mostra a contagem; sem resultado, há uma mensagem e um botão para voltar a "todos".
 
-### H2. Entender a experiência (BL-13)
+### H2. Entender a experiência (BL-13, BL-56, BL-57)
 Como quem avalia, quero ver a trajetória e as habilidades num lugar só, para comparar com o que a vaga pede.
 - **Aceite:** experiências da mais recente para a mais antiga, com ano, empresa e cargo; habilidades com texto, nunca só barra de cor.
 
@@ -45,7 +45,7 @@ Como quem avalia, quero ver a trajetória e as habilidades num lugar só, para c
 Como quem avalia, quero baixar o CV em um clique de qualquer parte do site, para anexar à candidatura.
 - **Aceite:** o botão "Baixar CV" fica na navegação fixa e aponta para o arquivo definido no conteúdo.
 
-### H4. Falar com o dono (BL-14)
+### H4. Falar com o dono (BL-14, BL-58)
 Como quem avalia, quero mandar uma mensagem pelo próprio site, para marcar uma conversa sem procurar o e-mail.
 - **Aceite:** campo inválido mostra o erro em texto ao lado; durante o envio o botão fica desabilitado; no sucesso aparece a confirmação; na falha os campos são mantidos e há "tentar de novo".
 
@@ -53,7 +53,7 @@ Como quem avalia, quero mandar uma mensagem pelo próprio site, para marcar uma 
 Como quem avalia, quero escolher entre tema claro e escuro, para ler com conforto no ambiente em que estou.
 - **Aceite:** o tema padrão vem do conteúdo ou do aparelho; a escolha fica guardada no navegador; os dois temas têm contraste de texto de pelo menos 4,5:1.
 
-### H6. Saber em segundos quem é (BL-11)
+### H6. Saber em segundos quem é (BL-11, BL-55)
 Como quem avalia, quero ver logo no início nome, função e um atalho para as seções, para decidir se continuo lendo.
 - **Aceite:** o início mostra nome, frase e bio vindos do conteúdo; a barra de comando leva a projetos, sobre, contato e CV; comando desconhecido mostra ajuda; com movimento reduzido não há animação.
 
