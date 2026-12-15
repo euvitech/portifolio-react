@@ -61,6 +61,8 @@ describe('tokens da marca', () => {
       ['erro', 'superficie'],
       ['alerta', 'fundo'],
       ['alerta', 'superficie'],
+      ['texto', 'realce'],
+      ['apoio', 'realce'],
     ])('%s sobre %s tem contraste de texto ≥ 4,5:1', (frente, fundo) => {
       expect(contraste(cor(frente), cor(fundo))).toBeGreaterThanOrEqual(4.5);
     });

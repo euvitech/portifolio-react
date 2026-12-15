@@ -143,14 +143,15 @@ describe('barra de comando (BL-11)', () => {
   it('campo com nome, dica dos atalhos e o desenho do design (› e "pergunte ou navegue…")', () => {
     renderizar();
     expect(campo()).toHaveAttribute('placeholder', 'pergunte ou navegue…');
-    expect(campo()).toHaveAccessibleDescription(/projetos, sobre, experiência, contato, cv/);
+    expect(campo()).toHaveAccessibleDescription(/projetos, sobre, stack, experiência, contato, cv/);
   });
 
-  it('atalhos em fichas: projetos, experiência e contato, com alvo de 44 px', () => {
+  it('atalhos em fichas: projetos, stack, experiência e contato, com alvo de 44 px (BL-66)', () => {
     renderizar();
     const fichas = barra().getAllByRole('link');
     expect(fichas.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['projetos', '#projetos'],
+      ['stack', '#stack'],
       ['experiência', '#experiencia'],
       ['contato', '#contato'],
     ]);

@@ -3,7 +3,7 @@ import { interpretarComando } from './comandos';
 
 /* Barra de comando do início (BL-11): atalho válido leva à seção; o resto vira ajuda em texto. */
 
-const todas = { sobre: true, projetos: true, trajetoria: true, contato: true };
+const todas = { sobre: true, projetos: true, habilidades: true, trajetoria: true, contato: true };
 
 describe('interpretarComando', () => {
   it('atalho válido leva à seção', () => {
@@ -18,6 +18,13 @@ describe('interpretarComando', () => {
     expect(interpretarComando('experiencia', { ...todas, trajetoria: false })).toMatchObject({ tipo: 'ajuda' });
   });
 
+  it('stack (ou habilidades, ou tecnologias) leva à seção Stack, se ligada (BL-66)', () => {
+    for (const texto of ['stack', 'habilidades', 'tecnologias']) {
+      expect(interpretarComando(texto, todas)).toEqual({ tipo: 'ir', destino: 'stack' });
+    }
+    expect(interpretarComando('stack', { ...todas, habilidades: false })).toMatchObject({ tipo: 'ajuda' });
+  });
+
   it('cv baixa o currículo', () => {
     expect(interpretarComando('cv', todas)).toEqual({ tipo: 'cv' });
   });
@@ -30,7 +37,7 @@ describe('interpretarComando', () => {
   it('comando desconhecido mostra ajuda com o que foi digitado e os comandos que existem', () => {
     expect(interpretarComando('xyz', todas)).toEqual({
       tipo: 'ajuda',
-      mensagem: 'Comando "xyz" não existe. Tente: projetos, sobre, experiência, contato, cv.',
+      mensagem: 'Comando "xyz" não existe. Tente: projetos, sobre, stack, experiência, contato, cv.',
     });
   });
 
@@ -38,7 +45,7 @@ describe('interpretarComando', () => {
     for (const texto of ['', '   ', '/']) {
       expect(interpretarComando(texto, todas)).toEqual({
         tipo: 'ajuda',
-        mensagem: 'Digite um comando e aperte Enter: projetos, sobre, experiência, contato, cv.',
+        mensagem: 'Digite um comando e aperte Enter: projetos, sobre, stack, experiência, contato, cv.',
       });
     }
   });
@@ -46,11 +53,11 @@ describe('interpretarComando', () => {
   it('ajuda e help listam os comandos', () => {
     expect(interpretarComando('ajuda', todas)).toEqual({
       tipo: 'ajuda',
-      mensagem: 'Comandos: projetos, sobre, experiência, contato, cv.',
+      mensagem: 'Comandos: projetos, sobre, stack, experiência, contato, cv.',
     });
     expect(interpretarComando('help', todas)).toEqual({
       tipo: 'ajuda',
-      mensagem: 'Comandos: projetos, sobre, experiência, contato, cv.',
+      mensagem: 'Comandos: projetos, sobre, stack, experiência, contato, cv.',
     });
   });
 
@@ -58,7 +65,7 @@ describe('interpretarComando', () => {
     const semProjetos = { ...todas, projetos: false };
     expect(interpretarComando('projetos', semProjetos)).toEqual({
       tipo: 'ajuda',
-      mensagem: 'Comando "projetos" não existe. Tente: sobre, experiência, contato, cv.',
+      mensagem: 'Comando "projetos" não existe. Tente: sobre, stack, experiência, contato, cv.',
     });
   });
 });

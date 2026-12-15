@@ -63,6 +63,15 @@ export const conteudoFicticio: Conteudo = {
     { tipo: 'educacao', cargo: 'Curso Fictício', instituicao: 'Escola Exemplo', periodo: '2019 - Atual', inicio: '2019' },
   ],
   habilidades: [{ grupo: 'Grupo Fictício', itens: [{ nome: 'Ferramenta X', nivel: 'Avançado' }] }],
+  stack: {
+    frentes: [
+      {
+        nome: 'Frente Fictícia',
+        grupo: 'Grupo Fictício',
+        capacidades: [{ titulo: 'Capacidade Fictícia', texto: 'Texto fictício da capacidade.' }],
+      },
+    ],
+  },
   aparencia: {
     temaPadrao: 'claro',
     secoes: { projetos: true, sobre: true, habilidades: true, trajetoria: true, contato: true },

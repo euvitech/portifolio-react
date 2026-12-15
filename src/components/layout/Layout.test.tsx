@@ -23,7 +23,7 @@ const renderizar = (alterar: (c: Conteudo) => void = () => {}) => {
 const nav = () => screen.getByRole('navigation', { name: 'Principal' });
 
 describe('navegação fixa', () => {
-  it('o menu tem os 4 itens do design, na ordem da página (BL-54), e o botão Baixar CV', () => {
+  it('o menu tem os 5 itens do design, na ordem da página (BL-54, BL-66), e o botão Baixar CV', () => {
     renderizar();
     const lista = within(nav()).getByRole('list');
     const links = within(lista)
@@ -32,6 +32,7 @@ describe('navegação fixa', () => {
     expect(links).toEqual([
       ['Projetos', '#projetos'],
       ['Sobre', '#sobre'],
+      ['Stack', '#stack'],
       ['Experiência', '#experiencia'],
       ['Contato', '#contato'],
     ]);

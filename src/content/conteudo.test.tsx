@@ -77,9 +77,10 @@ describe('o site mostra o que vem de useConteudo()', () => {
     );
   });
 
-  it('habilidades e trajetória', () => {
+  it('stack, habilidades e trajetória (BL-66)', () => {
     renderizar();
-    expect(screen.getByText('Grupo Fictício')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Frente Fictícia' })).toBeInTheDocument();
+    expect(screen.getByText('Capacidade Fictícia')).toBeInTheDocument();
     expect(screen.getByText('Ferramenta X')).toBeInTheDocument();
     expect(screen.getByText('Cargo Fictício')).toBeInTheDocument();
     expect(screen.getByText('Curso Fictício')).toBeInTheDocument();

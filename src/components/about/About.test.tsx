@@ -5,7 +5,7 @@ import type { Conteudo } from '../../content/schema';
 import { conteudoFicticio } from '../../test/conteudo-ficticio';
 import About from './About';
 
-/* Sobre (BL-13, BL-56): texto e números à esquerda, habilidades agrupadas à direita, tudo do conteúdo. */
+/* Sobre (BL-13, BL-56, BL-66): texto à esquerda e números à direita, tudo do conteúdo. */
 
 const renderizar = (conteudo: Conteudo = conteudoFicticio) =>
   render(
@@ -28,7 +28,7 @@ describe('Sobre (BL-56)', () => {
     expect(primeiro).not.toBe(segundo);
   });
 
-  it('os números: valor grande em mono 300 e rótulo embaixo, numa lista com nome', () => {
+  it('os números: valor grande em mono 300 e rótulo ao lado, numa lista com nome', () => {
     renderizar(
       comConteudo({
         numeros: [
@@ -46,35 +46,18 @@ describe('Sobre (BL-56)', () => {
     expect(within(lista).getByText('+7')).toBeInTheDocument();
   });
 
-  it('habilidades por grupo, em maiúsculas, com os nomes juntos e o nível depois do travessão', () => {
-    renderizar(
-      comConteudo({
-        habilidades: [
-          {
-            grupo: 'Grupo Fictício',
-            itens: [
-              { nome: 'Ferramenta A', nivel: 'Avançado' },
-              { nome: 'Ferramenta B', nivel: 'Básico' },
-              { nome: 'Ferramenta C', nivel: 'Avançado' },
-            ],
-          },
-        ],
-      }),
-    );
-    const bloco = within(screen.getByRole('region', { name: 'Habilidades' }));
-    expect(bloco.getByRole('heading', { level: 3, name: 'Grupo Fictício' })).toHaveClass('uppercase');
-    const linhas = bloco.getAllByRole('listitem').map((li) => li.textContent);
-    expect(linhas).toEqual(['Ferramenta A · Ferramenta C — avançado', 'Ferramenta B — básico']);
+  it('os números ficam na coluna da direita, depois do texto (BL-66)', () => {
+    renderizar();
+    const texto = screen.getByText(conteudoFicticio.perfil.sobre);
+    const lista = screen.getByRole('list', { name: 'Em números' });
+    expect(lista.parentElement).not.toBe(texto.parentElement);
+    expect(texto.compareDocumentPosition(lista) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('a chave Habilidades da Aparência tira só o bloco de habilidades', () => {
-    renderizar(
-      comConteudo({
-        aparencia: { ...conteudoFicticio.aparencia, secoes: { ...conteudoFicticio.aparencia.secoes, habilidades: false } },
-      }),
-    );
+  it('as habilidades saíram do Sobre: agora ficam na seção Stack (BL-66)', () => {
+    renderizar();
     expect(screen.queryByRole('region', { name: 'Habilidades' })).not.toBeInTheDocument();
-    expect(screen.getByText(conteudoFicticio.perfil.sobre)).toBeInTheDocument();
+    expect(screen.queryByText('Ferramenta X')).not.toBeInTheDocument();
   });
 
   it('sem os restos do modelo antigo: ilustração, cartões com ícone e "Download CV"', () => {
