@@ -49,6 +49,20 @@ Camadas: **0** obrigatório (sem isso o site não funciona ou não pode publicar
 | [BL-24](https://github.com/euvitech/portifolio-react/issues/24) | Acessibilidade (axe) e desempenho (Lighthouse) | 1 | teste | BL-22 | 21/01/2027 |
 | [BL-25](https://github.com/euvitech/portifolio-react/issues/25) | Conteúdo real pelo painel e README | 0 | docs | BL-21, BL-22 | 22/01/2027 |
 
+## Fase 5 – Fiel ao design
+
+O site no ar seguiu as cores, as fontes, o cabeçalho e a seção Projetos do design "Marca pessoal Euvitech", mas o início, o Sobre, a Trajetória e o Contato ficaram com o layout do template antigo. Estas BLs alinham a página ao design. Os números seguem o das issues (BL-N é a issue #N).
+
+| BL | Título | Camada | Tipo | Depende de | Dia |
+|---|---|---|---|---|---|
+| [BL-54](https://github.com/euvitech/portifolio-react/issues/54) | Menu, ordem e cabeçalho das seções como no design | 1 | feature | — | 25/01/2027 |
+| [BL-55](https://github.com/euvitech/portifolio-react/issues/55) | Início como no design: card áureo com o logo se desenhando | 1 | feature | BL-54 | 26/01/2027 |
+| [BL-56](https://github.com/euvitech/portifolio-react/issues/56) | Sobre como no design: texto, números e habilidades em lista | 1 | feature | BL-54 | 27/01/2027 |
+| [BL-57](https://github.com/euvitech/portifolio-react/issues/57) | Trajetória como no design: lista única | 1 | feature | BL-54 | 28/01/2027 |
+| [BL-58](https://github.com/euvitech/portifolio-react/issues/58) | Contato como no design: lista de contatos e formulário em card | 1 | feature | BL-54 | 29/01/2027 |
+
+A BL-54 vem primeiro porque cria o cabeçalho de seção e a ordem que as outras usam; depois dela, as BLs 55 a 58 podem andar em paralelo.
+
 ## Caminho crítico
 
 A sequência mais longa de dependências decide quando o site novo pode ir ao ar. Atrasar qualquer BL dela atrasa a publicação; as outras têm folga.
