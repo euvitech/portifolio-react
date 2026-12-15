@@ -16,7 +16,9 @@ describe('Painel', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Painel do portfólio' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Carregando o conteúdo…');
     // Carregado, o painel abre a aba Perfil com o conteúdo do disco (BL-17).
-    expect(await screen.findByLabelText('Nome')).toHaveValue('Fulana de Tal');
+    // A prévia da aba Aparência tem o formulário de contato (também com "Nome"): procura na aba Perfil.
+    const perfil = within(await screen.findByRole('tabpanel', { name: 'Perfil' }));
+    expect(perfil.getByLabelText('Nome')).toHaveValue('Fulana de Tal');
     expect(screen.getByText(/só existe na sua máquina/)).toBeInTheDocument();
   });
 
@@ -42,14 +44,15 @@ describe('Painel', () => {
     expect(abaPerfil).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel', { name: 'Perfil' })).toBeVisible();
 
-    fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Digitado Antes' } });
+    const perfil = within(screen.getByRole('tabpanel', { name: 'Perfil' }));
+    fireEvent.change(perfil.getByLabelText('Nome'), { target: { value: 'Digitado Antes' } });
     fireEvent.click(abaProjetos);
     expect(abaProjetos).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel', { name: 'Projetos' })).toBeVisible();
     expect(screen.getByRole('list', { name: 'Projetos, na ordem do site' })).toBeVisible();
 
     fireEvent.click(abaPerfil);
-    expect(screen.getByLabelText('Nome')).toHaveValue('Digitado Antes');
+    expect(perfil.getByLabelText('Nome')).toHaveValue('Digitado Antes');
   });
 
   it('as abas andam com as setas do teclado', async () => {
@@ -62,10 +65,11 @@ describe('Painel', () => {
     fireEvent.keyDown(abaPerfil, { key: 'ArrowRight' });
     expect(screen.getByRole('tab', { name: 'Projetos' })).toHaveFocus();
     expect(screen.getByRole('tab', { name: 'Projetos' })).toHaveAttribute('aria-selected', 'true');
-    fireEvent.keyDown(screen.getByRole('tab', { name: 'Projetos' }), { key: 'ArrowRight' });
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Projetos' }), { key: 'ArrowLeft' });
     expect(abaPerfil).toHaveFocus();
+    // Da primeira, a seta para a esquerda vai para a última (BL-19: são quatro abas).
     fireEvent.keyDown(abaPerfil, { key: 'ArrowLeft' });
-    expect(screen.getByRole('tab', { name: 'Projetos' })).toHaveFocus();
+    expect(screen.getByRole('tab', { name: 'Aparência' })).toHaveFocus();
   });
 
   it('salvar uma aba depois da outra guarda as duas mudanças', async () => {
@@ -93,5 +97,18 @@ describe('Painel', () => {
     const ultimo = JSON.parse(fetch.mock.calls[2][1].body as string);
     expect(ultimo.perfil.nome).toBe('Nome Depois');
     expect(ultimo.projetos.find((p: { id: string }) => p.id === 'projeto-a').visivel).toBe(false);
+  });
+
+  it('tem as quatro abas: Perfil, Projetos, Trajetória e Aparência (BL-19)', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(conteudoFicticio), { status: 200 })));
+    render(<Painel />);
+    await screen.findByRole('tab', { name: 'Perfil' });
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Perfil', 'Projetos', 'Trajetória', 'Aparência']);
+    fireEvent.click(screen.getByRole('tab', { name: 'Trajetória' }));
+    expect(screen.getByRole('tabpanel', { name: 'Trajetória' })).toBeVisible();
+    fireEvent.click(screen.getByRole('tab', { name: 'Aparência' }));
+    expect(screen.getByRole('radiogroup', { name: 'Tema padrão' })).toBeVisible();
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Aparência' }), { key: 'ArrowRight' });
+    expect(screen.getByRole('tab', { name: 'Perfil' })).toHaveFocus();
   });
 });

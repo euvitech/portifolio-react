@@ -1,20 +1,32 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactElement } from 'react';
 import type { Conteudo } from '../content/schema';
 import { lerConteudo } from './api';
+import type { PropsDaAba } from './aba';
 import PerfilEditor from './PerfilEditor';
 import ProjetosEditor from './ProjetosEditor';
+import TrajetoriaEditor from './TrajetoriaEditor';
+import AparenciaEditor from './AparenciaEditor';
 
 /*
- * Painel (BL-16). Lê o conteúdo do disco pela API local e abre as abas Perfil (BL-17) e
- * Projetos (BL-18). As abas ficam montadas: trocar de aba não perde o rascunho. Cada aba
+ * Painel (BL-16). Lê o conteúdo do disco pela API local e abre as abas Perfil (BL-17),
+ * Projetos (BL-18), Trajetória e Aparência (BL-19). As abas ficam montadas: trocar de aba não perde o rascunho. Cada aba
  * salva só a sua parte por cima do que está salvo agora (base).
  */
 
 const ABAS = [
   { id: 'perfil', rotulo: 'Perfil' },
   { id: 'projetos', rotulo: 'Projetos' },
+  { id: 'trajetoria', rotulo: 'Trajetória' },
+  { id: 'aparencia', rotulo: 'Aparência' },
 ] as const;
 type Aba = (typeof ABAS)[number]['id'];
+
+const EDITORES: Record<Aba, (props: PropsDaAba) => ReactElement> = {
+  perfil: PerfilEditor,
+  projetos: ProjetosEditor,
+  trajetoria: TrajetoriaEditor,
+  aparencia: AparenciaEditor,
+};
 
 type Estado = { tipo: 'carregando' } | { tipo: 'pronto'; conteudo: Conteudo } | { tipo: 'erro'; mensagem: string };
 
@@ -100,22 +112,20 @@ export default function Painel() {
                 </button>
               ))}
             </div>
-            <section
-              role="tabpanel"
-              id={`${prefixo}-painel-perfil`}
-              aria-labelledby={`${prefixo}-aba-perfil`}
-              hidden={aba !== 'perfil'}
-            >
-              <PerfilEditor inicial={estado.conteudo} base={salvo ?? undefined} onSalvo={setSalvo} />
-            </section>
-            <section
-              role="tabpanel"
-              id={`${prefixo}-painel-projetos`}
-              aria-labelledby={`${prefixo}-aba-projetos`}
-              hidden={aba !== 'projetos'}
-            >
-              <ProjetosEditor inicial={estado.conteudo} base={salvo ?? undefined} onSalvo={setSalvo} />
-            </section>
+            {ABAS.map((a) => {
+              const Editor = EDITORES[a.id];
+              return (
+                <section
+                  key={a.id}
+                  role="tabpanel"
+                  id={`${prefixo}-painel-${a.id}`}
+                  aria-labelledby={`${prefixo}-aba-${a.id}`}
+                  hidden={aba !== a.id}
+                >
+                  <Editor inicial={estado.conteudo} base={salvo ?? undefined} onSalvo={setSalvo} />
+                </section>
+              );
+            })}
           </div>
         )}
       </main>
