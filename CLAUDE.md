@@ -36,15 +36,17 @@ Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 · zod · Vitest + 
 | Build de produção (`dist/`) | `npm run build` |
 | Painel fora do build publicado e 404.html gerada (precisa do `npm ci`) | `bash scripts/verificar-build-vercel.sh` |
 | Celular de 390 px: sem rolagem lateral, alvos ≥ 44 px (Chromium do Playwright) | `bash scripts/verificar-responsivo.sh` |
+| Site publicado é o do repositório, sem o painel (BL-22; também roda depois de cada deploy de produção) | `bash scripts/verificar-site-publicado.sh https://portifolio-react-ashen.vercel.app` |
 | Contêiner do painel só em 127.0.0.1 (precisa de Docker) | `bash scripts/verificar-container.sh` |
 | Painel local (não roda no CI) | `npm run painel` (Docker) ou `npm run admin`, depois abra `http://127.0.0.1:5173/admin` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
 | Arquitetura e ADRs completos | `bash scripts/verificar-arquitetura.sh` |
 | Links internos, CLAUDE.md, skills, backlog | `bash scripts/verificar-docs.sh` |
+| README completo e ADR dos contatos | `bash scripts/verificar-readme.sh` |
 | PR que muda código precisa mudar teste | `node scripts/exigir-testes-no-pr.mjs --base origin/main` |
 
-Tudo de uma vez: `npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash -c 'set -e; for s in scripts/verificar-*.sh; do bash "$s"; done'` (o `verificar-container.sh` precisa do Docker rodando)
+Tudo de uma vez: `npm run lint && npm run typecheck && npm run test:coverage && npm run build && bash -c 'set -e; for s in scripts/verificar-*.sh; do [ "$s" = scripts/verificar-site-publicado.sh ] || bash "$s"; done'` (o `verificar-container.sh` precisa do Docker rodando; o `verificar-site-publicado.sh` confere o site no ar e recebe a URL)
 
 ## Armadilhas conhecidas
 Erros que já aconteceram neste repositório. Não repita.
