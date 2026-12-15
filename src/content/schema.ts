@@ -96,7 +96,12 @@ const semRepetir = <T extends { id: string }>(itens: T[], ctx: z.RefinementCtx) 
 export const conteudoSchema = z.object({
   perfil,
   links: z.array(link),
-  numeros: z.array(z.object({ titulo: texto('o título'), valor: texto('o valor') })),
+  numeros: z.array(
+    z.object({
+      titulo: texto('o rótulo').max(24, 'no máximo 24 caracteres'),
+      valor: texto('o valor').max(6, 'no máximo 6 caracteres'),
+    }),
+  ),
   projetos: z.array(projeto).superRefine(semRepetir),
   experiencias: z.array(experiencia),
   habilidades: z.array(habilidade),

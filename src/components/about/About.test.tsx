@@ -28,7 +28,7 @@ describe('Sobre (BL-56)', () => {
     expect(primeiro).not.toBe(segundo);
   });
 
-  it('os números: valor grande em mono 300 e rótulo embaixo, numa lista de termos', () => {
+  it('os números: valor grande em mono 300 e rótulo embaixo, numa lista com nome', () => {
     renderizar(
       comConteudo({
         numeros: [
@@ -39,9 +39,10 @@ describe('Sobre (BL-56)', () => {
     );
     const lista = screen.getByRole('list', { name: 'Em números' });
     const valor = within(lista).getByText('12');
-    expect(valor.tagName).toBe('DD');
     expect(valor).toHaveClass('font-titulo', 'font-light');
-    expect(within(lista).getByText('anos fictícios').tagName).toBe('DT');
+    const rotulo = within(lista).getByText('anos fictícios');
+    expect(valor.compareDocumentPosition(rotulo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(lista).getAllByRole('listitem')).toHaveLength(2);
     expect(within(lista).getByText('+7')).toBeInTheDocument();
   });
 
