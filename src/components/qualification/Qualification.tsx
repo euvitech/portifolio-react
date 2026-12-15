@@ -1,86 +1,37 @@
-import { useState } from 'react';
-import './qualification.css';
 import { useConteudo } from '../../content/conteudo';
-import { ordenarExperiencias } from './experiencias';
-import Icone from '../icones/Icone';
 import Secao from '../layout/Secao';
-import type { NomeDoIcone } from '../icones/svgs';
+import { ordenarExperiencias } from './experiencias';
 
-type Aba = 'educacao' | 'trabalho';
+/*
+ * Trajetória (BL-13, BL-57), como no design: uma lista única, trabalho e educação juntos, da mais
+ * recente para a mais antiga. Cada linha tem o período, o cargo com a instituição e a etiqueta do tipo;
+ * no celular as colunas empilham.
+ */
 
-const ABAS: { id: Aba; rotulo: string; icone: NomeDoIcone }[] = [
-  { id: 'educacao', rotulo: 'Educação', icone: 'uil-graduation-cap' },
-  { id: 'trabalho', rotulo: 'Experiência', icone: 'uil-briefcase-alt' },
-];
+const ETIQUETA = { trabalho: 'Trabalho', educacao: 'Educação' } as const;
+
+// "2022 - Atual" vira "2022 — Atual", como no design; o conteúdo guarda o texto como foi digitado.
+const comTravessao = (periodo: string) => periodo.replace(/\s+[-–]\s+/g, ' — ');
 
 const Qualification = () => {
   const { experiencias } = useConteudo();
-  const [aba, setAba] = useState<Aba>('educacao');
 
   return (
     <Secao secao="trajetoria" titulo="Trajetória">
-      <div className="qualification__container container">
-        <div className="qualification__tabs">
-          {ABAS.map((a) => (
-            <button
-              type="button"
-              key={a.id}
-              className={
-                aba === a.id ? 'qualification__button qualification__active button--flex' : 'qualification__button button--flex'
-              }
-              aria-pressed={aba === a.id}
-              onClick={() => setAba(a.id)}
-            >
-              <Icone nome={a.icone} className="qualification__icon" />
-              {a.rotulo}
-            </button>
-          ))}
-        </div>
-
-        <div className="qualification__sections">
-          {ABAS.map((a) => (
-            <div key={a.id} className="qualification__content" hidden={aba !== a.id}>
-              {ordenarExperiencias(experiencias)
-                .filter((e) => e.tipo === a.id)
-                .map((e, i) => {
-                  const dados = (
-                    <div>
-                      <h3 className="qualification__title">{e.cargo}</h3>
-                      <span className="qualification__subtitle">{e.instituicao}</span>
-                      <div className="qualification__calendar">
-                        <Icone nome="uil-calendar-alt" />
-                        {e.periodo}
-                      </div>
-                    </div>
-                  );
-                  const linha = (
-                    <div>
-                      <span className="qualification__rounder"></span>
-                      <span className="qualification__line"></span>
-                    </div>
-                  );
-                  // Linha do tempo em zigue-zague: pares à esquerda, ímpares à direita.
-                  return (
-                    <div className="qualification__data" key={`${e.cargo}-${e.periodo}`}>
-                      {i % 2 === 0 ? (
-                        <>
-                          {dados}
-                          {linha}
-                        </>
-                      ) : (
-                        <>
-                          <div></div>
-                          {linha}
-                          {dados}
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
+      <ol aria-label="Trajetória" className="flex flex-col border-b border-linha">
+        {ordenarExperiencias(experiencias).map((e) => (
+          <li key={`${e.cargo}-${e.periodo}`} className="flex flex-wrap gap-x-34 gap-y-5 border-t border-linha py-21">
+            <p className="flex-[1_1_200px] font-titulo text-[0.8125rem] tracking-[0.1em] text-apoio uppercase">
+              {comTravessao(e.periodo)}
+            </p>
+            <div className="min-w-0 flex-[1.618_1_320px]">
+              <h3 className="font-texto text-corpo font-semibold text-texto">{e.cargo}</h3>
+              <p className="mt-5 text-apoio">{e.instituicao}</p>
             </div>
-          ))}
-        </div>
-      </div>
+            <p className="font-titulo text-[0.6875rem] tracking-[0.16em] text-destaque uppercase">{ETIQUETA[e.tipo]}</p>
+          </li>
+        ))}
+      </ol>
     </Secao>
   );
 };

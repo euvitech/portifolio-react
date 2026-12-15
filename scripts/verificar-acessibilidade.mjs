@@ -94,22 +94,9 @@ for (const tema of ['claro', 'escuro']) {
   await contexto.close();
 }
 
-// 3. Controles que trocam conteúdo, só pelo teclado: abas da trajetória.
-{
-  const { contexto, pagina } = await abrir('escuro', '/');
-  const experiencia = pagina.getByRole('button', { name: 'Experiência' });
-  await experiencia.focus();
-  await pagina.keyboard.press('Space');
-  if ((await experiencia.getAttribute('aria-pressed')) !== 'true')
-    falhas.push('trajetória: Espaço em "Experiência" não trocou de aba');
-  const visiveis = await pagina.locator('.qualification__content:visible').count();
-  if (visiveis !== 1) falhas.push(`trajetória: ${visiveis} listas visíveis depois de trocar de aba (deveria ser 1)`);
-  await contexto.close();
-}
-
 await navegador.close();
 if (falhas.length) {
   for (const f of [...new Set(falhas)]) console.error(`FALHA: ${f}`);
   process.exit(1);
 }
-console.log(`verificar-acessibilidade: ${url} sem violação séria do axe nos dois temas; teclado do início ao contato e nas abas da trajetória.`);
+console.log(`verificar-acessibilidade: ${url} sem violação séria do axe nos dois temas e teclado do início ao contato.`);

@@ -37,7 +37,7 @@ Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 · zod · Vitest + 
 | Painel fora do build publicado e 404.html gerada (precisa do `npm ci`) | `bash scripts/verificar-build-vercel.sh` |
 | Celular de 390 px: sem rolagem lateral, alvos ≥ 44 px (Chromium do Playwright) | `bash scripts/verificar-responsivo.sh` |
 | Cabeçalhos de segurança do `vercel.json` no preview do Vite, e a CSP sem bloquear nada no Chromium (BL-23; com `--url`, no site publicado, também depois de cada deploy) | `bash scripts/verificar-cabecalhos.sh --local` |
-| Acessibilidade no Chromium: axe nos temas claro e escuro e tudo pelo teclado, inclusive as abas da trajetória (BL-24; aceita `--url`) | `bash scripts/verificar-acessibilidade.sh` |
+| Acessibilidade no Chromium: axe nos temas claro e escuro e tudo pelo teclado (BL-24; aceita `--url`) | `bash scripts/verificar-acessibilidade.sh` |
 | Lighthouse no celular com pelo menos 90 nas 4 categorias, e fonte pré-carregada (BL-24; aceita `--url`) | `bash scripts/verificar-desempenho.sh` |
 | Ícones usados no código viram SVG embutido em `src/components/icones/svgs.ts` (rode depois de usar um ícone novo; um teste acusa se esquecer) | `npm run icones` |
 | Site publicado é o do repositório, sem o painel (BL-22; também roda depois de cada deploy de produção) | `bash scripts/verificar-site-publicado.sh https://portifolio-react-ashen.vercel.app` |
