@@ -52,6 +52,8 @@ jobs:
         run: bash scripts/verificar-arquitetura.sh
       - name: Links internos, CLAUDE.md, skills e backlog (BL-07)
         run: bash scripts/verificar-docs.sh
+      - name: README completo e ADR dos contatos (BL-25)
+        run: bash scripts/verificar-readme.sh
 
   conteiner:
     name: Contêiner do painel
