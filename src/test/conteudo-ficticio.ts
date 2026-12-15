@@ -24,8 +24,8 @@ export const conteudoFicticio: Conteudo = {
     { rede: 'linkedin', url: 'https://linkedin.com/in/fulana-ficticia' },
   ],
   numeros: [
-    { titulo: 'Experiência', valor: '9 anos fictícios' },
-    { titulo: 'Projetos', valor: '+ 42' },
+    { titulo: 'anos fictícios', valor: '9' },
+    { titulo: 'projetos fictícios', valor: '+42' },
   ],
   projetos: [
     {

@@ -7,12 +7,13 @@ import { conteudoFicticio } from './test/conteudo-ficticio';
 import type { Conteudo } from './content/schema';
 
 // Cada seção da aparência aparece no site só quando o conteúdo a liga (BL-13 e BL-19).
-const ANCORA: Record<(typeof SECOES)[number], string> = {
-  projetos: 'projetos',
-  sobre: 'sobre',
-  habilidades: 'habilidades',
-  trajetoria: 'experiencia',
-  contato: 'contato',
+// Habilidades é um bloco dentro do Sobre desde a BL-56.
+const ALVO: Record<(typeof SECOES)[number], string> = {
+  projetos: 'section#projetos',
+  sobre: 'section#sobre',
+  habilidades: 'section#sobre #habilidades',
+  trajetoria: 'section#experiencia',
+  contato: 'section#contato',
 };
 
 const comSecoes = (secoes: Partial<Conteudo['aparencia']['secoes']>): Conteudo => ({
@@ -30,15 +31,16 @@ const renderizar = (conteudo: Conteudo) =>
 describe('seções desligáveis pelo conteúdo (BL-13)', () => {
   it.each(SECOES)('a seção "%s" some quando o conteúdo a desliga e fica quando liga', (id) => {
     const ligada = renderizar(comSecoes({ [id]: true }));
-    expect(ligada.querySelector(`section#${ANCORA[id]}`), 'ligada').not.toBeNull();
+    expect(ligada.querySelector(ALVO[id]), 'ligada').not.toBeNull();
 
     const desligada = renderizar(comSecoes({ [id]: false }));
-    expect(desligada.querySelector(`section#${ANCORA[id]}`), 'desligada').toBeNull();
+    expect(desligada.querySelector(ALVO[id]), 'desligada').toBeNull();
   });
 
   it('desligar uma seção não mexe nas outras', () => {
-    const container = renderizar(comSecoes({ sobre: false }));
-    expect(container.querySelector('section#habilidades')).not.toBeNull();
+    const container = renderizar(comSecoes({ habilidades: false }));
+    expect(container.querySelector('section#sobre')).not.toBeNull();
     expect(container.querySelector('section#contato')).not.toBeNull();
+    expect(container.querySelectorAll('main section[id]')).toHaveLength(5);
   });
 });

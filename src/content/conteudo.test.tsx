@@ -24,13 +24,9 @@ describe('o site mostra o que vem de useConteudo()', () => {
     expect(screen.getByText(/Cidade Fictícia · UF/)).toBeInTheDocument();
     expect(screen.getByText('Bio curta fictícia para o início.')).toBeInTheDocument();
     expect(screen.getByText('Texto fictício da seção sobre.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /download cv/i })).toHaveAttribute('href', '/uploads/cv/cv-ficticio.pdf');
-    expect(screen.getByRole('img', { name: 'Foto de Fulana de Tal' })).toHaveAttribute(
-      'src',
-      '/uploads/perfil/sobre-ficticia.png',
-    );
-    // A foto saiu do início (ADR-009): o design não tem foto na primeira tela.
-    expect(screen.queryByRole('img', { name: 'Foto de perfil de Fulana de Tal' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /baixar cv/i })).toHaveAttribute('href', '/uploads/cv/cv-ficticio.pdf');
+    // As fotos saíram do início e do Sobre (ADRs 009 e 010): o design não tem foto.
+    expect(screen.queryByRole('img', { name: /^Foto/ })).not.toBeInTheDocument();
   });
 
   it('nada do conteúdo real fica fixo nos componentes', () => {
@@ -60,8 +56,10 @@ describe('o site mostra o que vem de useConteudo()', () => {
 
   it('números da seção sobre', () => {
     renderizar();
-    expect(screen.getByText('9 anos fictícios')).toBeInTheDocument();
-    expect(screen.getByText('+ 42')).toBeInTheDocument();
+    const numeros = within(screen.getByRole('list', { name: 'Em números' }));
+    expect(numeros.getByText('9')).toBeInTheDocument();
+    expect(numeros.getByText('anos fictícios')).toBeInTheDocument();
+    expect(numeros.getByText('+42')).toBeInTheDocument();
   });
 
   it('projetos: só os visíveis, na ordem do conteúdo, e o filtro por categoria', () => {
