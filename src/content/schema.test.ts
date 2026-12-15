@@ -125,6 +125,11 @@ describe('validarConteudo', () => {
       'aparencia.temaPadrao: use claro, escuro ou sistema',
     ],
     [
+      'descrição de projeto com mais de 90 caracteres (BL-65)',
+      (c: typeof conteudoFicticio) => (c.projetos[0].descricao = 'a'.repeat(91)),
+      'projetos.0.descricao: no máximo 90 caracteres',
+    ],
+    [
       'dois projetos com o mesmo id',
       (c: typeof conteudoFicticio) => (c.projetos[1].id = c.projetos[0].id),
       'projetos: id repetido: "projeto-a"',
@@ -160,6 +165,17 @@ describe('experiências: início ordenável (BL-13)', () => {
     const resultado = validarConteudo(com((c) => (c.experiencias[0].inicio = inicio)));
     expect(resultado.ok).toBe(false);
     expect(resultado.erros.some((e) => e.startsWith('experiencias.0.inicio:'))).toBe(true);
+  });
+
+  it('descrição de projeto é opcional e aceita até 90 caracteres (BL-65)', () => {
+    expect(validarConteudo(com((c) => delete c.projetos[0].descricao)).ok).toBe(true);
+    expect(validarConteudo(com((c) => (c.projetos[0].descricao = 'a'.repeat(90)))).ok).toBe(true);
+  });
+
+  it('o portfolio.json do repositório tem descrição em todo projeto visível (BL-65)', () => {
+    const resultado = validarConteudo(JSON.parse(textoDoRepositorio));
+    if (!resultado.ok) throw new Error(resultado.erros.join('\n'));
+    for (const p of resultado.conteudo.projetos.filter((p) => p.visivel)) expect(p.descricao, p.id).toBeTruthy();
   });
 
   it('o portfolio.json do repositório tem início em toda experiência', () => {

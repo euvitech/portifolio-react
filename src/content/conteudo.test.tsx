@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import App from '../App';
 import { conteudoFicticio } from '../test/conteudo-ficticio';
@@ -62,14 +62,11 @@ describe('o site mostra o que vem de useConteudo()', () => {
     expect(numeros.getByText('+42')).toBeInTheDocument();
   });
 
-  it('projetos: só os visíveis, na ordem do conteúdo, e o filtro por categoria', () => {
+  it('projetos: só os visíveis, na ordem do conteúdo, com a descrição (BL-65)', () => {
     renderizar();
-    const titulos = () => screen.queryAllByRole('heading', { name: /^Projeto .* Fictício$/ }).map((h) => h.textContent);
-    expect(titulos()).toEqual(['Projeto Beta Fictício', 'Projeto Alfa Fictício']);
-    fireEvent.click(screen.getByRole('button', { name: /^Web/ }));
-    expect(titulos()).toEqual(['Projeto Alfa Fictício']);
-    fireEvent.click(screen.getByRole('button', { name: /^Todos/ }));
-    expect(titulos()).toHaveLength(2);
+    const titulos = screen.queryAllByRole('heading', { name: /^Projeto .* Fictício$/ }).map((h) => h.textContent);
+    expect(titulos).toEqual(['Projeto Beta Fictício', 'Projeto Alfa Fictício']);
+    expect(screen.getByText('Descrição fictícia do projeto alfa.')).toBeInTheDocument();
   });
 
   it('capa do projeto com texto alternativo descritivo', () => {

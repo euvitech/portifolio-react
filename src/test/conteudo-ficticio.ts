@@ -31,6 +31,7 @@ export const conteudoFicticio: Conteudo = {
     {
       id: 'projeto-a',
       titulo: 'Projeto Alfa Fictício',
+      descricao: 'Descrição fictícia do projeto alfa.',
       categoria: 'web',
       link: 'https://exemplo.com/alfa',
       capa: '/uploads/projetos/alfa.jpg',
@@ -40,6 +41,7 @@ export const conteudoFicticio: Conteudo = {
     {
       id: 'projeto-b',
       titulo: 'Projeto Beta Fictício',
+      descricao: 'Descrição fictícia do projeto beta.',
       categoria: 'design',
       link: 'https://exemplo.com/beta',
       capa: '/uploads/projetos/beta.jpg',
