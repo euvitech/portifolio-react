@@ -27,11 +27,11 @@ function pagina404(): Plugin {
 }
 
 /**
- * Pré-carrega a foto e as fontes do início (BL-24). Os nomes têm hash do build, então o link é posto
- * no index.html depois que o Vite gera os arquivos. Só a Inter 400 latina, a do texto corrido: medido no
- * Lighthouse, mais fontes no preload disputam banda com a foto e atrasam a primeira pintura.
+ * Pré-carrega as fontes da primeira tela (BL-24, BL-55). Os nomes têm hash do build, então o link é
+ * posto no index.html depois que o Vite gera os arquivos. Desde a BL-55 o início não tem foto: o maior
+ * elemento da primeira tela é o nome, em JetBrains Mono 300, e o texto corrido é Inter 400.
  */
-export const FONTES_DO_INICIO = ["inter-latin-400-normal"];
+export const FONTES_DO_INICIO = ["jetbrains-mono-latin-300-normal", "inter-latin-400-normal"];
 
 function precarregarInicio(): Plugin {
   return {
@@ -41,26 +41,15 @@ function precarregarInicio(): Plugin {
       order: "post",
       handler(_html, contexto) {
         const arquivos = Object.keys(contexto.bundle ?? {}).filter((f) => f.endsWith(".woff2"));
-        // A foto do início é o maior elemento da primeira tela (LCP); sem isto, só é pedida depois do JS.
-        const conteudo = JSON.parse(readFileSync(resolve(import.meta.dirname, "src/content/portfolio.json"), "utf8")) as {
-          perfil: { foto: string };
-        };
-        const foto = {
-          tag: "link",
-          attrs: { rel: "preload", href: conteudo.perfil.foto, as: "image", fetchpriority: "high" },
-          injectTo: "head-prepend" as const,
-        };
-        return [foto, ...FONTES_DO_INICIO.flatMap((nome) => {
+        return FONTES_DO_INICIO.map((nome) => {
           const arquivo = arquivos.find((f) => f.includes(`${nome}-`));
           if (!arquivo) throw new Error(`precarregarInicio: o build não gerou a fonte ${nome}`);
-          return [
-            {
-              tag: "link",
-              attrs: { rel: "preload", href: `/${arquivo}`, as: "font", type: "font/woff2", crossorigin: "" },
-              injectTo: "head-prepend" as const,
-            },
-          ];
-        })];
+          return {
+            tag: "link",
+            attrs: { rel: "preload", href: `/${arquivo}`, as: "font", type: "font/woff2", crossorigin: "" },
+            injectTo: "head-prepend" as const,
+          };
+        });
       },
     },
   };

@@ -17,10 +17,11 @@ const renderizar = () =>
   );
 
 describe('o site mostra o que vem de useConteudo()', () => {
-  it('perfil: nome, função, bio, sobre e CV', () => {
+  it('perfil: nome, frase, bio, cidade, sobre e CV', () => {
     renderizar();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Fulana de Tal');
-    expect(screen.getByText('Engenheira de Testes')).toBeInTheDocument();
+    expect(screen.getByText('Frase de destaque fictícia.')).toBeInTheDocument();
+    expect(screen.getByText(/Cidade Fictícia · UF/)).toBeInTheDocument();
     expect(screen.getByText('Bio curta fictícia para o início.')).toBeInTheDocument();
     expect(screen.getByText('Texto fictício da seção sobre.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /download cv/i })).toHaveAttribute('href', '/uploads/cv/cv-ficticio.pdf');
@@ -28,9 +29,8 @@ describe('o site mostra o que vem de useConteudo()', () => {
       'src',
       '/uploads/perfil/sobre-ficticia.png',
     );
-    expect(screen.getByRole('img', { name: 'Foto de perfil de Fulana de Tal' }).style.backgroundImage).toContain(
-      '/uploads/perfil/foto-ficticia.png',
-    );
+    // A foto saiu do início (ADR-009): o design não tem foto na primeira tela.
+    expect(screen.queryByRole('img', { name: 'Foto de perfil de Fulana de Tal' })).not.toBeInTheDocument();
   });
 
   it('nada do conteúdo real fica fixo nos componentes', () => {

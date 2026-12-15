@@ -25,7 +25,9 @@ const arquivo = z
 const perfil = z.object({
   nome: texto('o nome'),
   funcao: texto('a função'),
+  frase: texto('a frase de destaque').max(120, 'no máximo 120 caracteres'),
   bio: texto('a bio').max(280, 'no máximo 280 caracteres'),
+  local: texto('a cidade').max(40, 'no máximo 40 caracteres'),
   sobre: texto('o texto sobre').max(600, 'no máximo 600 caracteres'),
   foto: arquivo,
   fotoSobre: arquivo,

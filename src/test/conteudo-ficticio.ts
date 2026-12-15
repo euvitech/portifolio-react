@@ -5,7 +5,9 @@ export const conteudoFicticio: Conteudo = {
   perfil: {
     nome: 'Fulana de Tal',
     funcao: 'Engenheira de Testes',
+    frase: 'Frase de destaque fictícia.',
     bio: 'Bio curta fictícia para o início.',
+    local: 'Cidade Fictícia · UF',
     sobre: 'Texto fictício da seção sobre.',
     foto: '/uploads/perfil/foto-ficticia.png',
     fotoSobre: '/uploads/perfil/sobre-ficticia.png',

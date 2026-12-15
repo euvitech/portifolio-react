@@ -3,13 +3,19 @@ import { interpretarComando } from './comandos';
 
 /* Barra de comando do início (BL-11): atalho válido leva à seção; o resto vira ajuda em texto. */
 
-const todas = { sobre: true, projetos: true, contato: true };
+const todas = { sobre: true, projetos: true, trajetoria: true, contato: true };
 
 describe('interpretarComando', () => {
   it('atalho válido leva à seção', () => {
     expect(interpretarComando('projetos', todas)).toEqual({ tipo: 'ir', destino: 'projetos' });
     expect(interpretarComando('sobre', todas)).toEqual({ tipo: 'ir', destino: 'sobre' });
     expect(interpretarComando('contato', todas)).toEqual({ tipo: 'ir', destino: 'contato' });
+  });
+
+  it('experiência, com ou sem acento, leva à trajetória (BL-55)', () => {
+    expect(interpretarComando('experiência', todas)).toEqual({ tipo: 'ir', destino: 'experiencia' });
+    expect(interpretarComando('experiencia', todas)).toEqual({ tipo: 'ir', destino: 'experiencia' });
+    expect(interpretarComando('experiencia', { ...todas, trajetoria: false })).toMatchObject({ tipo: 'ajuda' });
   });
 
   it('cv baixa o currículo', () => {
@@ -24,7 +30,7 @@ describe('interpretarComando', () => {
   it('comando desconhecido mostra ajuda com o que foi digitado e os comandos que existem', () => {
     expect(interpretarComando('xyz', todas)).toEqual({
       tipo: 'ajuda',
-      mensagem: 'Comando "xyz" não existe. Tente: projetos, sobre, contato, cv.',
+      mensagem: 'Comando "xyz" não existe. Tente: projetos, sobre, experiência, contato, cv.',
     });
   });
 
@@ -32,21 +38,27 @@ describe('interpretarComando', () => {
     for (const texto of ['', '   ', '/']) {
       expect(interpretarComando(texto, todas)).toEqual({
         tipo: 'ajuda',
-        mensagem: 'Digite um comando e aperte Enter: projetos, sobre, contato, cv.',
+        mensagem: 'Digite um comando e aperte Enter: projetos, sobre, experiência, contato, cv.',
       });
     }
   });
 
   it('ajuda e help listam os comandos', () => {
-    expect(interpretarComando('ajuda', todas)).toEqual({ tipo: 'ajuda', mensagem: 'Comandos: projetos, sobre, contato, cv.' });
-    expect(interpretarComando('help', todas)).toEqual({ tipo: 'ajuda', mensagem: 'Comandos: projetos, sobre, contato, cv.' });
+    expect(interpretarComando('ajuda', todas)).toEqual({
+      tipo: 'ajuda',
+      mensagem: 'Comandos: projetos, sobre, experiência, contato, cv.',
+    });
+    expect(interpretarComando('help', todas)).toEqual({
+      tipo: 'ajuda',
+      mensagem: 'Comandos: projetos, sobre, experiência, contato, cv.',
+    });
   });
 
   it('seção desligada no conteúdo não é atalho nem aparece na ajuda', () => {
     const semProjetos = { ...todas, projetos: false };
     expect(interpretarComando('projetos', semProjetos)).toEqual({
       tipo: 'ajuda',
-      mensagem: 'Comando "projetos" não existe. Tente: sobre, contato, cv.',
+      mensagem: 'Comando "projetos" não existe. Tente: sobre, experiência, contato, cv.',
     });
   });
 });

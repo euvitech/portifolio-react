@@ -3,13 +3,14 @@
  * conteúdo e diz o que fazer. Seção desligada não vira atalho nem aparece na ajuda.
  */
 
-export type SecoesDaBarra = { sobre: boolean; projetos: boolean; contato: boolean };
+export type SecoesDaBarra = { sobre: boolean; projetos: boolean; trajetoria: boolean; contato: boolean };
 
 export type Acao = { tipo: 'ir'; destino: string } | { tipo: 'cv' } | { tipo: 'ajuda'; mensagem: string };
 
-const ATALHOS: { comando: string; secao: keyof SecoesDaBarra; destino: string }[] = [
+const ATALHOS: { comando: string; outros?: string[]; secao: keyof SecoesDaBarra; destino: string }[] = [
   { comando: 'projetos', secao: 'projetos', destino: 'projetos' },
   { comando: 'sobre', secao: 'sobre', destino: 'sobre' },
+  { comando: 'experiência', outros: ['experiencia'], secao: 'trajetoria', destino: 'experiencia' },
   { comando: 'contato', secao: 'contato', destino: 'contato' },
 ];
 
@@ -24,7 +25,7 @@ export function interpretarComando(texto: string, secoes: SecoesDaBarra): Acao {
   if (!comando) return { tipo: 'ajuda', mensagem: `Digite um comando e aperte Enter: ${lista}.` };
   if (comando === 'ajuda' || comando === 'help') return { tipo: 'ajuda', mensagem: `Comandos: ${lista}.` };
   if (comando === 'cv') return { tipo: 'cv' };
-  const atalho = ATALHOS.find((a) => a.comando === comando && secoes[a.secao]);
+  const atalho = ATALHOS.find((a) => (a.comando === comando || a.outros?.includes(comando)) && secoes[a.secao]);
   if (atalho) return { tipo: 'ir', destino: atalho.destino };
   return { tipo: 'ajuda', mensagem: `Comando "${texto.trim()}" não existe. Tente: ${lista}.` };
 }

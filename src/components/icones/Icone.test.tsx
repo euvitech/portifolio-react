@@ -26,7 +26,7 @@ describe('ícones em SVG (BL-24)', () => {
 
   it('acha os ícones do código, inclusive os de marcas (bxl-) e sólidos (bxs-)', () => {
     expect(iconesUsados(raiz)).toEqual(
-      expect.arrayContaining(['uil-arrow-down', 'bx-badge-check', 'bxl-whatsapp', 'bxs-castle']),
+      expect.arrayContaining(['uil-calendar-alt', 'bx-badge-check', 'bxl-whatsapp', 'bxs-castle']),
     );
   });
 
