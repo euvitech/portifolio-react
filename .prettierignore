@@ -1,0 +1,2 @@
+# Gerado por scripts/gerar-icones.mjs (npm run icones); um teste compara com a saída do gerador.
+src/components/icones/svgs.ts
