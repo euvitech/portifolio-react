@@ -13,6 +13,11 @@ describe('configuração do Vite (BL-01)', () => {
     expect(html).not.toContain('../src/index.js');
   });
 
+  it('tem favicon do próprio site, o logo (sem 404 no console, BL-55)', () => {
+    expect(ler('index.html')).toContain('<link rel="icon" type="image/svg+xml" href="/favicon.svg" />');
+    expect(ler('public/favicon.svg')).toContain('r="47.5"');
+  });
+
   it('não sobra nada do Create React App', () => {
     const pacote = JSON.parse(ler('package.json'));
     const deps = { ...pacote.dependencies, ...pacote.devDependencies };

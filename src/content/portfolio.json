@@ -2,7 +2,9 @@
   "perfil": {
     "nome": "Vinicius P.",
     "funcao": "Desenvolvedor Front-End",
-    "bio": "Autodidata em codificação, aprendeu design na prática. Adoro destilar assuntos altamente complexos em premissas limpas como um simples pensador que duvida.",
+    "frase": "Desenvolvedor front-end que também desenha a interface.",
+    "bio": "Autodidata em código, aprendi design na prática. Gosto de transformar assuntos complexos em ideias simples, e de construir com IA ao lado.",
+    "local": "Brasília · DF",
     "sobre": "Nascido em 2003, nascido no Brasil. Autodidata em codificação, aprendeu design na prática. Adoro destilar assuntos altamente complexos em premissas limpas como um simples pensador que duvida. Explorar com minhas mãos e olhos, tocando e examinando o mundo com racionalismo e curiosidades. Eu sou um criador natural, Atualmente, participando como programador Front-end em serviços B2B",
     "foto": "/uploads/perfil/foto.webp",
     "fotoSobre": "/uploads/perfil/sobre.webp",

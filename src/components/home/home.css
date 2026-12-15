@@ -1,272 +1,8 @@
-.home__container {
-  row-gap: 7.336rem;
-}
+/* Início (BL-55): só o que o Tailwind não faz — animações do card áureo e o cursor. */
 
-.home__content {
-  grid-template-columns: 116px repeat(2, 1fr);
-  padding-top: 5.764rem;
-  column-gap: 2.096rem;
-  align-items: center;
-}
-
-.home__social {
-  display: grid;
-  grid-template-columns: max-content;
-  row-gap: 0.262rem;
-}
-
-/* Alvo de toque de 44 px, mesmo com o ícone de 21 px (BL-15). */
-.home__social-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--spacing-alvo);
-  height: var(--spacing-alvo);
-  font-size: 1.31rem;
-  color: var(--title-color);
-}
-
-.home__social-icon:hover {
-  color: var(--title-color-dark);
-}
-
-.home__title {
-  font-size: var(--big-font-size);
-  margin-bottom: var(--mb-0-25);
-}
-
-.home__hand-luz {
-  fill: var(--tema-destaque);
-}
-
-.home__hand-sombra {
-  fill: color-mix(in srgb, var(--tema-destaque) 70%, var(--tema-texto));
-}
-
-.home__hand-brilho {
-  fill: var(--tema-superficie);
-}
-
-.home__hand {
-  width: 45px;
-  height: 45px;
-  margin-left: 0.4192rem;
-}
-
-.home__subtitle {
-  position: relative;
-  padding-left: 5.24rem;
-  font-weight: var(--font-normal);
-  margin-bottom: var(--mb-1);
-}
-
-.home__subtitle::before {
-  content: " ";
-  position: absolute;
-  width: 70px;
-  height: 1px;
-  background-color: var(--text-color);
-  left: 0;
-  top: 0.9825rem;
-}
-
-.home__description {
-  color: var(--color-comment);
-  max-width: 400px;
-  margin-bottom: var(--mb-3);
-}
-
-.home__img {
-  background-color: var(--container-color);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  box-shadow: inset 0 0 0 9px color-mix(in srgb, var(--tema-superficie) 10%, transparent);
-  order: 1;
-  justify-self: center;
-  width: 300px;
-  height: 300px;
-
-  animation: profile__animate 8s ease-in-out infinite 1s;
-}
-
-@keyframes profile__animate {
-  0% {
-    border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
-  }
-
-  50% {
-    border-radius: 30% 60% 70% 40%/50% 60% 30% 60%;
-  }
-
-  100% {
-    border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
-  }
-}
-
-.home__scroll {
-  margin-left: 9.694rem;
-}
-
-.wheel {
-  animation: scroll 2s ease infinite;
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateY(0);
-  }
-
-  30% {
-    transform: translateY(3.93rem);
-  }
-}
-
-.home__scroll-name {
-  color: var(--title-color);
-  font-weight: var(--font-medium);
-  margin-right: var(--mb-0-25);
-  margin-left: 2px;
-}
-
-.home__scroll-arrow {
-  font-size: 1.31rem;
-  color: var(--title-color);
-}
-
-/* BREAKPOINTS */
-
-/* For large devices */
-@media screen and (max-width: 992px) {
-  .home__content {
-    grid-template-columns: 100px repeat(2, 1fr);
-    column-gap: 1.31rem;
-  }
-
-  .home__hand {
-    width: 26px;
-    height: 26px;
-  }
-
-  .home__subtitle {
-    padding-left: 3.93rem;
-    margin-bottom: var(--mb-1);
-  }
-
-  .home__subtitle::before {
-    width: 42px;
-    top: 0.8515rem;
-  }
-
-  .home__description {
-    max-width: initial;
-    margin-bottom: var(--mb-2-5);
-  }
-
-  .home__img {
-    width: 250px;
-    height: 250px;
-    box-shadow: inset 0 0 0 8px color-mix(in srgb, var(--tema-superficie) 10%, transparent);
-  }
-
-  .home__scroll {
-    margin-left: 7.86rem;
-  }
-}
-
-/* For medium devices */
-@media screen and (max-width: 768px) {
-  .home__content {
-    grid-template-columns: 0.5fr 3fr;
-    padding-top: 0rem;
-  }
-
-  .home__img {
-    order: initial;
-    justify-self: initial;
-  }
-
-  .home__data {
-    grid-column: 1/3;
-  }
-
-  .home__subtitle {
-    padding-left: 1.6375rem;
-    margin-bottom: var(--mb-1);
-  }
-
-  .home__subtitle::before {
-    width: 20px;
-    top: 0.8515rem;
-  }
-
-  .home__description {
-    max-width: 32ch;
-  }
-
-  .home__img {
-    box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--tema-superficie) 10%, transparent);
-    width: 200px;
-    height: 200px;
-  }
-
-  .home__scroll {
-    display: none;
-  }
-}
-
-@media screen and (max-width: 350px) {
-  .home__img {
-    width: 180px;
-    height: 180px;
-  }
-
-  .home__hand {
-    width: 22px;
-    height: 22px;
-  }
-}
-
-/* LOGO QUE SE DESENHA (BL-11): cada traço tem pathLength=1; um depois do outro, pela --ordem. */
-.logo-desenhado {
-  display: block;
-  width: 144px;
-  height: auto;
-  margin-bottom: var(--mb-1);
-}
-
-.logo-desenhado__traco {
-  stroke: var(--tema-destaque);
-  stroke-width: 4;
-}
-
-.logo-desenhado__espiral {
-  stroke: var(--tema-apoio);
-  stroke-width: 1.5;
-}
-
-.logo-desenhado[data-animado="true"] .logo-desenhado__traco {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: desenhar-traco 0.62s ease-out forwards;
-  animation-delay: calc(var(--ordem) * 0.38s);
-}
-
-@keyframes desenhar-traco {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* "hello, world_" com o cursor piscando (some com o movimento reduzido, pela regra de tokens.css). */
-.home__ola {
-  font-family: var(--font-titulo);
-  color: var(--tema-destaque);
-  margin-bottom: var(--mb-0-5);
-}
-
-.home__cursor {
-  animation: piscar-cursor 1.2s steps(1) infinite;
+/* Cursor "_" piscando. */
+.cursor-piscando {
+  animation: piscar-cursor 1.1s steps(1) infinite;
 }
 
 @keyframes piscar-cursor {
@@ -275,77 +11,85 @@
   }
 }
 
+/* Linhas de varredura no tema escuro, como num monitor. */
+[data-tema="escuro"] .card-aureo {
+  background-image: repeating-linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--tema-fundo) 70%, transparent) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.card-aureo__grade {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tema-destaque) 22%, transparent);
+  stroke-width: 1;
+}
+
+.card-aureo__espiral {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tema-destaque) 45%, transparent);
+  stroke-width: 1.2;
+}
+
+/* LOGO QUE SE DESENHA: cada traço tem pathLength=1; um depois do outro, pela --ordem, em ciclos de 8 s. */
+.logo-desenhado__traco {
+  stroke: var(--tema-destaque);
+  stroke-width: 1.3;
+}
+
+.card-aureo[data-animado="true"] .logo-desenhado__traco,
+.card-aureo[data-animado="true"] .card-aureo__espiral {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: desenhar-traco 8s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+  animation-delay: calc(0.1s + var(--ordem, 0) * 0.36s);
+}
+
+@keyframes desenhar-traco {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  40% {
+    stroke-dashoffset: 0;
+  }
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.card-aureo__varredura {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: var(--tema-destaque);
+  opacity: 0.5;
+  animation: varrer 8s linear infinite;
+}
+
+@keyframes varrer {
+  to {
+    top: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .logo-desenhado__traco {
+  .cursor-piscando,
+  .card-aureo[data-animado] .logo-desenhado__traco,
+  .card-aureo[data-animado] .card-aureo__espiral {
     stroke-dasharray: none;
     stroke-dashoffset: 0;
     animation: none;
   }
 
-  .home__cursor {
-    animation: none;
+  .card-aureo__varredura {
+    display: none;
   }
-}
-
-/* BARRA DE COMANDO (BL-11) */
-.barra-comando {
-  margin-top: var(--mb-2);
-  max-width: 34rem;
-  font-family: var(--font-titulo);
-}
-
-.barra-comando__rotulo {
-  display: block;
-  font-size: var(--small-font-size);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--tema-apoio);
-  margin-bottom: var(--mb-0-25);
-}
-
-.barra-comando__linha {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--tema-borda-campo);
-  border-radius: 0.5rem;
-  background-color: var(--tema-superficie);
-  padding-left: 0.75rem;
-}
-
-.barra-comando__prompt {
-  color: var(--tema-destaque);
-}
-
-.barra-comando__campo {
-  flex: 1;
-  min-width: 0;
-  min-height: var(--spacing-alvo);
-  border: 0;
-  background: transparent;
-  color: var(--tema-texto);
-  font: inherit;
-}
-
-.barra-comando__botao {
-  min-height: var(--spacing-alvo);
-  min-width: var(--spacing-alvo);
-  padding: 0 1rem;
-  border: 0;
-  border-radius: 0 0.45rem 0.45rem 0;
-  background-color: var(--tema-destaque);
-  color: var(--tema-sobre-destaque);
-  font: inherit;
-  cursor: pointer;
-}
-
-.barra-comando__dica,
-.barra-comando__ajuda {
-  margin-top: var(--mb-0-25);
-  font-size: var(--small-font-size);
-  color: var(--tema-apoio);
-}
-
-.barra-comando__ajuda {
-  color: var(--tema-texto);
 }

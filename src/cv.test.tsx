@@ -15,7 +15,7 @@ describe('Baixar CV', () => {
       </ConteudoProvider>,
     );
     const links = screen.getAllByRole('link', { name: /CV/ });
-    expect(links.length).toBeGreaterThanOrEqual(3);
+    expect(links.length).toBeGreaterThanOrEqual(2);
     for (const link of links) {
       expect(link).toHaveAttribute('href', '/uploads/cv/outro-cv.pdf');
       expect(link).toHaveAttribute('download');

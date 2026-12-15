@@ -49,7 +49,7 @@ describe('início (BL-11, BL-55)', () => {
     const ola = screen.getByText('hello, world');
     expect(ola.closest('p')).toHaveClass('font-destaque');
     const nome = screen.getByRole('heading', { level: 1, name: 'Fulana de Tal' });
-    expect(nome).toHaveClass('font-titulo', 'font-light', 'uppercase');
+    expect(nome).toHaveClass('font-titulo', 'font-light', 'uppercase', 'text-texto');
     expect(screen.getByText(conteudoFicticio.perfil.frase)).toBeInTheDocument();
     expect(screen.getByText(conteudoFicticio.perfil.bio)).toBeInTheDocument();
   });

@@ -55,7 +55,7 @@ const Header = () => {
           <span className="font-titulo text-corpo font-light tracking-widest text-texto">EUVITECH</span>
         </a>
 
-        <ul className="order-last flex w-full justify-between gap-x-8 font-titulo text-corpo uppercase md:order-none md:w-auto md:flex-1 md:justify-center md:gap-x-21 md:tracking-wider">
+        <ul className="order-last flex w-full justify-between gap-x-8 font-titulo text-[0.8125rem] tracking-[0.08em] uppercase md:order-none md:w-auto md:flex-1 md:justify-center md:gap-x-21 md:tracking-[0.14em]">
           {SECOES.filter((s) => aparencia.secoes[s.id]).map((s) => (
             <li key={s.id}>
               <a href={`#${s.ancora}`} className="inline-flex min-h-alvo items-center text-texto hover:text-destaque">
@@ -79,7 +79,7 @@ const Header = () => {
           <a
             href={perfil.cv}
             download={nomeDoCv(perfil.nome)}
-            className="flex min-h-alvo items-center rounded-full bg-destaque px-21 font-titulo text-corpo uppercase tracking-wider text-sobre-destaque"
+            className="flex min-h-alvo items-center rounded-full bg-destaque px-21 font-titulo text-[0.8125rem] uppercase tracking-[0.14em] text-sobre-destaque"
           >
             Baixar CV
           </a>

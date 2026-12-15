@@ -89,6 +89,8 @@
   --spacing-89: 5.5625rem;
   /* Proporção áurea para capas e fotos (aspect-aurea). */
   --aspect-aurea: 1.618 / 1;
+  /* Retângulo áureo em pé, como o card do início (aspect-aureo, BL-55). */
+  --aspect-aureo: 1 / 1.618;
 
   /* Alvo de toque mínimo no celular (44 px). */
   --spacing-alvo: 2.75rem;

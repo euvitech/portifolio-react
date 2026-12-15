@@ -18,7 +18,9 @@ type Campo = { caminho: string; rotulo: string; tipo?: 'text' | 'email' | 'url' 
 const CAMPOS: Campo[] = [
   { caminho: 'perfil.nome', rotulo: 'Nome' },
   { caminho: 'perfil.funcao', rotulo: 'Função' },
-  { caminho: 'perfil.bio', rotulo: 'Frase de apresentação', limite: 280 },
+  { caminho: 'perfil.frase', rotulo: 'Frase de destaque', limite: 120 },
+  { caminho: 'perfil.bio', rotulo: 'Bio', limite: 280 },
+  { caminho: 'perfil.local', rotulo: 'Cidade', limite: 40 },
   { caminho: 'perfil.sobre', rotulo: 'Sobre', limite: 600 },
   { caminho: 'perfil.contatos.telefone', rotulo: 'Telefone', tipo: 'tel' },
   { caminho: 'perfil.contatos.whatsapp', rotulo: 'Link do WhatsApp', tipo: 'url' },
