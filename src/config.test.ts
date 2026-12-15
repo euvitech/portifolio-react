@@ -73,12 +73,12 @@ describe('cabeçalhos de segurança (BL-23)', () => {
     expect(Object.values(csp).flat()).not.toContain('*');
   });
 
-  it('CSP: libera só o necessário: EmailJS e as folhas e fontes dos ícones', () => {
+  it('CSP: libera só o necessário: o EmailJS (os ícones viraram SVG embutido na BL-24)', () => {
     const csp = diretivas();
     expect(csp['connect-src']).toEqual(["'self'", 'https://api.emailjs.com']);
-    expect(csp['style-src']).toEqual(["'self'", 'https://unpkg.com', 'https://unicons.iconscout.com']);
+    expect(csp['style-src']).toEqual(["'self'"]);
     // data: porque o Vite embute no CSS as fontes pequenas (subconjuntos da @fontsource).
-    expect(csp['font-src']).toEqual(["'self'", 'data:', 'https://unpkg.com', 'https://unicons.iconscout.com']);
+    expect(csp['font-src']).toEqual(["'self'", 'data:']);
     expect(csp['img-src']).toEqual(["'self'", 'data:']);
   });
 
@@ -108,5 +108,20 @@ describe('zod sem eval (BL-23)', () => {
     const { z } = await import('zod');
     await import('./content/schema');
     expect(z.config().jitless).toBe(true);
+  });
+});
+
+describe('SEO (BL-24)', () => {
+  it('o index.html tem a descrição que os buscadores mostram', () => {
+    const descricao = ler('index.html').match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+    expect(descricao.length).toBeGreaterThanOrEqual(50);
+    expect(descricao.length).toBeLessThanOrEqual(160);
+  });
+
+  it('public/robots.txt libera o site para os buscadores', () => {
+    expect(existsSync(resolve(raiz, 'public/robots.txt'))).toBe(true);
+    const robots = ler('public/robots.txt');
+    expect(robots).toMatch(/^User-agent: \*$/m);
+    expect(robots).toMatch(/^Allow: \/$/m);
   });
 });

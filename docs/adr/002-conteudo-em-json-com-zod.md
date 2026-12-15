@@ -8,7 +8,7 @@
 Hoje o texto do site está espalhado em vários componentes (`Data.tsx`, `About.tsx`, `Qualification.tsx` e outros). Para trocar um projeto é preciso achar o arquivo certo e editar JSX. O painel (ADR-003) precisa ler e gravar o conteúdo num formato que não seja código, e o site precisa recusar conteúdo quebrado antes de ir ao ar.
 
 ## Decisão
-Todo o conteúdo editável fica num arquivo só, `src/content/portfolio.json`, descrito por um schema **zod** em `src/content/schema.ts`. O site lê o conteúdo por um único hook (`useConteudo()`); o painel grava o mesmo arquivo e valida com o mesmo schema antes de salvar.
+Todo o conteúdo editável fica num arquivo só, `src/content/portfolio.json`, descrito por um schema **zod** em `src/content/schema.ts`. O site lê o conteúdo por um único hook (`useConteudo()`); o painel grava o mesmo arquivo e valida com o mesmo schema antes de salvar. Desde a BL-24, o site não roda o zod no navegador: o build falha se o arquivo for inválido, e o bundle público leva só o tipo.
 
 ## Alternativas consideradas
 | Alternativa | Por que não |

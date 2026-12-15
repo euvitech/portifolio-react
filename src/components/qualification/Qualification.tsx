@@ -2,12 +2,14 @@ import { useState } from 'react';
 import './qualification.css';
 import { useConteudo } from '../../content/conteudo';
 import { ordenarExperiencias } from './experiencias';
+import Icone from '../icones/Icone';
+import type { NomeDoIcone } from '../icones/svgs';
 
 type Aba = 'educacao' | 'trabalho';
 
-const ABAS: { id: Aba; rotulo: string; icone: string }[] = [
-  { id: 'educacao', rotulo: 'Educação', icone: 'uil uil-graduation-cap' },
-  { id: 'trabalho', rotulo: 'Experiência', icone: 'uil uil-briefcase-alt' },
+const ABAS: { id: Aba; rotulo: string; icone: NomeDoIcone }[] = [
+  { id: 'educacao', rotulo: 'Educação', icone: 'uil-graduation-cap' },
+  { id: 'trabalho', rotulo: 'Experiência', icone: 'uil-briefcase-alt' },
 ];
 
 const Qualification = () => {
@@ -22,25 +24,24 @@ const Qualification = () => {
       <div className="qualification__container container">
         <div className="qualification__tabs">
           {ABAS.map((a) => (
-            <div
+            <button
+              type="button"
               key={a.id}
               className={
                 aba === a.id ? 'qualification__button qualification__active button--flex' : 'qualification__button button--flex'
               }
+              aria-pressed={aba === a.id}
               onClick={() => setAba(a.id)}
             >
-              <i className={`${a.icone} qualification__icon`} aria-hidden="true"></i>
+              <Icone nome={a.icone} className="qualification__icon" />
               {a.rotulo}
-            </div>
+            </button>
           ))}
         </div>
 
         <div className="qualification__sections">
           {ABAS.map((a) => (
-            <div
-              key={a.id}
-              className={aba === a.id ? 'qualification__content qualification__content-active' : 'qualification__content'}
-            >
+            <div key={a.id} className="qualification__content" hidden={aba !== a.id}>
               {ordenarExperiencias(experiencias)
                 .filter((e) => e.tipo === a.id)
                 .map((e, i) => {
@@ -49,7 +50,7 @@ const Qualification = () => {
                       <h3 className="qualification__title">{e.cargo}</h3>
                       <span className="qualification__subtitle">{e.instituicao}</span>
                       <div className="qualification__calendar">
-                        <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                        <Icone nome="uil-calendar-alt" />
                         {e.periodo}
                       </div>
                     </div>

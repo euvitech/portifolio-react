@@ -11,7 +11,15 @@ const About = () => {
       <span className="section__subtitle">Minha introdução</span>
 
       <div className="container about__container grid">
-        <img src={perfil.fotoSobre} alt={`Foto de ${perfil.nome}`} className="about__img center" />
+        <img
+          src={perfil.fotoSobre}
+          alt={`Foto de ${perfil.nome}`}
+          width={320}
+          height={320}
+          loading="lazy"
+          decoding="async"
+          className="about__img center"
+        />
 
         <div className="about__data">
           <Info />

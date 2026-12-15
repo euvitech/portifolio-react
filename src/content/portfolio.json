@@ -4,8 +4,8 @@
     "funcao": "Desenvolvedor Front-End",
     "bio": "Autodidata em codificação, aprendeu design na prática. Adoro destilar assuntos altamente complexos em premissas limpas como um simples pensador que duvida.",
     "sobre": "Nascido em 2003, nascido no Brasil. Autodidata em codificação, aprendeu design na prática. Adoro destilar assuntos altamente complexos em premissas limpas como um simples pensador que duvida. Explorar com minhas mãos e olhos, tocando e examinando o mundo com racionalismo e curiosidades. Eu sou um criador natural, Atualmente, participando como programador Front-end em serviços B2B",
-    "foto": "/uploads/perfil/foto.png",
-    "fotoSobre": "/uploads/perfil/sobre.png",
+    "foto": "/uploads/perfil/foto.webp",
+    "fotoSobre": "/uploads/perfil/sobre.webp",
     "cv": "/uploads/cv/vinicius-cv.pdf",
     "contatos": {
       "telefone": "(61) 99133-5512",
@@ -51,7 +51,7 @@
       "titulo": "Site Perguntas Anônimas",
       "categoria": "web",
       "link": "https://github.com/euvitech/site-perguntas-anonimas",
-      "capa": "/uploads/projetos/work1.jpg",
+      "capa": "/uploads/projetos/work1.webp",
       "visivel": true,
       "ordem": 1
     },

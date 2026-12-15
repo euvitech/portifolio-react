@@ -1,3 +1,5 @@
+import Icone from '../icones/Icone';
+
 const ScrollDown = () => {
   return (
     <div className="home__scroll">
@@ -38,7 +40,7 @@ const ScrollDown = () => {
           ></path>
         </svg>
         <span className="home__scroll-name">Scroll Down</span>
-        <i className="uil uil-arrow-down home__scroll-arrow"></i>
+        <Icone nome="uil-arrow-down" className="home__scroll-arrow" />
       </a>
     </div>
   );

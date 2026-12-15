@@ -107,3 +107,15 @@ describe('seção Projetos', () => {
     expect(screen.getByRole('region', { name: 'O que eu construí' })).toBeInTheDocument();
   });
 });
+
+describe('capas dos projetos (BL-24)', () => {
+  it('têm largura e altura no HTML na proporção áurea, e carregam só perto da tela', () => {
+    renderizar();
+    for (const capa of screen.getAllByRole('img', { name: /^Capa do projeto/ })) {
+      expect(capa).toHaveAttribute('width', '640');
+      expect(capa).toHaveAttribute('height', '396');
+      expect(capa).toHaveAttribute('loading', 'lazy');
+      expect(capa).toHaveAttribute('decoding', 'async');
+    }
+  });
+});

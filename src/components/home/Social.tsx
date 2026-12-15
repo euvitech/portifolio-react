@@ -1,6 +1,7 @@
 import { useConteudo } from '../../content/conteudo';
 import { REDES } from '../layout/redes';
 import { nomeDoCv } from '../../content/cv';
+import Icone from '../icones/Icone';
 
 const Social = () => {
   const { links, perfil } = useConteudo();
@@ -15,11 +16,11 @@ const Social = () => {
           rel="noopener noreferrer"
           aria-label={`${REDES[link.rede].nome} (abre em nova aba)`}
         >
-          <i className={REDES[link.rede].icone} aria-hidden="true"></i>
+          <Icone nome={REDES[link.rede].icone} />
         </a>
       ))}
       <a href={perfil.cv} download={nomeDoCv(perfil.nome)} className="home__social-icon" aria-label="Baixar CV">
-        <i className="uil uil-document-layout-left" aria-hidden="true"></i>
+        <Icone nome="uil-document-layout-left" />
       </a>
     </div>
   );

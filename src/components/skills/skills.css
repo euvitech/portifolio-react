@@ -35,7 +35,7 @@
   column-gap: 0.524rem;
 }
 
-.skills .bx-badge-check {
+.skills__check {
   font-size: 1.048rem;
   color: var(--title-color);
 }

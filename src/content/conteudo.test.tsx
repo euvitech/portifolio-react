@@ -87,6 +87,8 @@ describe('o site mostra o que vem de useConteudo()', () => {
     expect(screen.getByText('Grupo Fictício')).toBeInTheDocument();
     expect(screen.getByText('Ferramenta X')).toBeInTheDocument();
     expect(screen.getAllByText('Serviço Fictício').length).toBeGreaterThan(0);
+    // Os itens do serviço ficam no diálogo, que só existe depois de abrir (BL-24).
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mais sobre Serviço Fictício' }));
     expect(screen.getByText('Item fictício 1')).toBeInTheDocument();
     expect(screen.getByText('Cargo Fictício')).toBeInTheDocument();
     expect(screen.getByText('Curso Fictício')).toBeInTheDocument();
