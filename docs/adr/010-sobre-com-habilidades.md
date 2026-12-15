@@ -1,6 +1,6 @@
 # ADR-010 — Sobre segue o design, com as habilidades dentro
 
-**Status:** Aceita
+**Status:** Substituída em parte pelo [ADR-011](011-stack-como-secao.md): as habilidades saíram do Sobre na BL-66
 **Data:** 15/12/2026
 **BL:** BL-56
 

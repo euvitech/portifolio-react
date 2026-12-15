@@ -186,6 +186,76 @@
       ]
     }
   ],
+  "stack": {
+    "frentes": [
+      {
+        "nome": "Front-end",
+        "grupo": "Front-end",
+        "capacidades": [
+          {
+            "titulo": "Interfaces em React",
+            "texto": "Componentes reutilizáveis, estado claro e telas que funcionam bem no celular."
+          },
+          {
+            "titulo": "HTML e CSS sem atalho",
+            "texto": "Semântica, acessibilidade e layout responsivo escritos à mão."
+          },
+          {
+            "titulo": "JavaScript no dia a dia",
+            "texto": "Lógica de interface, consumo de APIs e formulários com validação."
+          },
+          {
+            "titulo": "Tailwind e Bootstrap",
+            "texto": "Estilo rápido e consistente, com tokens no lugar de cores soltas."
+          }
+        ]
+      },
+      {
+        "nome": "Design",
+        "grupo": "Design",
+        "capacidades": [
+          {
+            "titulo": "UX/UI",
+            "texto": "Do fluxo ao protótipo navegável, com heurísticas e teste com quem usa."
+          },
+          {
+            "titulo": "Photoshop e Illustrator",
+            "texto": "Peças, ícones e identidade visual, como a marca Euvitech."
+          },
+          {
+            "titulo": "Vídeo e motion",
+            "texto": "Premiere, After Effects e DaVinci para cortes, vinhetas e animações."
+          },
+          {
+            "titulo": "Proporção áurea",
+            "texto": "Grade φ 1,618 nos espaçamentos, na tipografia e na composição."
+          }
+        ]
+      },
+      {
+        "nome": "Dados e back-end",
+        "grupo": "Back-end",
+        "capacidades": [
+          {
+            "titulo": "MySQL",
+            "texto": "Modelagem de tabelas e consultas para sistemas do dia a dia."
+          },
+          {
+            "titulo": "Node.js",
+            "texto": "APIs simples e scripts que automatizam tarefas do projeto."
+          },
+          {
+            "titulo": "Python",
+            "texto": "Tratamento de planilhas e os primeiros estudos de IA."
+          },
+          {
+            "titulo": "PHP",
+            "texto": "Base para manter sites e back-ends já existentes."
+          }
+        ]
+      }
+    ]
+  },
   "aparencia": {
     "temaPadrao": "claro",
     "secoes": {

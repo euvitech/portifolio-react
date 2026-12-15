@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import type { Conteudo } from '../content/schema';
 import Qualification from '../components/qualification/Qualification';
-import About from '../components/about/About';
+import Stack from '../components/stack/Stack';
 import { maisRecentePrimeiro } from '../components/qualification/experiencias';
 import PreviaSite from './PreviaSite';
 import { BarraSalvar, Campo, botaoPequeno, campoClasse, useAba, type PropsDaAba } from './aba';
@@ -337,7 +337,7 @@ export default function TrajetoriaEditor(props: PropsDaAba) {
 
       <PreviaSite conteudo={rascunho}>
         <Qualification />
-        <About />
+        <Stack />
       </PreviaSite>
     </div>
   );

@@ -1,37 +1,35 @@
 import { useConteudo } from '../../content/conteudo';
 import Secao from '../layout/Secao';
-import Habilidades from './Habilidades';
 
 /*
- * Sobre (BL-13, BL-56), como no design: à esquerda (1,618) o texto, um parágrafo por bloco
- * separado por linha em branco, e os números; à direita (1) as habilidades, se ligadas na Aparência.
+ * Sobre (BL-13, BL-56, BL-66), como no design: à esquerda (1,618) o texto, um parágrafo por bloco
+ * separado por linha em branco; à direita (1) os números em lista. As habilidades foram para a Stack.
  */
 const About = () => {
-  const { perfil, numeros, aparencia } = useConteudo();
+  const { perfil, numeros } = useConteudo();
   const paragrafos = perfil.sobre
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
 
+  const lista = (
+    <ul aria-label="Em números" className="flex h-full flex-col justify-end">
+      {numeros.map((n) => (
+        <li key={n.titulo} className="flex items-baseline gap-21 border-t border-linha py-21 last:border-b">
+          <p className="w-89 shrink-0 font-titulo text-[2.625rem] leading-none font-light text-texto">{n.valor}</p>
+          <p className="text-[0.9375rem] text-apoio">{n.titulo}</p>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
-    <Secao
-      secao="sobre"
-      titulo="Código com olho de designer"
-      lateral={aparencia.secoes.habilidades ? <Habilidades /> : undefined}
-    >
+    <Secao secao="sobre" titulo="Código com olho de designer" lateral={lista}>
       {paragrafos.map((p) => (
         <p key={p} className="text-corpo text-apoio">
           {p}
         </p>
       ))}
-      <ul aria-label="Em números" className="grid grid-cols-3 gap-13 pt-13">
-        {numeros.map((n) => (
-          <li key={n.titulo} className="rounded-[13px] border border-linha px-13 py-21">
-            <p className="font-titulo text-[2.125rem] leading-none font-light text-texto">{n.valor}</p>
-            <p className="mt-5 text-[0.8125rem] text-apoio">{n.titulo}</p>
-          </li>
-        ))}
-      </ul>
     </Secao>
   );
 };

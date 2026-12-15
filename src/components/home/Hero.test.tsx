@@ -175,7 +175,7 @@ describe('barra de comando (BL-11)', () => {
     renderizar();
     digitar('xyz');
     expect(barra().getByRole('status')).toHaveTextContent(
-      'Comando "xyz" não existe. Tente: projetos, sobre, experiência, contato, cv.',
+      'Comando "xyz" não existe. Tente: projetos, sobre, stack, experiência, contato, cv.',
     );
     expect(window.location.hash).toBe('');
   });
