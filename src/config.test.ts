@@ -42,3 +42,62 @@ describe('vercel.json (BL-22)', () => {
     for (const chave of ['rewrites', 'routes', 'redirects']) expect(vercel, chave).not.toHaveProperty(chave);
   });
 });
+
+describe('cabeçalhos de segurança (BL-23)', () => {
+  type Regra = { source: string; headers: { key: string; value: string }[] };
+  const regras: Regra[] = JSON.parse(ler('vercel.json')).headers ?? [];
+  const todas = regras.find((r) => r.source === '/(.*)');
+  const valor = (chave: string) => todas?.headers.find((h) => h.key.toLowerCase() === chave.toLowerCase())?.value ?? '';
+  const diretivas = () =>
+    Object.fromEntries(
+      valor('Content-Security-Policy')
+        .split(';')
+        .map((d) => d.trim().split(/\s+/))
+        .filter((d) => d[0])
+        .map(([nome, ...fontes]) => [nome, fontes]),
+    ) as Record<string, string[]>;
+
+  it('valem para todos os endereços, inclusive a 404', () => {
+    expect(todas).toBeDefined();
+  });
+
+  it('CSP: só o próprio site roda script; nada de eval, curinga, moldura ou plugin', () => {
+    const csp = diretivas();
+    expect(csp['default-src']).toEqual(["'self'"]);
+    expect(csp['script-src']).toEqual(["'self'"]);
+    expect(csp['frame-ancestors']).toEqual(["'none'"]);
+    expect(csp['object-src']).toEqual(["'none'"]);
+    expect(csp['base-uri']).toEqual(["'self'"]);
+    expect(csp['form-action']).toEqual(["'self'"]);
+    expect(Object.values(csp).flat()).not.toContain("'unsafe-eval'");
+    expect(Object.values(csp).flat()).not.toContain('*');
+  });
+
+  it('CSP: libera só o necessário: EmailJS e as folhas e fontes dos ícones', () => {
+    const csp = diretivas();
+    expect(csp['connect-src']).toEqual(["'self'", 'https://api.emailjs.com']);
+    expect(csp['style-src']).toEqual(["'self'", 'https://unpkg.com', 'https://unicons.iconscout.com']);
+    expect(csp['font-src']).toEqual(["'self'", 'https://unpkg.com', 'https://unicons.iconscout.com']);
+    expect(csp['img-src']).toEqual(["'self'", 'data:']);
+  });
+
+  it('HSTS de 2 anos, nosniff, Referrer-Policy, Permissions-Policy e X-Frame-Options', () => {
+    expect(valor('Strict-Transport-Security')).toBe('max-age=63072000; includeSubDomains');
+    expect(valor('X-Content-Type-Options')).toBe('nosniff');
+    expect(valor('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
+    expect(valor('X-Frame-Options')).toBe('DENY');
+    for (const recurso of ['camera', 'microphone', 'geolocation', 'payment', 'usb']) {
+      expect(valor('Permissions-Policy')).toContain(`${recurso}=()`);
+    }
+  });
+
+  it('o index.html não carrega script de outro domínio (o boxicons.js não era usado)', () => {
+    expect(ler('index.html')).not.toMatch(/<script[^>]+src="https?:/);
+  });
+
+  it('o preview do Vite responde com os mesmos cabeçalhos da Vercel (verificar-cabecalhos.sh --local)', async () => {
+    const { default: config } = await import('../vite.config');
+    const esperado = Object.fromEntries((todas?.headers ?? []).map((h) => [h.key, h.value]));
+    expect(config.preview?.headers).toEqual(esperado);
+  });
+});
