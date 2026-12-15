@@ -4,7 +4,8 @@
 # Faz dois builds em pastas temporárias:
 #   - admin: as marcas do painel PRECISAM aparecer (senão a busca abaixo não prova nada);
 #   - produção (o que a Vercel publica): nenhuma marca do painel pode aparecer.
-# Falha também se o build de produção tiver um arquivo com "admin" ou "painel" no nome.
+# Falha também se o build de produção tiver um arquivo com "admin" ou "painel" no nome,
+# ou se faltar o 404.html (BL-15).
 set -euo pipefail
 
 raiz="$(git rev-parse --show-toplevel)"
@@ -48,6 +49,13 @@ if construir production "$tmp/producao"; then
   fi
   if [[ ! -f "$tmp/producao/index.html" ]]; then
     falhar "o build de produção não gerou index.html"
+  fi
+  # BL-15: a Vercel responde 404 com dist/404.html para endereço que não existe (inclusive /admin).
+  # É o mesmo app: ele vê que o caminho não é o início e mostra a página "não encontrada".
+  if [[ ! -f "$tmp/producao/404.html" ]]; then
+    falhar "o build de produção não gerou 404.html (a Vercel mostraria a 404 genérica dela)"
+  elif ! cmp -s "$tmp/producao/index.html" "$tmp/producao/404.html"; then
+    falhar "404.html não é igual ao index.html: a página de erro não seria o site"
   fi
 fi
 

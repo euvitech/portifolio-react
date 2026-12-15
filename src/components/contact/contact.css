@@ -49,6 +49,7 @@
 .contact__button {
     color: var(--text-color);
     font-size: var(--small-font-size);
+    min-height: var(--spacing-alvo);
     display: inline-flex;
     align-items: center;
     justify-content: center;

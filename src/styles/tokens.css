@@ -125,9 +125,15 @@
     scroll-margin-top: var(--spacing-89);
   }
 
+  /* Movimento reduzido no site inteiro (BL-15): animações e transições terminam na hora. */
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 }

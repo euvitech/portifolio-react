@@ -12,10 +12,16 @@
 .home__social {
     display: grid;
     grid-template-columns: max-content;
-    row-gap: 1.048rem;
+    row-gap: 0.262rem;
 }
 
+/* Alvo de toque de 44 px, mesmo com o ícone de 21 px (BL-15). */
 .home__social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-alvo);
+    height: var(--spacing-alvo);
     font-size: 1.31rem;
     color: var(--title-color);
 }

@@ -1,5 +1,6 @@
 import { useConteudo } from "../../content/conteudo";
 import { REDES } from "../layout/redes";
+import { nomeDoCv } from "../../content/cv";
 
 const Social = () => {
     const { links, perfil } = useConteudo();
@@ -17,7 +18,7 @@ const Social = () => {
                     <i className={REDES[link.rede].icone} aria-hidden="true"></i>
                 </a>
             ))}
-            <a href={perfil.cv} download="" className="home__social-icon" aria-label="Baixar CV">
+            <a href={perfil.cv} download={nomeDoCv(perfil.nome)} className="home__social-icon" aria-label="Baixar CV">
                 <i className="uil uil-document-layout-left" aria-hidden="true"></i>
             </a>
         </div>

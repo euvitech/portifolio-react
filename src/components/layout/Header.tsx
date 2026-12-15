@@ -1,4 +1,5 @@
 import { useConteudo } from '../../content/conteudo';
+import { nomeDoCv } from '../../content/cv';
 import Logo from './Logo';
 import { SECOES } from './secoes';
 import { useTema } from './useTema';
@@ -57,7 +58,7 @@ const Header = () => {
           </button>
           <a
             href={perfil.cv}
-            download=""
+            download={nomeDoCv(perfil.nome)}
             className="flex min-h-alvo items-center rounded-full bg-destaque px-21 font-titulo text-corpo uppercase tracking-wider text-sobre-destaque"
           >
             Baixar CV

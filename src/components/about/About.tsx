@@ -1,5 +1,6 @@
 import "./about.css"
 import { useConteudo } from "../../content/conteudo"
+import { nomeDoCv } from '../../content/cv';
 import Info from "./Info"
 
 const About = () => {
@@ -17,7 +18,7 @@ const About = () => {
 
                     <p className="about__description">{perfil.sobre}</p>
 
-                    <a download="" href={perfil.cv} className="button button--flex">Download CV
+                    <a download={nomeDoCv(perfil.nome)} href={perfil.cv} className="button button--flex">Download CV
                     <svg
                 className="button__icon"
                 xmlns="http://www.w3.org/2000/svg"

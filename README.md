@@ -52,7 +52,8 @@ Do painel ao site publicado:
 | Tipos | `npm run typecheck` |
 | Testes com piso de cobertura | `npm run test:coverage` |
 | Build de produção (`dist/`) | `npm run build` |
-| Painel fora do build publicado | `bash scripts/verificar-build-vercel.sh` |
+| Painel fora do build publicado e 404.html gerada | `bash scripts/verificar-build-vercel.sh` |
+| Celular de 390 px: sem rolagem lateral, alvos ≥ 44 px | `bash scripts/verificar-responsivo.sh` |
 | Contêiner do painel só em 127.0.0.1 (precisa de Docker) | `bash scripts/verificar-container.sh` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |

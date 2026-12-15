@@ -191,3 +191,17 @@ describe('cores só no arquivo de tokens', () => {
     expect(achados).toEqual([]);
   });
 });
+
+describe('movimento reduzido (BL-15)', () => {
+  it('quem pede menos movimento não vê animação, transição nem rolagem suave em nenhuma parte do site', () => {
+    const css = ler(ARQUIVO_TOKENS);
+    const bloco = /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n {2}\}/.exec(css);
+    expect(bloco, 'falta @media (prefers-reduced-motion: reduce) em tokens.css').not.toBeNull();
+    const regras = bloco![1];
+    expect(regras).toMatch(/\*,\s*::before,\s*::after/);
+    expect(regras).toMatch(/animation-duration:\s*0\.01ms\s*!important/);
+    expect(regras).toMatch(/animation-iteration-count:\s*1\s*!important/);
+    expect(regras).toMatch(/transition-duration:\s*0\.01ms\s*!important/);
+    expect(regras).toMatch(/scroll-behavior:\s*auto\s*!important/);
+  });
+});

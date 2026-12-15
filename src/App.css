@@ -126,6 +126,9 @@
 /* LAYOUT */
 
 .container {
+  /* O Tailwind v4 tem um utilitário .container com width: 100%; somado às margens laterais
+     abaixo, a página rolava para o lado no celular (BL-15). */
+  width: auto;
   max-width: 968px;
   margin-left: auto;
   margin-right: auto;
