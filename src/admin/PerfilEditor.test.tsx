@@ -29,7 +29,9 @@ describe('aba Perfil (BL-17)', () => {
     renderizar();
     expect(screen.getByLabelText('Nome')).toHaveValue('Fulana de Tal');
     expect(screen.getByLabelText('Função')).toHaveValue('Engenheira de Testes');
-    expect(screen.getByLabelText('Frase de apresentação')).toBeInTheDocument();
+    expect(screen.getByLabelText('Bio')).toBeInTheDocument();
+    expect(screen.getByLabelText('Frase de destaque')).toHaveValue(conteudoFicticio.perfil.frase);
+    expect(screen.getByLabelText('Cidade')).toHaveValue(conteudoFicticio.perfil.local);
     expect(screen.getByLabelText('Sobre')).toBeInTheDocument();
     expect(screen.getByLabelText('Telefone')).toBeInTheDocument();
     expect(screen.getByLabelText('Link do WhatsApp')).toBeInTheDocument();
@@ -54,7 +56,7 @@ describe('aba Perfil (BL-17)', () => {
 
   it('conta os caracteres da frase até 280', () => {
     renderizar();
-    mudar('Frase de apresentação', 'abc');
+    mudar('Bio', 'abc');
     expect(screen.getByText('3/280')).toBeInTheDocument();
   });
 
