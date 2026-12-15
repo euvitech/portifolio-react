@@ -100,7 +100,7 @@ Como dono, quero publicar com `git push` sem guardar token nem segredo no reposi
 | BL | Item do backlog. BL-N é a issue #N do repositório. |
 
 ## Restrições
-- **Público na Vercel:** o site e o repositório são públicos. Nada de `.env`, chave, token ou senha no Git; os contatos mostrados no site são públicos por escolha do dono.
+- **Público na Vercel:** o site e o repositório são públicos. Nada de `.env`, chave, token ou senha no Git; os contatos mostrados no site são públicos por escolha do dono ([ADR-007](adr/007-contatos-publicos.md)).
 - **O painel nunca é publicado:** nem o código, nem a rota, nem a API do painel entram no build da Vercel.
 - **Acessibilidade WCAG 2.2 AA:** contraste de 4,5:1 no texto e 3:1 em bordas de campo nos dois temas, foco visível, alvos de toque de pelo menos 44 px no celular, nada que dependa só de cor e respeito ao movimento reduzido.
 - **Custo zero:** plano gratuito da Vercel e do EmailJS.
