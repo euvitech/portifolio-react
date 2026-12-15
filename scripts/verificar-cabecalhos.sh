@@ -3,7 +3,7 @@
 # Prova que o site responde com os cabeçalhos de segurança e que a CSP não quebra a página.
 # Uso:
 #   bash scripts/verificar-cabecalhos.sh --url https://portifolio-react-ashen.vercel.app   (site publicado)
-#   bash scripts/verificar-cabecalhos.sh --local   (constrói e sobe o preview do Vite com os cabeçalhos do vercel.json)
+#   bash scripts/verificar-cabecalhos.sh [--local]   (constrói e sobe o preview do Vite com os cabeçalhos do vercel.json)
 #
 # Confere, em / e numa página 404:
 #   1. Content-Security-Policy com default-src 'self', script-src só 'self', frame-ancestors 'none',
@@ -17,7 +17,8 @@ set -euo pipefail
 raiz="$(git rev-parse --show-toplevel)"
 cd "$raiz"
 
-modo="${1:-}"
+# Sem argumento é --local, para o "tudo de uma vez" do CLAUDE.md rodar todos os verificar-*.sh.
+modo="${1:---local}"
 url=""
 tmp="$(mktemp -d)"
 pid_preview=""

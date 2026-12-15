@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { readFileSync } from "node:fs";
 import { copyFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
@@ -24,6 +25,18 @@ function pagina404(): Plugin {
   };
 }
 
+/**
+ * Os cabeçalhos de segurança do vercel.json (BL-23), para o `vite preview` responder igual à Vercel:
+ * assim `scripts/verificar-cabecalhos.sh --local` prova no CI que a CSP não quebra o site.
+ */
+function cabecalhosDaVercel(): Record<string, string> {
+  const vercel = JSON.parse(readFileSync(resolve(import.meta.dirname, "vercel.json"), "utf8")) as {
+    headers?: { source: string; headers: { key: string; value: string }[] }[];
+  };
+  const todas = vercel.headers?.find((r) => r.source === "/(.*)");
+  return Object.fromEntries((todas?.headers ?? []).map((h) => [h.key, h.value]));
+}
+
 export default defineConfig({
   // pluginAdmin() só se aplica em `vite --mode admin` (servidor local); nunca no build.
   plugins: [react(), tailwindcss(), pluginAdmin(), pagina404()],
@@ -31,6 +44,7 @@ export default defineConfig({
   envPrefix: ["VITE_", "REACT_APP_"],
   // O CV em PDF é importado como arquivo estático.
   assetsInclude: ["**/*.pdf"],
+  preview: { headers: cabecalhosDaVercel() },
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
@@ -46,6 +60,7 @@ export default defineConfig({
         // Rodam no Chromium (verificar-responsivo.sh e verificar-site-publicado.sh), não no Vitest.
         "scripts/verificar-responsivo.mjs",
         "scripts/verificar-site-publicado.mjs",
+        "scripts/verificar-cabecalhos.mjs",
       ],
       // Piso medido na BL-04, arredondado para baixo. Só sobe; nunca baixe para fazer o CI passar.
       thresholds: { statements: 91, branches: 83, functions: 92, lines: 93 },

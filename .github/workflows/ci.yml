@@ -38,6 +38,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Celular de 390 px sem rolagem lateral e alvos de 44 px (BL-15)
         run: bash scripts/verificar-responsivo.sh
+      - name: Cabeçalhos de segurança no preview e CSP sem bloquear o site (BL-23)
+        run: bash scripts/verificar-cabecalhos.sh --local
 
   repo:
     name: Verificações do repositório

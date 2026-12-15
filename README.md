@@ -66,6 +66,8 @@ Nos dois casos, abra <http://127.0.0.1:5173/admin>. O painel lê e grava `src/co
 | Build de produção (`dist/`) | `npm run build` |
 | Painel fora do build publicado e 404.html gerada | `bash scripts/verificar-build-vercel.sh` |
 | Celular de 390 px: sem rolagem lateral, alvos ≥ 44 px | `bash scripts/verificar-responsivo.sh` |
+| Cabeçalhos de segurança (CSP, HSTS…) no preview, e a CSP sem bloquear o site | `bash scripts/verificar-cabecalhos.sh --local` |
+| Os mesmos cabeçalhos no site publicado | `bash scripts/verificar-cabecalhos.sh --url https://portifolio-react-ashen.vercel.app` |
 | Site publicado é o do repositório, sem o painel ([publicação](docs/publicacao.md)) | `bash scripts/verificar-site-publicado.sh https://portifolio-react-ashen.vercel.app` |
 | Contêiner do painel só em 127.0.0.1 (precisa de Docker) | `bash scripts/verificar-container.sh` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |

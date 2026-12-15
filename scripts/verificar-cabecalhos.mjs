@@ -1,6 +1,7 @@
 // verificar-cabecalhos.mjs (BL-23): abre o site no Chromium e falha se a CSP bloquear algo,
 // ou se o formulário, as fontes ou as imagens do site não carregarem.
 // Uso: node scripts/verificar-cabecalhos.mjs <url>
+/* global document, window -- estes trechos rodam dentro da página, no Chromium */
 import { chromium } from 'playwright';
 
 const url = process.argv[2];
@@ -11,16 +12,18 @@ if (!url) {
 
 const navegador = await chromium.launch();
 const pagina = await navegador.newPage();
+/** @type {string[]} */
 const falhas = [];
+/** @type {string[]} */
 const violacoes = [];
 pagina.on('console', (m) => {
   if (m.type() === 'error' && /Content Security Policy/i.test(m.text())) violacoes.push(m.text());
 });
 pagina.on('pageerror', (e) => falhas.push(`erro na página: ${e.message}`));
-await pagina.exposeFunction('__violacaoCsp', (texto) => violacoes.push(texto));
+await pagina.exposeFunction('__violacaoCsp', (/** @type {string} */ texto) => violacoes.push(texto));
 await pagina.addInitScript(() => {
   document.addEventListener('securitypolicyviolation', (e) => {
-    window.__violacaoCsp(`${e.violatedDirective} bloqueou ${e.blockedURI || 'inline'}`);
+    /** @type {any} */ (window).__violacaoCsp(`${e.violatedDirective} bloqueou ${e.blockedURI || 'inline'}`);
   });
 });
 
@@ -37,7 +40,10 @@ await pagina.waitForLoadState('networkidle');
 if ((await pagina.locator('#contact form').count()) !== 1) falhas.push('o formulário de contato não apareceu');
 const fontes = await pagina.evaluate(async () => {
   await document.fonts.ready;
-  return ['Inter', 'JetBrains Mono'].filter((f) => !document.fonts.check(`16px "${f}"`));
+  // Família só conta se tiver uma face carregada: document.fonts.check() diz "sim" a família que nem existe.
+  const carregadas = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')));
+  // boxicons e unicons-line vêm do unpkg e do iconscout, liberados em style-src e font-src.
+  return ['Inter', 'JetBrains Mono', 'boxicons', 'unicons-line'].filter((f) => !carregadas.has(f));
 });
 if (fontes.length) falhas.push(`fontes do site não carregaram: ${fontes.join(', ')}`);
 const quebradas = await pagina.evaluate(() =>

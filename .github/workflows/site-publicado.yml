@@ -1,7 +1,7 @@
 name: Site publicado
 
 # BL-22: depois de cada deploy de produção da Vercel, confere que o site no ar é o deste
-# repositório e não tem o painel. A Vercel avisa o GitHub com um deployment_status.
+# repositório e não tem o painel. BL-23: e que responde com os cabeçalhos de segurança. A Vercel avisa o GitHub com um deployment_status.
 on:
   deployment_status:
   workflow_dispatch:
@@ -32,3 +32,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: verificar-site-publicado.sh contra a produção
         run: bash scripts/verificar-site-publicado.sh "$URL_PRODUCAO"
+      - name: verificar-cabecalhos.sh contra a produção (BL-23)
+        if: ${{ !cancelled() }}
+        run: bash scripts/verificar-cabecalhos.sh --url "$URL_PRODUCAO"

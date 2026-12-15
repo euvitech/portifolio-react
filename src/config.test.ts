@@ -77,7 +77,8 @@ describe('cabeçalhos de segurança (BL-23)', () => {
     const csp = diretivas();
     expect(csp['connect-src']).toEqual(["'self'", 'https://api.emailjs.com']);
     expect(csp['style-src']).toEqual(["'self'", 'https://unpkg.com', 'https://unicons.iconscout.com']);
-    expect(csp['font-src']).toEqual(["'self'", 'https://unpkg.com', 'https://unicons.iconscout.com']);
+    // data: porque o Vite embute no CSS as fontes pequenas (subconjuntos da @fontsource).
+    expect(csp['font-src']).toEqual(["'self'", 'data:', 'https://unpkg.com', 'https://unicons.iconscout.com']);
     expect(csp['img-src']).toEqual(["'self'", 'data:']);
   });
 
@@ -99,5 +100,13 @@ describe('cabeçalhos de segurança (BL-23)', () => {
     const { default: config } = await import('../vite.config');
     const esperado = Object.fromEntries((todas?.headers ?? []).map((h) => [h.key, h.value]));
     expect(config.preview?.headers).toEqual(esperado);
+  });
+});
+
+describe('zod sem eval (BL-23)', () => {
+  it('o schema liga o modo jitless: sem ele o zod testa Function("") e a CSP (sem unsafe-eval) acusa violação', async () => {
+    const { z } = await import('zod');
+    await import('./content/schema');
+    expect(z.config().jitless).toBe(true);
   });
 });

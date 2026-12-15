@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// Sem JIT: o zod não testa Function(""), e a CSP do site (sem 'unsafe-eval') não acusa violação (BL-23).
+z.config({ jitless: true });
+
 /*
  * Schema do conteúdo do portfólio (ADR-002). O site, o painel (BL-16 em diante) e os testes
  * usam este mesmo schema; campo novo entra aqui primeiro, com teste.
