@@ -39,18 +39,52 @@ describe('portfolio.json do repositório', () => {
     }
   });
 
-  it('tem os dados que o site mostra hoje', () => {
-    expect(doRepositorio.perfil.nome).toBe('Vinicius P.');
-    expect(doRepositorio.perfil.frase).toBe('Desenvolvedor front-end que também desenha a interface.');
-    expect(doRepositorio.perfil.local).toBe('Brasília · DF');
-    expect(doRepositorio.projetos).toHaveLength(4);
-    expect(doRepositorio.habilidades.map((g: { grupo: string }) => g.grupo)).toEqual(['Front-end', 'Back-end', 'Design']);
-    expect(doRepositorio.numeros).toEqual([
-      { titulo: 'anos de trabalho', valor: '3' },
-      { titulo: 'projetos', valor: '+5' },
-      { titulo: 'concluídos', valor: '3' },
+  it('conta a história do CV: back-end, a vaga que busca e a cidade (BL-69)', () => {
+    const { perfil } = doRepositorio;
+    expect(perfil.nome).toBe('Vinicius P.');
+    expect(perfil.funcao).toBe('Desenvolvedor Back-End');
+    expect(perfil.frase).toMatch(/back-end/);
+    for (const t of ['Java', 'Spring Boot', 'Python', 'Docker']) expect(perfil.frase + perfil.bio, t).toContain(t);
+    expect(perfil.bio).toMatch(/estágio ou (de )?desenvolvedor júnior/);
+    expect(perfil.local).toBe('Brasília · DF');
+    expect(perfil.sobre).toContain('Engenharia de Software no UDF');
+    expect(perfil.sobre.split('\n\n')).toHaveLength(2);
+  });
+
+  it('trajetória e números saem do CV (BL-69)', () => {
+    expect(
+      doRepositorio.experiencias.map((e: { tipo: string; instituicao: string; inicio: string }) => [
+        e.tipo,
+        e.instituicao,
+        e.inicio,
+      ]),
+    ).toEqual([
+      ['trabalho', 'ANVISA', '2026-09'],
+      ['trabalho', 'UDF Centro Universitário', '2026-05'],
+      ['trabalho', 'Rede Unike', '2022-10'],
+      ['trabalho', 'UnderShip', '2021-01'],
+      ['educacao', 'UDF Centro Universitário', '2024-08'],
     ]);
-    expect(doRepositorio.perfil.sobre.split('\n\n')).toHaveLength(2);
+    expect(doRepositorio.numeros).toEqual([
+      { titulo: 'experiências', valor: '4' },
+      { titulo: 'certificados', valor: '3' },
+      { titulo: 'formatura prevista', valor: '2028' },
+    ]);
+    expect(doRepositorio.projetos).toHaveLength(4);
+    expect(doRepositorio.habilidades.map((g: { grupo: string }) => g.grupo)).toEqual([
+      'Back-end',
+      'Dados e infra',
+      'Engenharia',
+      'Front-end',
+      'Design',
+    ]);
+  });
+
+  it('não afirma o que o CV não confirma: IESB, front-end como função, TCC e IA (BL-69)', () => {
+    const texto = JSON.stringify(doRepositorio);
+    for (const fora of ['IESB', 'Desenvolvedor Front-End', 'TCC', 'Agentes de IA']) {
+      expect(texto, `"${fora}" não está no CV`).not.toContain(fora);
+    }
   });
 });
 
