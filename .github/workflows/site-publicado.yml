@@ -1,0 +1,34 @@
+name: Site publicado
+
+# BL-22: depois de cada deploy de produção da Vercel, confere que o site no ar é o deste
+# repositório e não tem o painel. A Vercel avisa o GitHub com um deployment_status.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  URL_PRODUCAO: https://portifolio-react-ashen.vercel.app
+
+jobs:
+  verificar:
+    name: Site publicado sem o painel
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # O conteúdo esperado é o do commit publicado.
+          ref: ${{ github.event.deployment.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: verificar-site-publicado.sh contra a produção
+        run: bash scripts/verificar-site-publicado.sh "$URL_PRODUCAO"

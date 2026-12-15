@@ -39,7 +39,7 @@ Do painel ao site publicado:
 1. `npm run painel` e edite em <http://127.0.0.1:5173/admin>.
 2. Salve: o arquivo muda no repositório (`src/content/portfolio.json` e `public/uploads/`).
 3. `git diff` para revisar, `git checkout -b conteudo-...`, `git commit` e `git push`.
-4. Abra o PR: o CI valida o conteúdo e a Vercel gera o preview; o merge publica. Nada do painel vai para o site publicado: `scripts/verificar-build-vercel.sh` confere.
+4. Abra o PR: o CI valida o conteúdo e a Vercel gera o preview; o merge publica. Nada do painel vai para o site publicado: `scripts/verificar-build-vercel.sh` confere no build, e `scripts/verificar-site-publicado.sh` no site no ar ([publicação](docs/publicacao.md)).
 
 ### Comandos (iguais ao CI)
 
@@ -54,6 +54,7 @@ Do painel ao site publicado:
 | Build de produção (`dist/`) | `npm run build` |
 | Painel fora do build publicado e 404.html gerada | `bash scripts/verificar-build-vercel.sh` |
 | Celular de 390 px: sem rolagem lateral, alvos ≥ 44 px | `bash scripts/verificar-responsivo.sh` |
+| Site publicado é o do repositório, sem o painel ([publicação](docs/publicacao.md)) | `bash scripts/verificar-site-publicado.sh https://portifolio-react-ashen.vercel.app` |
 | Contêiner do painel só em 127.0.0.1 (precisa de Docker) | `bash scripts/verificar-container.sh` |
 | Segredos e build fora do Git | `bash scripts/verificar-gitignore.sh` |
 | Documento de produto completo | `bash scripts/verificar-produto.sh` |
