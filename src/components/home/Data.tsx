@@ -1,9 +1,20 @@
 import { useConteudo } from '../../content/conteudo';
+import BarraDeComando from './BarraDeComando';
+import LogoDesenhado from './LogoDesenhado';
+import { useMovimentoReduzido } from './useMovimentoReduzido';
 
 const Data = () => {
-  const { perfil } = useConteudo();
+  const { perfil, aparencia } = useConteudo();
+  const reduzido = useMovimentoReduzido();
   return (
     <div className="home__data">
+      <LogoDesenhado animado={aparencia.animacaoLogo && !reduzido} />
+      <p className="home__ola">
+        <span>hello, world</span>
+        <span aria-hidden="true" className="home__cursor">
+          _
+        </span>
+      </p>
       <h1 className="home__title">
         {perfil.nome}
         <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="home__hand">
@@ -65,6 +76,7 @@ const Data = () => {
           ></path>
         </svg>
       </a>
+      {aparencia.barraDeComando && <BarraDeComando />}
     </div>
   );
 };
