@@ -46,7 +46,11 @@ describe('Painel', () => {
 
     const perfil = within(screen.getByRole('tabpanel', { name: 'Perfil' }));
     fireEvent.change(perfil.getByLabelText('Nome'), { target: { value: 'Digitado Antes' } });
+    // Com alteração pendente, trocar de aba pergunta antes (BL-20); aqui a resposta é sim.
+    const confirmar = vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(abaProjetos);
+    expect(confirmar).toHaveBeenCalledTimes(1);
+    confirmar.mockRestore();
     expect(abaProjetos).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel', { name: 'Projetos' })).toBeVisible();
     expect(screen.getByRole('list', { name: 'Projetos, na ordem do site' })).toBeVisible();

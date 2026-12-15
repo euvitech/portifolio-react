@@ -1,9 +1,9 @@
 import { useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react';
-import type { Conteudo, Projeto } from '../content/schema';
+import type { Projeto } from '../content/schema';
 import Projetos from '../components/projetos/Projetos';
 import { enviarArquivo, salvarConteudo } from './api';
 import PreviaSite from './PreviaSite';
-import { BarraSalvar, type EstadoSalvar, rotuloClasse, campoClasse, botaoPequeno } from './aba';
+import { BarraSalvar, useAvisarSujo, type EstadoSalvar, type PropsDaAba, rotuloClasse, campoClasse, botaoPequeno } from './aba';
 import { alternarVisivel, emOrdem, mover, novoProjeto } from './projetos-painel';
 import { tiposAceitos } from './protocolo';
 import { alterado, errosPorCaminho } from './rascunho';
@@ -21,14 +21,9 @@ const CAMPOS_EDITOR: CampoEditor[] = ['titulo', 'categoria', 'link', 'capa'];
 
 type Estado = EstadoSalvar;
 
-type Props = {
-  inicial: Conteudo;
-  /** O que está salvo agora, se outra aba salvou depois de abrir esta. Esta aba salva só os projetos por cima. */
-  base?: Conteudo;
-  onSalvo?: (c: Conteudo) => void;
-};
+type Props = PropsDaAba;
 
-export default function ProjetosEditor({ inicial, base, onSalvo }: Props) {
+export default function ProjetosEditor({ inicial, base, onSalvo, onSujo }: Props) {
   const [salvo, setSalvo] = useState(inicial);
   const [rascunho, setRascunho] = useState(inicial);
   const [aberto, setAberto] = useState<string | null>(null);
@@ -50,6 +45,7 @@ export default function ProjetosEditor({ inicial, base, onSalvo }: Props) {
   const lista = emOrdem(rascunho.projetos);
   const erros = errosPorCaminho(rascunho);
   const sujo = alterado(salvo, rascunho);
+  useAvisarSujo(sujo, onSujo);
   const indice = (projetoId: string) => rascunho.projetos.findIndex((p) => p.id === projetoId);
   const erroDe = (projetoId: string, campo: CampoEditor) => erros[`projetos.${indice(projetoId)}.${campo}`];
   const erroVisivel = (projetoId: string, campo: CampoEditor) =>

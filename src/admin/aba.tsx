@@ -21,14 +21,23 @@ export type PropsDaAba = {
   /** O que está salvo agora, se outra aba salvou depois de abrir esta. Esta aba salva só a sua parte por cima. */
   base?: Conteudo;
   onSalvo?: (c: Conteudo) => void;
+  /** Avisa o painel quando a aba passa a ter (ou deixa de ter) alteração não salva (BL-20). */
+  onSujo?: (sujo: boolean) => void;
 };
+
+/** Mantém o painel sabendo se a aba tem alteração não salva (BL-20). */
+export function useAvisarSujo(sujo: boolean, onSujo?: (sujo: boolean) => void) {
+  useEffect(() => {
+    onSujo?.(sujo);
+  }, [sujo, onSujo]);
+}
 
 type Opcoes<K extends keyof Conteudo> = PropsDaAba & {
   /** As partes do conteúdo que esta aba edita e salva. */
   partes: K[];
 };
 
-export function useAba<K extends keyof Conteudo>({ inicial, base, onSalvo, partes }: Opcoes<K>) {
+export function useAba<K extends keyof Conteudo>({ inicial, base, onSalvo, onSujo, partes }: Opcoes<K>) {
   const [salvo, setSalvo] = useState(inicial);
   const [rascunho, setRascunhoBruto] = useState(inicial);
   const [tentouSalvar, setTentouSalvar] = useState(false);
@@ -80,12 +89,15 @@ export function useAba<K extends keyof Conteudo>({ inicial, base, onSalvo, parte
     setEstado({ tipo: 'parado' });
   };
 
+  const sujo = alterado(salvo, rascunho);
+  useAvisarSujo(sujo, onSujo);
+
   return {
     salvo,
     rascunho,
     setRascunho,
     erros: errosPorCaminho(rascunho),
-    sujo: alterado(salvo, rascunho),
+    sujo,
     tentouSalvar,
     estado,
     salvar,
@@ -105,8 +117,9 @@ export function BarraSalvar({ estado, sujo, onDescartar }: { estado: EstadoSalva
         </p>
       )}
       {estado.tipo === 'erro' && (
-        <p role="alert" className="rounded-md border border-erro p-13 text-erro">
-          Não foi possível salvar: {estado.mensagem}
+        <p role="alert" className="flex flex-col gap-5 rounded-md border border-erro p-13 text-erro">
+          <span>Não foi possível salvar: {estado.mensagem}</span>
+          <span>Suas alterações continuam aqui: corrija o que for preciso e salve de novo.</span>
         </p>
       )}
       <div className="flex flex-wrap gap-13">
