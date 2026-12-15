@@ -1,11 +1,11 @@
 {
   "perfil": {
     "nome": "Vinicius P.",
-    "funcao": "Desenvolvedor Front-End",
-    "frase": "Desenvolvedor front-end que também desenha a interface.",
-    "bio": "Autodidata em código, aprendi design na prática. Gosto de transformar assuntos complexos em ideias simples, e de construir com IA ao lado.",
+    "funcao": "Desenvolvedor Back-End",
+    "frase": "Desenvolvedor back-end com Java, Spring Boot, Python e Docker.",
+    "bio": "Estudo Engenharia de Software e construo aplicações com testes, do levantamento de requisitos ao deploy. Busco vaga de estágio ou de desenvolvedor júnior back-end.",
     "local": "Brasília · DF",
-    "sobre": "Nasci em 2003, no Brasil. Aprendi a programar sozinho e aprendi design na prática, explorando com as mãos e os olhos, com racionalismo e curiosidade.\n\nAtualmente atuo como programador front-end em serviços B2B e estudo Software no IESB.",
+    "sobre": "Sou estudante de Engenharia de Software no UDF, em Brasília, com foco em back-end. Trabalho com Java, Spring Boot, Python, Node.js, PostgreSQL e Docker, com testes, código limpo e documentação.\n\nHoje sou engenheiro de software na ANVISA e, na iniciação científica, desenvolvo o back-end da SingularMente, uma plataforma de educação inclusiva, com TDD e XP. Também fui Product Owner e desenvolvedor de um sistema de gerenciamento de chaves, do requisito ao deploy.",
     "foto": "/uploads/perfil/foto.webp",
     "fotoSobre": "/uploads/perfil/sobre.webp",
     "cv": "/uploads/cv/vinicius-cv.pdf",
@@ -35,16 +35,16 @@
   ],
   "numeros": [
     {
-      "titulo": "anos de trabalho",
+      "titulo": "experiências",
+      "valor": "4"
+    },
+    {
+      "titulo": "certificados",
       "valor": "3"
     },
     {
-      "titulo": "projetos",
-      "valor": "+5"
-    },
-    {
-      "titulo": "concluídos",
-      "valor": "3"
+      "titulo": "formatura prevista",
+      "valor": "2028"
     }
   ],
   "projetos": [
@@ -92,20 +92,116 @@
   "experiencias": [
     {
       "tipo": "trabalho",
-      "cargo": "Desenvolvedor Front-End",
+      "cargo": "Engenheiro de software",
+      "instituicao": "ANVISA",
+      "periodo": "09/2026 - Atual",
+      "inicio": "2026-09"
+    },
+    {
+      "tipo": "trabalho",
+      "cargo": "Desenvolvedor back-end, iniciação científica",
+      "instituicao": "UDF Centro Universitário",
+      "periodo": "05/2026 - Atual",
+      "inicio": "2026-05"
+    },
+    {
+      "tipo": "trabalho",
+      "cargo": "Assistente de ensino",
+      "instituicao": "Rede Unike",
+      "periodo": "10/2022 - 03/2023",
+      "inicio": "2022-10"
+    },
+    {
+      "tipo": "trabalho",
+      "cargo": "Desenvolvedor freelancer",
       "instituicao": "UnderShip",
-      "periodo": "10/2021 - 08/2022",
-      "inicio": "2021-10"
+      "periodo": "01/2021 - 01/2022",
+      "inicio": "2021-01"
     },
     {
       "tipo": "educacao",
-      "cargo": "Software",
-      "instituicao": "IESB - Faculdade",
-      "periodo": "2022 - Atual",
-      "inicio": "2022"
+      "cargo": "Bacharelado em Engenharia de Software",
+      "instituicao": "UDF Centro Universitário",
+      "periodo": "08/2024 - 08/2028",
+      "inicio": "2024-08"
     }
   ],
   "habilidades": [
+    {
+      "grupo": "Back-end",
+      "itens": [
+        {
+          "nome": "Java",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Spring Boot",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Python",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Node.js",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "APIs REST",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Django REST Framework",
+          "nivel": "Básico"
+        }
+      ]
+    },
+    {
+      "grupo": "Dados e infra",
+      "itens": [
+        {
+          "nome": "PostgreSQL",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "MySQL",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Docker",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Power BI",
+          "nivel": "Básico"
+        }
+      ]
+    },
+    {
+      "grupo": "Engenharia",
+      "itens": [
+        {
+          "nome": "TDD",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Git",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "UML",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Levantamento de requisitos",
+          "nivel": "Intermediário"
+        },
+        {
+          "nome": "Extreme Programming",
+          "nivel": "Básico"
+        }
+      ]
+    },
     {
       "grupo": "Front-end",
       "itens": [
@@ -132,27 +228,6 @@
         {
           "nome": "Bootstrap",
           "nivel": "Intermediário"
-        }
-      ]
-    },
-    {
-      "grupo": "Back-end",
-      "itens": [
-        {
-          "nome": "MySQL",
-          "nivel": "Intermediário"
-        },
-        {
-          "nome": "Node.js",
-          "nivel": "Básico"
-        },
-        {
-          "nome": "Python",
-          "nivel": "Básico"
-        },
-        {
-          "nome": "PHP",
-          "nivel": "Básico"
         }
       ]
     },
@@ -189,7 +264,73 @@
   "stack": {
     "frentes": [
       {
-        "nome": "Front-end",
+        "nome": "Back-end",
+        "grupo": "Back-end",
+        "capacidades": [
+          {
+            "titulo": "APIs com Spring Boot",
+            "texto": "Aplicações em Java com Spring Boot, do modelo de dados aos testes."
+          },
+          {
+            "titulo": "Node.js e Python",
+            "texto": "Soluções back-end com integração a APIs RESTful externas."
+          },
+          {
+            "titulo": "Autenticação e acesso",
+            "texto": "Autenticação e controle de acesso em APIs, com boas práticas de segurança."
+          },
+          {
+            "titulo": "Integração entre sistemas",
+            "texto": "APIs consistentes e estáveis ligando os sistemas internos."
+          }
+        ]
+      },
+      {
+        "nome": "Dados e infra",
+        "grupo": "Dados e infra",
+        "capacidades": [
+          {
+            "titulo": "Banco relacional",
+            "texto": "Modelagem de entidades e banco relacional em PostgreSQL."
+          },
+          {
+            "titulo": "Docker e deploy",
+            "texto": "Aplicação em contêiner com Docker, do ambiente local ao deploy."
+          },
+          {
+            "titulo": "Automação com Python",
+            "texto": "Scripts que automatizam processos e gravam os dados no PostgreSQL."
+          },
+          {
+            "titulo": "Dashboards",
+            "texto": "Informações do banco apresentadas em dashboards no Power BI."
+          }
+        ]
+      },
+      {
+        "nome": "Engenharia",
+        "grupo": "Engenharia",
+        "capacidades": [
+          {
+            "titulo": "Requisitos e modelagem",
+            "texto": "Levantamento de requisitos, regras de negócio e diagramas UML de casos de uso, classes e fluxos."
+          },
+          {
+            "titulo": "TDD e XP",
+            "texto": "Teste antes do código, entrega incremental e melhoria contínua."
+          },
+          {
+            "titulo": "Documentação técnica",
+            "texto": "Arquitetura, fluxos e decisões técnicas registrados no projeto."
+          },
+          {
+            "titulo": "Do requisito ao deploy",
+            "texto": "Product Owner e desenvolvedor de um sistema de gerenciamento de chaves, até o feedback dos usuários."
+          }
+        ]
+      },
+      {
+        "nome": "Interface",
         "grupo": "Front-end",
         "capacidades": [
           {
@@ -201,56 +342,12 @@
             "texto": "Semântica, acessibilidade e layout responsivo escritos à mão."
           },
           {
-            "titulo": "JavaScript no dia a dia",
-            "texto": "Lógica de interface, consumo de APIs e formulários com validação."
-          },
-          {
-            "titulo": "Tailwind e Bootstrap",
-            "texto": "Estilo rápido e consistente, com tokens no lugar de cores soltas."
-          }
-        ]
-      },
-      {
-        "nome": "Design",
-        "grupo": "Design",
-        "capacidades": [
-          {
             "titulo": "UX/UI",
             "texto": "Do fluxo ao protótipo navegável, com heurísticas e teste com quem usa."
           },
           {
             "titulo": "Photoshop e Illustrator",
             "texto": "Peças, ícones e identidade visual, como a marca Euvitech."
-          },
-          {
-            "titulo": "Vídeo e motion",
-            "texto": "Premiere, After Effects e DaVinci para cortes, vinhetas e animações."
-          },
-          {
-            "titulo": "Proporção áurea",
-            "texto": "Grade φ 1,618 nos espaçamentos, na tipografia e na composição."
-          }
-        ]
-      },
-      {
-        "nome": "Dados e back-end",
-        "grupo": "Back-end",
-        "capacidades": [
-          {
-            "titulo": "MySQL",
-            "texto": "Modelagem de tabelas e consultas para sistemas do dia a dia."
-          },
-          {
-            "titulo": "Node.js",
-            "texto": "APIs simples e scripts que automatizam tarefas do projeto."
-          },
-          {
-            "titulo": "Python",
-            "texto": "Tratamento de planilhas e os primeiros estudos de IA."
-          },
-          {
-            "titulo": "PHP",
-            "texto": "Base para manter sites e back-ends já existentes."
           }
         ]
       }
@@ -260,59 +357,58 @@
     "checkpoints": [
       {
         "status": "Aplicado",
-        "titulo": "Front-end e design",
-        "texto": "O que já entrego no trabalho: interfaces em React, layout responsivo e o visual do produto, do protótipo ao código.",
-        "itens": [
-          "React",
-          "JavaScript",
-          "HTML e CSS",
-          "Tailwind",
-          "UX/UI",
-          "Photoshop"
-        ],
-        "proximos": [
-          "TypeScript em todo projeto"
-        ]
-      },
-      {
-        "status": "Estudando agora",
-        "titulo": "Java no back-end e IA no TCC",
-        "texto": "Na graduação em Software: Java para o back-end e uma arquitetura de agentes de IA, que é o tema do meu TCC.",
+        "titulo": "Back-end com Java e Python",
+        "texto": "O que já uso em projetos reais: APIs em Spring Boot e Node.js, automação em Python, PostgreSQL e Docker.",
         "itens": [
           "Java",
           "Spring Boot",
-          "Agentes de IA",
-          "Aprendizado de máquina"
-        ],
-        "proximos": [
-          "Primeira API em Spring",
-          "Protótipo do TCC"
-        ]
-      },
-      {
-        "status": "Na fila de estudo",
-        "titulo": "Sistemas que aguentam crescer",
-        "texto": "Desenho de sistemas, banco relacional e testes automatizados, para entregar a aplicação inteira, não só a tela.",
-        "itens": [
-          "System design",
+          "Python",
+          "Node.js",
           "PostgreSQL",
-          "Testes automatizados",
           "Docker"
         ],
         "proximos": [
-          "Projeto full stack no portfólio"
+          "TDD em todo projeto"
+        ]
+      },
+      {
+        "status": "Em andamento",
+        "titulo": "Engenharia de Software no UDF",
+        "texto": "Na graduação e na iniciação científica: o back-end da SingularMente, com TDD, XP, UML e documentação técnica.",
+        "itens": [
+          "TDD",
+          "Extreme Programming",
+          "UML",
+          "Documentação técnica"
+        ],
+        "proximos": [
+          "Entregas da SingularMente"
+        ]
+      },
+      {
+        "status": "Vou estudar",
+        "titulo": "Sistemas que aguentam crescer",
+        "texto": "Desenho de sistemas e arquitetura, para entregar a aplicação inteira, não só uma parte.",
+        "itens": [
+          "System design",
+          "Arquitetura de software"
+        ],
+        "proximos": [
+          "Projeto back-end no portfólio"
         ]
       },
       {
         "status": "Meta",
-        "titulo": "Desenvolvedor full stack júnior",
-        "texto": "Juntar interface, Java e IA numa vaga júnior full stack, e publicar aqui um produto com IA feito do zero.",
+        "titulo": "Desenvolvedor back-end júnior",
+        "texto": "Uma vaga de estágio ou júnior back-end num time que valorize código limpo, testes, documentação e colaboração.",
         "itens": [
-          "Vaga júnior full stack",
-          "Produto com IA publicado"
+          "Estágio ou júnior back-end",
+          "Código limpo",
+          "Testes",
+          "Colaboração em equipe"
         ],
         "proximos": [
-          "Defesa do TCC"
+          "Formatura em 2028"
         ]
       }
     ]

@@ -15,6 +15,7 @@ O portfólio é desenvolvido com apoio de IA. Este documento diz qual ferramenta
 - **Planejamento:** as 25 BLs no GitHub, no ClickUp e na agenda, no mesmo processo de BL, TDD e PR usado em outros projetos do dono.
 - **Código:** migração de CRA para Vite + TypeScript, governança do repositório, CI e as BLs seguintes, sempre com o teste ou a verificação escritos antes.
 - **Documentação:** produto, arquitetura, ADRs, backlog, este arquivo e o `CLAUDE.md`.
+- **Conteúdo do site (BL-69):** os textos do início, do Sobre, da Stack, do Em treinamento e da trajetória foram reescritos a partir do CV do LinkedIn que o dono enviou na conversa. O PDF não entra no repositório, e o que o CV não confirma virou pergunta no PR, não texto.
 
 ## Como o resultado é conferido
 - **Teste antes do código:** cada BL tem um commit vermelho e um verde; a saída dos dois está no PR.
