@@ -25,7 +25,7 @@ describe('ícones em SVG (BL-24)', () => {
   });
 
   it('acha os ícones do código, inclusive os de marcas (bxl-)', () => {
-    expect(iconesUsados(raiz)).toEqual(expect.arrayContaining(['uil-calendar-alt', 'bx-mail-send', 'bxl-whatsapp']));
+    expect(iconesUsados(raiz)).toEqual(expect.arrayContaining(['uil-github-alt', 'bx-mail-send', 'bxl-whatsapp']));
   });
 
   it('desenha um SVG decorativo do tamanho da letra, na cor do texto', () => {

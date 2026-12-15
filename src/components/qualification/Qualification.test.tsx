@@ -41,7 +41,7 @@ describe('Trajetória (BL-57)', () => {
     expect(trabalho).toHaveClass('border-t');
     const periodo = within(trabalho).getByText('2020 — 2021');
     expect(periodo).toHaveClass('font-titulo', 'uppercase');
-    expect(within(trabalho).getByRole('heading', { level: 3, name: 'Cargo Fictício' })).toBeInTheDocument();
+    expect(within(trabalho).getByRole('heading', { level: 3, name: 'Cargo Fictício' })).toHaveClass('font-texto');
     expect(within(trabalho).getByText('Empresa Exemplo')).toBeInTheDocument();
     expect(within(trabalho).getByText('Trabalho')).toHaveClass('uppercase', 'text-destaque');
     expect(within(educacao).getByText('Educação')).toBeInTheDocument();
