@@ -110,3 +110,18 @@ describe('zod sem eval (BL-23)', () => {
     expect(z.config().jitless).toBe(true);
   });
 });
+
+describe('SEO (BL-24)', () => {
+  it('o index.html tem a descrição que os buscadores mostram', () => {
+    const descricao = ler('index.html').match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+    expect(descricao.length).toBeGreaterThanOrEqual(50);
+    expect(descricao.length).toBeLessThanOrEqual(160);
+  });
+
+  it('public/robots.txt libera o site para os buscadores', () => {
+    expect(existsSync(resolve(raiz, 'public/robots.txt'))).toBe(true);
+    const robots = ler('public/robots.txt');
+    expect(robots).toMatch(/^User-agent: \*$/m);
+    expect(robots).toMatch(/^Allow: \/$/m);
+  });
+});

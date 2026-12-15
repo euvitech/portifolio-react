@@ -61,6 +61,8 @@ export default defineConfig({
         "scripts/verificar-responsivo.mjs",
         "scripts/verificar-site-publicado.mjs",
         "scripts/verificar-cabecalhos.mjs",
+        "scripts/verificar-acessibilidade.mjs",
+        "scripts/verificar-desempenho.mjs",
       ],
       // Piso medido na BL-04, arredondado para baixo. Só sobe; nunca baixe para fazer o CI passar.
       thresholds: { statements: 91, branches: 83, functions: 92, lines: 93 },

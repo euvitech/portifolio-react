@@ -29,4 +29,17 @@ describe('About (BL-13)', () => {
     );
     expect(screen.getByAltText(`Foto de ${conteudoFicticio.perfil.nome}`)).toBeInTheDocument();
   });
+
+  it('a foto de sobre tem largura e altura no HTML (sem pulo de layout) e carrega só perto da tela (BL-24)', () => {
+    render(
+      <ConteudoProvider conteudo={conteudoFicticio}>
+        <About />
+      </ConteudoProvider>,
+    );
+    const foto = screen.getByAltText(`Foto de ${conteudoFicticio.perfil.nome}`);
+    expect(foto).toHaveAttribute('width', '320');
+    expect(foto).toHaveAttribute('height', '320');
+    expect(foto).toHaveAttribute('loading', 'lazy');
+    expect(foto).toHaveAttribute('decoding', 'async');
+  });
 });
