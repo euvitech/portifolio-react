@@ -20,5 +20,5 @@ O site continua na **Vercel**, no plano gratuito: produção a partir da `main` 
 
 ## Consequências
 - Preview por PR já funciona desde a BL-01, sem configuração extra.
-- `vercel.json` concentra build, rotas e cabeçalhos num arquivo versionado.
+- `vercel.json` concentra build, rotas e cabeçalhos num arquivo versionado. Sem rewrites: endereço inexistente, inclusive `/admin`, recebe `dist/404.html` com status 404 (BL-15, BL-22). Configuração e verificação em [publicação](../publicacao.md).
 - O plano gratuito é para uso pessoal e não comercial, o que serve a um portfólio. Se mudar, `dist/` é estático e vai para qualquer uma das alternativas.

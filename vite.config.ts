@@ -43,8 +43,9 @@ export default defineConfig({
         "**/*.d.ts",
         "src/main.tsx",
         "src/admin/montar.tsx",
-        // Roda no Chromium contra o build (scripts/verificar-responsivo.sh), não no Vitest.
+        // Rodam no Chromium (verificar-responsivo.sh e verificar-site-publicado.sh), não no Vitest.
         "scripts/verificar-responsivo.mjs",
+        "scripts/verificar-site-publicado.mjs",
       ],
       // Piso medido na BL-04, arredondado para baixo. Só sobe; nunca baixe para fazer o CI passar.
       thresholds: { statements: 91, branches: 83, functions: 92, lines: 93 },
