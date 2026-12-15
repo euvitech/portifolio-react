@@ -1,11 +1,10 @@
 import { useId, useState, type ChangeEvent } from 'react';
-import type { Conteudo } from '../content/schema';
 import Home from '../components/home/Home';
 import About from '../components/about/About';
 import { enviarArquivo, salvarConteudo } from './api';
 import { tiposAceitos, type PastaUpload } from './protocolo';
 import PreviaSite from './PreviaSite';
-import { BarraSalvar, type EstadoSalvar, rotuloClasse, campoClasse } from './aba';
+import { BarraSalvar, useAvisarSujo, type EstadoSalvar, type PropsDaAba, rotuloClasse, campoClasse } from './aba';
 import { alterado, definir, errosPorCaminho, ler } from './rascunho';
 
 /*
@@ -40,14 +39,9 @@ const ORDEM = [...CAMPOS.map((c) => c.caminho), ...ARQUIVOS.map((a) => a.caminho
 
 type Estado = EstadoSalvar;
 
-type Props = {
-  inicial: Conteudo;
-  /** O que está salvo agora, se outra aba salvou depois de abrir esta. Esta aba salva só o perfil por cima. */
-  base?: Conteudo;
-  onSalvo?: (c: Conteudo) => void;
-};
+type Props = PropsDaAba;
 
-export default function PerfilEditor({ inicial, base, onSalvo }: Props) {
+export default function PerfilEditor({ inicial, base, onSalvo, onSujo }: Props) {
   const [salvo, setSalvo] = useState(inicial);
   const [rascunho, setRascunho] = useState(inicial);
   const [tocados, setTocados] = useState<Set<string>>(new Set());
@@ -59,6 +53,7 @@ export default function PerfilEditor({ inicial, base, onSalvo }: Props) {
 
   const erros = errosPorCaminho(rascunho);
   const sujo = alterado(salvo, rascunho);
+  useAvisarSujo(sujo, onSujo);
   const idDe = (caminho: string) => `${id}-${caminho.replaceAll('.', '-')}`;
   const erroVisivel = (caminho: string) => (tentouSalvar || tocados.has(caminho) ? erros[caminho] : undefined);
 
