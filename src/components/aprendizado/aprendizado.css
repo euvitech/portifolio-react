@@ -1,0 +1,27 @@
+/* Em treinamento (BL-67): só o que o Tailwind não faz — o pulso do ponto "Agora". */
+
+.curva__pulso {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.25;
+  animation: pulsar-ponto 2.4s ease-out infinite;
+}
+
+@keyframes pulsar-ponto {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Com "reduzir movimento", o halo fica parado em volta do ponto. */
+@media (prefers-reduced-motion: reduce) {
+  .curva__pulso {
+    animation: none;
+    transform: scale(1.6);
+  }
+}

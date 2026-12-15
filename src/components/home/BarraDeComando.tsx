@@ -12,7 +12,7 @@ import { comandosDisponiveis, interpretarComando } from './comandos';
 const FICHAS = [
   { rotulo: 'projetos', ancora: 'projetos', secao: 'projetos' },
   { rotulo: 'stack', ancora: 'stack', secao: 'habilidades' },
-  { rotulo: 'experiência', ancora: 'experiencia', secao: 'trajetoria' },
+  { rotulo: 'agora', ancora: 'agora', secao: 'aprendizado' },
   { rotulo: 'contato', ancora: 'contato', secao: 'contato' },
 ] as const;
 
@@ -29,8 +29,8 @@ export default function BarraDeComando() {
   const [texto, setTexto] = useState('');
   const [ajuda, setAjuda] = useState('');
   const id = useId();
-  const { sobre, projetos, habilidades, trajetoria, contato } = aparencia.secoes;
-  const secoes = { sobre, projetos, habilidades, trajetoria, contato };
+  const { sobre, projetos, habilidades, aprendizado, trajetoria, contato } = aparencia.secoes;
+  const secoes = { sobre, projetos, habilidades, aprendizado, trajetoria, contato };
 
   const executar = (e: FormEvent) => {
     e.preventDefault();

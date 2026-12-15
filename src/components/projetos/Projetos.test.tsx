@@ -41,7 +41,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const comProvider = (filho: ReactNode, projetos: Projeto[] = conteudoFicticio.projetos, agora = true) => {
+const comProvider = (filho: ReactNode, projetos: Projeto[] = conteudoFicticio.projetos, agora = false) => {
   const conteudo: Conteudo = { ...structuredClone(conteudoFicticio), projetos };
   conteudo.aparencia.secoes.aprendizado = agora;
   return render(<ConteudoProvider conteudo={conteudo}>{filho}</ConteudoProvider>);
@@ -198,7 +198,7 @@ describe('seção Projetos (BL-65)', () => {
   });
 
   it('com a seção Agora ligada, o último card é "Próximo projeto" e leva a ela (BL-67)', () => {
-    renderizar();
+    comProvider(<Projetos />, conteudoFicticio.projetos, true);
     const ultimo = cards().at(-1)!;
     expect(within(ultimo).getByRole('heading', { level: 3, hidden: true })).toHaveTextContent('Próximo projeto');
     expect(within(ultimo).getByRole('link', { hidden: true })).toHaveAttribute('href', '#agora');

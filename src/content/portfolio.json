@@ -256,12 +256,74 @@
       }
     ]
   },
+  "aprendizado": {
+    "checkpoints": [
+      {
+        "status": "Aplicado",
+        "titulo": "Front-end e design",
+        "texto": "O que já entrego no trabalho: interfaces em React, layout responsivo e o visual do produto, do protótipo ao código.",
+        "itens": [
+          "React",
+          "JavaScript",
+          "HTML e CSS",
+          "Tailwind",
+          "UX/UI",
+          "Photoshop"
+        ],
+        "proximos": [
+          "TypeScript em todo projeto"
+        ]
+      },
+      {
+        "status": "Estudando agora",
+        "titulo": "Java no back-end e IA no TCC",
+        "texto": "Na graduação em Software: Java para o back-end e uma arquitetura de agentes de IA, que é o tema do meu TCC.",
+        "itens": [
+          "Java",
+          "Spring Boot",
+          "Agentes de IA",
+          "Aprendizado de máquina"
+        ],
+        "proximos": [
+          "Primeira API em Spring",
+          "Protótipo do TCC"
+        ]
+      },
+      {
+        "status": "Na fila de estudo",
+        "titulo": "Sistemas que aguentam crescer",
+        "texto": "Desenho de sistemas, banco relacional e testes automatizados, para entregar a aplicação inteira, não só a tela.",
+        "itens": [
+          "System design",
+          "PostgreSQL",
+          "Testes automatizados",
+          "Docker"
+        ],
+        "proximos": [
+          "Projeto full stack no portfólio"
+        ]
+      },
+      {
+        "status": "Meta",
+        "titulo": "Desenvolvedor full stack júnior",
+        "texto": "Juntar interface, Java e IA numa vaga júnior full stack, e publicar aqui um produto com IA feito do zero.",
+        "itens": [
+          "Vaga júnior full stack",
+          "Produto com IA publicado"
+        ],
+        "proximos": [
+          "Defesa do TCC"
+        ]
+      }
+    ]
+  },
   "aparencia": {
     "temaPadrao": "claro",
     "secoes": {
       "projetos": true,
       "sobre": true,
       "habilidades": true,
+      "aprendizado": true,
       "trajetoria": true,
       "contato": true
     },

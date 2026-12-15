@@ -2,7 +2,7 @@
 
 ## O que é
 
-Portfólio pessoal do @euvitech, no ar em <https://portifolio-react-ashen.vercel.app>. Mostra apresentação, projetos, sobre, habilidades, experiência e contato, nos temas claro e escuro.
+Portfólio pessoal do @euvitech, no ar em <https://portifolio-react-ashen.vercel.app>. Mostra apresentação, projetos, sobre, habilidades, o que estou estudando, experiência e contato, nos temas claro e escuro.
 
 O conteúdo fica num arquivo só, `src/content/portfolio.json`, e muda por um **painel** que roda apenas na máquina do dono, nunca no site publicado. Publicar é fazer commit, `git push` e PR.
 
