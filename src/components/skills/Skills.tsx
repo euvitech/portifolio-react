@@ -1,5 +1,6 @@
 import './skills.css';
 import { useConteudo } from '../../content/conteudo';
+import Icone from '../icones/Icone';
 
 const Skills = () => {
   const { habilidades } = useConteudo();
@@ -21,7 +22,7 @@ const Skills = () => {
                   <div className="skills__group" key={c}>
                     {itens.map((item) => (
                       <div className="skills__data" key={item.nome}>
-                        <i className="bx bx-badge-check" aria-hidden="true"></i>
+                        <Icone nome="bx-badge-check" className="skills__check" />
                         <div>
                           <h3 className="skills__name">{item.nome}</h3>
                           <span className="skills__level">{item.nivel}</span>

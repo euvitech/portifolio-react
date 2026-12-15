@@ -6,6 +6,8 @@
 
 .about__img {
   width: 320px;
+  /* width/height no HTML reservam o espaço; aqui a altura acompanha a largura (BL-24). */
+  height: auto;
   border-radius: 1.572rem;
 }
 

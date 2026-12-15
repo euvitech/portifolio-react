@@ -61,8 +61,12 @@ const Projetos = () => {
                   <img
                     src={p.capa}
                     alt={`Capa do projeto ${p.titulo}`}
+                    // Proporção áurea, como a classe aspect-aurea: o navegador reserva o espaço (BL-24).
+                    width={640}
+                    height={396}
                     loading="lazy"
-                    className="aspect-aurea w-full object-cover"
+                    decoding="async"
+                    className="aspect-aurea h-auto w-full object-cover"
                   />
                   <div className="flex grow flex-col gap-5 p-21">
                     <p className="font-titulo text-corpo uppercase tracking-widest text-destaque">{p.categoria}</p>

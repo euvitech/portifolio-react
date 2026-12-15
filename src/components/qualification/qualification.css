@@ -9,6 +9,11 @@
 }
 
 .qualification__button {
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
   font-size: var(--h3-font-size);
   font-weight: var(--font-medium);
   color: var(--font-medium);
@@ -35,11 +40,7 @@
   justify-content: center;
 }
 
-.qualification__content {
-  display: block;
-}
-
-.qualification__content-active {
+.qualification__content[hidden] {
   display: none;
 }
 
@@ -63,6 +64,10 @@
 .qualification__calendar {
   font-size: var(--small-font-size);
   margin-top: var(--mb-1);
+}
+
+.qualification__calendar .icone {
+  margin-right: var(--mb-0-25);
 }
 
 .qualification__rounder {

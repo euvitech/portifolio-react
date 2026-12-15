@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import './contact.css';
 import { useConteudo } from '../../content/conteudo';
 import { CAMPOS_VAZIOS, configuracaoEmailjs, validarContato, type Campos, type Erros } from './contato';
+import Icone from '../icones/Icone';
 
 type Estado = 'parado' | 'enviando' | 'enviado' | 'erro';
 
@@ -65,16 +66,21 @@ const Contact = () => {
 
           <div className="contact__info">
             {[
-              { icone: 'bx bxl-whatsapp', titulo: 'Telefone/Whatsapp:', dado: contatos.telefone, href: contatos.whatsapp },
-              { icone: 'bx bx-mail-send', titulo: 'E-mail:', dado: contatos.email, href: `mailto:${contatos.email}` },
-              { icone: 'bx bxl-instagram', titulo: 'Direct:', dado: contatos.instagram.usuario, href: contatos.instagram.url },
+              { icone: 'bxl-whatsapp' as const, titulo: 'Telefone/Whatsapp:', dado: contatos.telefone, href: contatos.whatsapp },
+              { icone: 'bx-mail-send' as const, titulo: 'E-mail:', dado: contatos.email, href: `mailto:${contatos.email}` },
+              {
+                icone: 'bxl-instagram' as const,
+                titulo: 'Direct:',
+                dado: contatos.instagram.usuario,
+                href: contatos.instagram.url,
+              },
             ].map((card) => (
               <div className="contact__card" key={card.titulo}>
-                <i className={`${card.icone} contact__card-icon`} aria-hidden="true"></i>
+                <Icone nome={card.icone} className="contact__card-icon" />
                 <h3 className="contact__card-title">{card.titulo}</h3>
                 <span className="contact__card-data">{card.dado}</span>
                 <a href={card.href} className="contact__button">
-                  Escreva-me <i className="bx bx-right-arrow-alt contact__button-icon" aria-hidden="true"></i>
+                  Escreva-me <Icone nome="bx-right-arrow-alt" className="contact__button-icon" />
                 </a>
               </div>
             ))}

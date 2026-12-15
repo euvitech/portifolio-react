@@ -94,9 +94,41 @@ for (const tema of ['claro', 'escuro']) {
   await contexto.close();
 }
 
+// 3. Controles que abrem e trocam conteúdo, só pelo teclado: diálogo dos serviços e abas da trajetória.
+{
+  const { contexto, pagina } = await abrir('escuro', '/');
+  const rotuloDoFoco = () => pagina.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? '');
+  const verMais = pagina.getByRole('button', { name: /^Ver mais sobre / }).first();
+  const rotulo = await verMais.getAttribute('aria-label');
+  await verMais.focus();
+  await pagina.keyboard.press('Enter');
+  const dialogo = pagina.getByRole('dialog');
+  if (!(await dialogo.isVisible())) falhas.push('serviços: Enter em "Ver mais" não abriu o diálogo');
+  else {
+    if ((await rotuloDoFoco()) !== 'Fechar') falhas.push('serviços: ao abrir, o foco não foi para "Fechar"');
+    await pagina.keyboard.press('Tab');
+    if ((await rotuloDoFoco()) !== 'Fechar') falhas.push('serviços: o Tab saiu do diálogo aberto');
+    const { violations } = await new AxeBuilder({ page: pagina }).include('[role="dialog"]').withTags(TAGS).analyze();
+    for (const v of violations.filter((v) => GRAVES.has(v.impact ?? '')))
+      falhas.push(`serviços (diálogo aberto) ${v.impact}: ${v.id}, ${v.help}`);
+    await pagina.keyboard.press('Escape');
+    if (await dialogo.count()) falhas.push('serviços: Esc não fechou o diálogo');
+    if ((await rotuloDoFoco()) !== rotulo) falhas.push(`serviços: ao fechar, o foco não voltou para "${rotulo}"`);
+  }
+
+  const experiencia = pagina.getByRole('button', { name: 'Experiência' });
+  await experiencia.focus();
+  await pagina.keyboard.press('Space');
+  if ((await experiencia.getAttribute('aria-pressed')) !== 'true')
+    falhas.push('trajetória: Espaço em "Experiência" não trocou de aba');
+  const visiveis = await pagina.locator('.qualification__content:visible').count();
+  if (visiveis !== 1) falhas.push(`trajetória: ${visiveis} listas visíveis depois de trocar de aba (deveria ser 1)`);
+  await contexto.close();
+}
+
 await navegador.close();
 if (falhas.length) {
   for (const f of [...new Set(falhas)]) console.error(`FALHA: ${f}`);
   process.exit(1);
 }
-console.log(`verificar-acessibilidade: ${url} sem violação séria do axe nos dois temas; teclado do início ao contato.`);
+console.log(`verificar-acessibilidade: ${url} sem violação séria do axe nos dois temas; teclado do início ao contato, no diálogo dos serviços e nas abas da trajetória.`);

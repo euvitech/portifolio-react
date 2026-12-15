@@ -1,13 +1,39 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent, MouseEvent } from 'react';
 import './services.css';
 import { useConteudo } from '../../content/conteudo';
+import Icone from '../icones/Icone';
+import type { NomeDoIcone } from '../icones/svgs';
 
 // Ícones na ordem dos serviços do conteúdo; repetem se houver mais serviços.
-const ICONES = ['uil uil-web-grid', 'uil uil-arrow', 'uil uil-edit'];
+const ICONES: NomeDoIcone[] = ['uil-web-grid', 'uil-arrow', 'uil-edit'];
 
 const Services = () => {
   const { servicos } = useConteudo();
   const [aberto, setAberto] = useState<number | null>(null);
+  const botoes = useRef<(HTMLButtonElement | null)[]>([]);
+  const fechar = useRef<HTMLButtonElement>(null);
+  const ultimoAberto = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (aberto !== null) {
+      ultimoAberto.current = aberto;
+      fechar.current?.focus();
+    } else if (ultimoAberto.current !== null) {
+      // Ao fechar, o foco volta para o "Ver mais" que abriu o diálogo.
+      botoes.current[ultimoAberto.current]?.focus();
+      ultimoAberto.current = null;
+    }
+  }, [aberto]);
+
+  const aoTeclar = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') setAberto(null);
+    // "Fechar" é o único controle do diálogo: o Tab não sai dele enquanto está aberto.
+    if (e.key === 'Tab') e.preventDefault();
+  };
+  const aoClicarNoVeu = (e: MouseEvent) => {
+    if (e.target === e.currentTarget) setAberto(null);
+  };
 
   return (
     <section className="services section" id="services">
@@ -18,31 +44,58 @@ const Services = () => {
         {servicos.map((servico, i) => (
           <div className="services__content" key={servico.titulo}>
             <div>
-              <i className={`${ICONES[i % ICONES.length]} services__icon`} aria-hidden="true"></i>
+              <Icone nome={ICONES[i % ICONES.length]} className="services__icon" />
               <h3 className="services__title">{servico.titulo}</h3>
             </div>
 
-            <span className="services__button" onClick={() => setAberto(i)}>
-              Ver mais<i className="uil uil-arrow-right services__button-icon" aria-hidden="true"></i>
-            </span>
+            <button
+              type="button"
+              className="services__button"
+              aria-expanded={aberto === i}
+              aria-label={`Ver mais sobre ${servico.titulo}`}
+              ref={(el) => {
+                botoes.current[i] = el;
+              }}
+              onClick={() => setAberto(i)}
+            >
+              Ver mais <Icone nome="uil-arrow-right" className="services__button-icon" />
+            </button>
 
-            <div className={aberto === i ? 'services__modal active-modal' : 'services__modal'}>
-              <div className="services__modal-content">
-                <i className="uil uil-times services__modal-close" onClick={() => setAberto(null)}></i>
+            {aberto === i && (
+              <div className="services__modal active-modal" data-testid="servicos-veu" onClick={aoClicarNoVeu}>
+                <div
+                  className="services__modal-content"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby={`servico-${i}-titulo`}
+                  onKeyDown={aoTeclar}
+                >
+                  <button
+                    type="button"
+                    className="services__modal-close"
+                    aria-label="Fechar"
+                    ref={fechar}
+                    onClick={() => setAberto(null)}
+                  >
+                    <Icone nome="uil-times" />
+                  </button>
 
-                <h3 className="services__modal-title">{servico.titulo}</h3>
-                <p className="services__modal-description">{servico.descricao}</p>
+                  <h3 className="services__modal-title" id={`servico-${i}-titulo`}>
+                    {servico.titulo}
+                  </h3>
+                  <p className="services__modal-description">{servico.descricao}</p>
 
-                <ul className="services__modal-services grid">
-                  {servico.itens.map((item) => (
-                    <li className="services__modal-service" key={item}>
-                      <i className="uil uil-check-circle services__modal-icon" aria-hidden="true"></i>
-                      <p className="services__modal-info">{item}</p>
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="services__modal-services grid">
+                    {servico.itens.map((item) => (
+                      <li className="services__modal-service" key={item}>
+                        <Icone nome="uil-check-circle" className="services__modal-icon" />
+                        <p className="services__modal-info">{item}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         ))}
       </div>

@@ -40,6 +40,10 @@ jobs:
         run: bash scripts/verificar-responsivo.sh
       - name: Cabeçalhos de segurança no preview e CSP sem bloquear o site (BL-23)
         run: bash scripts/verificar-cabecalhos.sh --local
+      - name: Acessibilidade no Chromium, axe nos dois temas e teclado (BL-24)
+        run: bash scripts/verificar-acessibilidade.sh
+      - name: Lighthouse no celular, pelo menos 90 nas 4 categorias, e fontes pré-carregadas (BL-24)
+        run: bash scripts/verificar-desempenho.sh
 
   repo:
     name: Verificações do repositório

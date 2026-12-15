@@ -12,3 +12,12 @@
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/pixelify-sans/400.css";
+
+/* Ícones em SVG embutido (componente Icone, BL-24): seguem o tamanho e a cor do texto. */
+.icone {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}

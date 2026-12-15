@@ -42,8 +42,7 @@ const fontes = await pagina.evaluate(async () => {
   await document.fonts.ready;
   // Família só conta se tiver uma face carregada: document.fonts.check() diz "sim" a família que nem existe.
   const carregadas = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')));
-  // boxicons e unicons-line vêm do unpkg e do iconscout, liberados em style-src e font-src.
-  return ['Inter', 'JetBrains Mono', 'boxicons', 'unicons-line'].filter((f) => !carregadas.has(f));
+  return ['Inter', 'JetBrains Mono'].filter((f) => !carregadas.has(f));
 });
 if (fontes.length) falhas.push(`fontes do site não carregaram: ${fontes.join(', ')}`);
 const quebradas = await pagina.evaluate(() =>
