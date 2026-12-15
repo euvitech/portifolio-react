@@ -31,6 +31,8 @@ Stack: Vite · React 18 · TypeScript estrito · Tailwind v4 · zod · Vitest + 
 | Lint | `npm run lint` |
 | Tipos | `npm run typecheck` |
 | Testes com piso de cobertura | `npm run test:coverage` |
+| Hooks do pre-commit em tudo (instale com `pip install pre-commit && pre-commit install`) | `pre-commit run --all-files` |
+| Os hooks bloqueiam segredo, chave, código fora do padrão e commit na `main` | `bash scripts/verificar-pre-commit.sh` |
 | Build de produção (`dist/`) | `npm run build` |
 | Painel fora do build publicado e 404.html gerada (precisa do `npm ci`) | `bash scripts/verificar-build-vercel.sh` |
 | Celular de 390 px: sem rolagem lateral, alvos ≥ 44 px (Chromium do Playwright) | `bash scripts/verificar-responsivo.sh` |
@@ -46,6 +48,7 @@ Tudo de uma vez: `npm run lint && npm run typecheck && npm run test:coverage && 
 
 ## Armadilhas conhecidas
 Erros que já aconteceram neste repositório. Não repita.
+- **Fixture de segredo nunca é literal**, nem a falsa: `verificar-pre-commit.sh` gera os tokens na hora, aleatórios (o gitleaks ignora valores de baixa entropia). E o Prettier usa aspas simples no TS, mas duplas no CSS: os testes de tokens leem `[data-tema="claro"]` (BL-03).
 - **TypeScript fica em 6.0.x:** o `typescript-eslint` exige versão abaixo de 6.1. Subir os dois juntos.
 - **`var(nome)` sem `--`** (`var(h3-font-size)`) era ignorado pelo navegador, mas derruba o build do Vite (lightningcss). Variável CSS sempre com `--`.
 - **Variáveis do EmailJS usam `REACT_APP_`:** o `envPrefix` do `vite.config.ts` aceita `VITE_` e `REACT_APP_` para não mudar o que já está na Vercel. Leia com `import.meta.env`, nunca `process.env`.

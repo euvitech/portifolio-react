@@ -51,6 +51,8 @@ Do painel ao site publicado:
 | Lint | `npm run lint` |
 | Tipos | `npm run typecheck` |
 | Testes com piso de cobertura | `npm run test:coverage` |
+| Hooks do pre-commit em tudo | `pre-commit run --all-files` |
+| Os hooks bloqueiam o que devem | `bash scripts/verificar-pre-commit.sh` |
 | Build de produção (`dist/`) | `npm run build` |
 | Painel fora do build publicado e 404.html gerada | `bash scripts/verificar-build-vercel.sh` |
 | Celular de 390 px: sem rolagem lateral, alvos ≥ 44 px | `bash scripts/verificar-responsivo.sh` |
@@ -86,6 +88,7 @@ O trabalho é organizado em itens de backlog (**BL**). Cada BL é uma issue, e *
 - **Teste primeiro:** em código, escreva o teste, veja falhar pelo motivo certo, implemente o mínimo e deixe a suíte verde. Em infraestrutura ou configuração, escreva antes a verificação (`scripts/verificar-*.sh`), veja falhar, configure e veja passar.
 - **Commits em Conventional Commits citando a BL:** `test(site): ... (BL-12)` no vermelho, `feat(site): ...`/`fix(...)` no verde.
 - **Nunca use `--no-verify`.** Se um hook bloquear, corrija a causa.
+- **Hooks antes do commit (uma vez por clone):** `pip install pre-commit && pre-commit install`. Eles barram segredo (gitleaks), chave privada, commit direto na `main` e código de `src/` fora do Prettier ou com erro do ESLint. `npm run format` corrige a formatação.
 - **`main` protegida:** só muda por PR.
 
 ### Rótulos
