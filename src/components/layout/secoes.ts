@@ -5,12 +5,14 @@ export type SecaoDaPagina = SecaoDoConteudo;
 
 /**
  * Seções da página na ordem do design (BL-54), com a âncora e o rótulo do menu. A chave
- * "habilidades" do conteúdo liga a seção Stack (BL-66), que mostra as habilidades.
+ * "habilidades" do conteúdo liga a seção Stack (BL-66), que mostra as habilidades, e a chave
+ * "aprendizado" liga a seção Em treinamento (BL-67), na âncora #agora.
  */
 export const SECOES: { id: SecaoDaPagina; ancora: string; rotulo: string }[] = [
   { id: 'projetos', ancora: 'projetos', rotulo: 'Projetos' },
   { id: 'sobre', ancora: 'sobre', rotulo: 'Sobre' },
   { id: 'habilidades', ancora: 'stack', rotulo: 'Stack' },
+  { id: 'aprendizado', ancora: 'agora', rotulo: 'Agora' },
   { id: 'trajetoria', ancora: 'experiencia', rotulo: 'Experiência' },
   { id: 'contato', ancora: 'contato', rotulo: 'Contato' },
 ];
@@ -20,6 +22,7 @@ export const ROTULOS_NO_PAINEL: { id: SecaoDoConteudo; rotulo: string }[] = [
   { id: 'projetos', rotulo: 'Projetos' },
   { id: 'sobre', rotulo: 'Sobre' },
   { id: 'habilidades', rotulo: 'Stack' },
+  { id: 'aprendizado', rotulo: 'Agora' },
   { id: 'trajetoria', rotulo: 'Experiência' },
   { id: 'contato', rotulo: 'Contato' },
 ];

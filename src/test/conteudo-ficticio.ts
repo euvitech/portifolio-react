@@ -72,9 +72,41 @@ export const conteudoFicticio: Conteudo = {
       },
     ],
   },
+  aprendizado: {
+    checkpoints: [
+      {
+        status: 'Status Um',
+        titulo: 'Checkpoint Base Fictício',
+        texto: 'Texto fictício da base.',
+        itens: ['Item A', 'Item B'],
+        proximos: ['Passo A'],
+      },
+      {
+        status: 'Status Dois',
+        titulo: 'Checkpoint Agora Fictício',
+        texto: 'Texto fictício de agora.',
+        itens: ['Item C'],
+        proximos: ['Passo B', 'Passo C'],
+      },
+      {
+        status: 'Status Três',
+        titulo: 'Checkpoint Seguida Fictício',
+        texto: 'Texto fictício do que vem em seguida.',
+        itens: ['Item D'],
+        proximos: ['Passo D'],
+      },
+      {
+        status: 'Status Quatro',
+        titulo: 'Checkpoint Meta Fictício',
+        texto: 'Texto fictício da meta.',
+        itens: ['Item E'],
+        proximos: ['Passo E'],
+      },
+    ],
+  },
   aparencia: {
     temaPadrao: 'claro',
-    secoes: { projetos: true, sobre: true, habilidades: true, trajetoria: true, contato: true },
+    secoes: { projetos: true, sobre: true, habilidades: true, aprendizado: true, trajetoria: true, contato: true },
     animacaoLogo: true,
     barraDeComando: true,
   },

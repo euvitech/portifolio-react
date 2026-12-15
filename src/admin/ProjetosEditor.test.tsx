@@ -58,7 +58,8 @@ describe('aba Projetos (BL-18)', () => {
     const titulosPrevia = previa()
       .getAllByRole('heading', { level: 3 })
       .map((h) => h.textContent);
-    expect(titulosPrevia).toEqual(['Projeto Alfa Fictício', 'Projeto Beta Fictício']);
+    // Com a seção Agora ligada, o carrossel termina no card "Próximo projeto" (BL-67).
+    expect(titulosPrevia).toEqual(['Projeto Alfa Fictício', 'Projeto Beta Fictício', expect.stringMatching(/^Próximo projeto/)]);
     const enviado = await salvarE();
     expect(enviado.projetos.map((p) => [p.id, p.ordem])).toEqual([
       ['projeto-a', 1],

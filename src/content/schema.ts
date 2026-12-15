@@ -87,6 +87,24 @@ const frente = z.object({
   capacidades: z.array(capacidade).min(1, 'a frente precisa de uma capacidade').max(4, 'no máximo 4 capacidades'),
 });
 
+/**
+ * Checkpoint da curva "Em treinamento" (BL-67). A posição na lista é a etapa: 0 Base, 1 Agora,
+ * 2 Em seguida e 3 Meta. O status vira a etiqueta do card e a linha de log.
+ */
+const checkpoint = z.object({
+  status: texto('o status').max(24, 'no máximo 24 caracteres'),
+  titulo: texto('o título').max(48, 'no máximo 48 caracteres'),
+  texto: texto('o texto').max(200, 'no máximo 200 caracteres'),
+  itens: z
+    .array(texto('o item').max(32, 'no máximo 32 caracteres'))
+    .min(1, 'o checkpoint precisa de um item')
+    .max(6, 'no máximo 6 itens'),
+  proximos: z
+    .array(texto('o próximo passo').max(48, 'no máximo 48 caracteres'))
+    .min(1, 'o checkpoint precisa de um próximo passo')
+    .max(3, 'no máximo 3 próximos passos'),
+});
+
 const habilidade = z.object({
   grupo: texto('o nome do grupo'),
   itens: z.array(z.object({ nome: texto('o nome'), nivel: texto('o nível') })).min(1, 'o grupo precisa de uma habilidade'),
@@ -94,7 +112,7 @@ const habilidade = z.object({
 
 // Na ordem da página (BL-54). Serviços saiu do site e do conteúdo (ADR-008); um arquivo antigo
 // com "servicos" ainda passa, e o campo é descartado.
-export const SECOES = ['projetos', 'sobre', 'habilidades', 'trajetoria', 'contato'] as const;
+export const SECOES = ['projetos', 'sobre', 'habilidades', 'aprendizado', 'trajetoria', 'contato'] as const;
 
 const aparencia = z.object({
   temaPadrao: z.enum(['claro', 'escuro', 'sistema'], { error: 'use claro, escuro ou sistema' }),
@@ -124,6 +142,9 @@ export const conteudoSchema = z.object({
   experiencias: z.array(experiencia),
   habilidades: z.array(habilidade),
   stack: z.object({ frentes: z.array(frente) }),
+  aprendizado: z.object({
+    checkpoints: z.array(checkpoint).length(4, 'a curva tem 4 checkpoints: base, agora, em seguida e meta'),
+  }),
   aparencia,
 });
 

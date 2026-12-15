@@ -7,6 +7,7 @@ export type SecoesDaBarra = {
   sobre: boolean;
   projetos: boolean;
   habilidades: boolean;
+  aprendizado: boolean;
   trajetoria: boolean;
   contato: boolean;
 };
@@ -17,6 +18,7 @@ const ATALHOS: { comando: string; outros?: string[]; secao: keyof SecoesDaBarra;
   { comando: 'projetos', secao: 'projetos', destino: 'projetos' },
   { comando: 'sobre', secao: 'sobre', destino: 'sobre' },
   { comando: 'stack', outros: ['habilidades', 'tecnologias'], secao: 'habilidades', destino: 'stack' },
+  { comando: 'agora', outros: ['treinamento', 'estudos'], secao: 'aprendizado', destino: 'agora' },
   { comando: 'experiência', outros: ['experiencia'], secao: 'trajetoria', destino: 'experiencia' },
   { comando: 'contato', secao: 'contato', destino: 'contato' },
 ];

@@ -39,7 +39,7 @@ const Lua = () => (
 
 /**
  * Navegação: logo, seções ligadas no conteúdo, troca de tema e Baixar CV.
- * Fixa no topo a partir de 768 px. No celular as quatro seções ficam numa segunda linha (BL-54) e a
+ * Fixa no topo a partir de 768 px. No celular as seções ficam numa segunda linha, em 12 px para as seis caberem (BL-54, BL-67), e a
  * barra passa de 100 px; fixa, cobriria boa parte da tela e o elemento em foco (WCAG 2.4.11).
  */
 const Header = () => {
@@ -55,10 +55,13 @@ const Header = () => {
           <span className="font-titulo text-corpo font-light tracking-widest text-texto">EUVITECH</span>
         </a>
 
-        <ul className="order-last flex w-full justify-between gap-x-8 font-titulo text-[0.8125rem] tracking-[0.08em] uppercase md:order-none md:w-auto md:flex-1 md:justify-center md:gap-x-21 md:tracking-[0.14em]">
+        <ul className="order-last flex w-full justify-between gap-x-5 font-titulo text-[0.75rem] uppercase md:order-none md:w-auto md:flex-1 md:justify-center md:gap-x-21 md:text-[0.8125rem] md:tracking-[0.14em]">
           {SECOES.filter((s) => aparencia.secoes[s.id]).map((s) => (
             <li key={s.id}>
-              <a href={`#${s.ancora}`} className="inline-flex min-h-alvo items-center text-texto hover:text-destaque">
+              <a
+                href={`#${s.ancora}`}
+                className="inline-flex min-h-alvo min-w-alvo items-center justify-center text-texto hover:text-destaque"
+              >
                 {s.rotulo}
               </a>
             </li>

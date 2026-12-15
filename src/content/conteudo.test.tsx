@@ -86,6 +86,13 @@ describe('o site mostra o que vem de useConteudo()', () => {
     expect(screen.getByText('Curso Fictício')).toBeInTheDocument();
   });
 
+  it('em treinamento: os checkpoints do conteúdo (BL-67)', () => {
+    renderizar();
+    const secao = screen.getByRole('region', { name: 'Em treinamento' });
+    expect(within(secao).getByRole('heading', { level: 3 })).toHaveTextContent('Checkpoint Agora Fictício');
+    expect(within(secao).getByText('Passo B')).toBeInTheDocument();
+  });
+
   it('contatos', () => {
     renderizar();
     const contato = screen.getByRole('region', { name: 'Vamos conversar?' });
