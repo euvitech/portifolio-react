@@ -63,6 +63,20 @@ O site no ar seguiu as cores, as fontes, o cabeçalho e a seção Projetos do de
 
 A BL-54 vem primeiro porque cria o cabeçalho de seção e a ordem que as outras usam; depois dela, as BLs 55 a 58 podem andar em paralelo.
 
+## Fase 6 – Novas seções e conteúdo do CV
+
+O design "Marca pessoal Euvitech" ganhou, em 15/12/2026, os projetos em carrossel, a seção Stack ("O que eu domino") e a seção Agora ("Em treinamento"). Estas BLs levam as três ao site e ao painel. A última reescreve o conteúdo a partir do CV do LinkedIn, com o foco em back-end e a formação que o currículo mostra. O PDF do CV não entra no repositório.
+
+| BL | Título | Camada | Tipo | Depende de | Dia |
+|---|---|---|---|---|---|
+| [BL-65](https://github.com/euvitech/portifolio-react/issues/65) | Projetos como no design: carrossel numerado | 1 | feature | — | 01/02/2027 |
+| [BL-66](https://github.com/euvitech/portifolio-react/issues/66) | Stack: o que eu domino, com abas, capacidades e radar | 1 | feature | — | 02/02/2027 |
+| [BL-67](https://github.com/euvitech/portifolio-react/issues/67) | Em treinamento: curva de aprendizado com checkpoints | 1 | feature | BL-66 | 03/02/2027 |
+| [BL-68](https://github.com/euvitech/portifolio-react/issues/68) | Painel: editar descrição dos projetos, Stack e Em treinamento | 1 | feature | BL-65, BL-66, BL-67 | 04/02/2027 |
+| [BL-69](https://github.com/euvitech/portifolio-react/issues/69) | Conteúdo do site a partir do CV do LinkedIn | 1 | feature | BL-65, BL-66, BL-67 | 05/02/2027 |
+
+BL-65 e BL-66 podem andar em paralelo. A BL-67 vem depois da BL-66 porque a seção Agora entra no menu logo após a Stack. A BL-68 e a BL-69 esperam as três seções existirem no schema. A BL-69 é feita pelo Claude Code e revisada pelo dono antes do merge.
+
 ## Caminho crítico
 
 A sequência mais longa de dependências decide quando o site novo pode ir ao ar. Atrasar qualquer BL dela atrasa a publicação; as outras têm folga.
