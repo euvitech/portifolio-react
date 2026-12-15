@@ -50,6 +50,8 @@ const link = z.object({
 const projeto = z.object({
   id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'o id deve ter só letras minúsculas, números e hífens'),
   titulo: texto('o título'),
+  // Uma linha no card do carrossel (BL-65); opcional para o painel criar projeto sem ela.
+  descricao: z.string().trim().max(90, 'no máximo 90 caracteres').optional(),
   categoria: z.enum(['web', 'design'], { error: 'a categoria deve ser web ou design' }),
   link: https,
   capa: arquivo,

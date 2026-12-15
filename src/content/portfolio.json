@@ -51,6 +51,7 @@
     {
       "id": "site-perguntas-anonimas",
       "titulo": "Site Perguntas Anônimas",
+      "descricao": "Mural para receber perguntas sem que a pessoa se identifique.",
       "categoria": "web",
       "link": "https://github.com/euvitech/site-perguntas-anonimas",
       "capa": "/uploads/projetos/work1.webp",
@@ -60,6 +61,7 @@
     {
       "id": "codigo-euvitech",
       "titulo": "Código @euvitech",
+      "descricao": "Este portfólio: React, TypeScript e Vite, com tema claro e escuro.",
       "categoria": "web",
       "link": "https://github.com/euvitech/portifolio-react",
       "capa": "/uploads/projetos/work2.jpg",
@@ -69,6 +71,7 @@
     {
       "id": "undership",
       "titulo": "UnderShip",
+      "descricao": "Site da UnderShip, onde trabalhei como desenvolvedor freelancer.",
       "categoria": "web",
       "link": "https://github.com/euvitech/undership-3.0",
       "capa": "/uploads/projetos/work3.jpg",
@@ -78,6 +81,7 @@
     {
       "id": "portfolio-design",
       "titulo": "Portfólio Design",
+      "descricao": "Peças gráficas, identidade visual e vídeo.",
       "categoria": "design",
       "link": "https://drive.google.com/drive/folders/1fdrtlqSMylTiYvmpikStgwhUG_qzWpW-?usp=sharing",
       "capa": "/uploads/projetos/work4.jpg",
