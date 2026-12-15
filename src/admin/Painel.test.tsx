@@ -94,4 +94,17 @@ describe('Painel', () => {
     expect(ultimo.perfil.nome).toBe('Nome Depois');
     expect(ultimo.projetos.find((p: { id: string }) => p.id === 'projeto-a').visivel).toBe(false);
   });
+
+  it('tem as quatro abas: Perfil, Projetos, Trajetória e Aparência (BL-19)', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(conteudoFicticio), { status: 200 })));
+    render(<Painel />);
+    await screen.findByRole('tab', { name: 'Perfil' });
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Perfil', 'Projetos', 'Trajetória', 'Aparência']);
+    fireEvent.click(screen.getByRole('tab', { name: 'Trajetória' }));
+    expect(screen.getByRole('tabpanel', { name: 'Trajetória' })).toBeVisible();
+    fireEvent.click(screen.getByRole('tab', { name: 'Aparência' }));
+    expect(screen.getByRole('radiogroup', { name: 'Tema padrão' })).toBeVisible();
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Aparência' }), { key: 'ArrowRight' });
+    expect(screen.getByRole('tab', { name: 'Perfil' })).toHaveFocus();
+  });
 });
