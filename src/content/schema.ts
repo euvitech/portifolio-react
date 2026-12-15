@@ -43,9 +43,7 @@ const link = z.object({
 });
 
 const projeto = z.object({
-  id: z
-    .string()
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'o id deve ter só letras minúsculas, números e hífens'),
+  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'o id deve ter só letras minúsculas, números e hífens'),
   titulo: texto('o título'),
   categoria: z.enum(['web', 'design'], { error: 'a categoria deve ser web ou design' }),
   link: https,
@@ -55,9 +53,7 @@ const projeto = z.object({
 });
 
 /** Ano (AAAA) ou ano e mês (AAAA-MM). Ordena como texto, então a lista sai em ordem de data. */
-const inicio = z
-  .string()
-  .regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'o início deve ser AAAA ou AAAA-MM, como 2021-10');
+const inicio = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'o início deve ser AAAA ou AAAA-MM, como 2021-10');
 
 const experiencia = z.object({
   tipo: z.enum(['trabalho', 'educacao'], { error: 'o tipo deve ser trabalho ou educacao' }),
@@ -111,8 +107,7 @@ export type Conteudo = z.infer<typeof conteudoSchema>;
 export type Projeto = Conteudo['projetos'][number];
 
 export type ResultadoValidacao =
-  | { ok: true; erros: []; conteudo: Conteudo }
-  | { ok: false; erros: string[]; conteudo?: undefined };
+  { ok: true; erros: []; conteudo: Conteudo } | { ok: false; erros: string[]; conteudo?: undefined };
 
 /** Texto do portfolio.json como o painel grava: 2 espaços e quebra de linha no fim. */
 export function formatarConteudo(conteudo: Conteudo): string {

@@ -248,7 +248,12 @@ export default function ProjetosEditor({ inicial, base, onSalvo }: Props) {
               erro={erroVisivel(projetoAberto.id, 'titulo')}
             >
               {(props) => (
-                <input type="text" value={projetoAberto.titulo} onChange={(e) => mudarCampo(projetoAberto.id, 'titulo', e.target.value)} {...props} />
+                <input
+                  type="text"
+                  value={projetoAberto.titulo}
+                  onChange={(e) => mudarCampo(projetoAberto.id, 'titulo', e.target.value)}
+                  {...props}
+                />
               )}
             </CampoProjeto>
             <CampoProjeto
@@ -257,7 +262,11 @@ export default function ProjetosEditor({ inicial, base, onSalvo }: Props) {
               erro={erroVisivel(projetoAberto.id, 'categoria')}
             >
               {(props) => (
-                <select value={projetoAberto.categoria} onChange={(e) => mudarCampo(projetoAberto.id, 'categoria', e.target.value)} {...props}>
+                <select
+                  value={projetoAberto.categoria}
+                  onChange={(e) => mudarCampo(projetoAberto.id, 'categoria', e.target.value)}
+                  {...props}
+                >
                   <option value="web">Web</option>
                   <option value="design">Design</option>
                 </select>

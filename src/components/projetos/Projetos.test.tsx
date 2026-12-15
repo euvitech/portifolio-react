@@ -26,7 +26,8 @@ const renderizar = (projetos: Projeto[] = conteudoFicticio.projetos) => {
 };
 
 const titulos = () => screen.queryAllByRole('heading', { level: 3 }).map((h) => h.textContent);
-const filtro = (nome: RegExp) => within(screen.getByRole('group', { name: 'Filtrar projetos' })).getByRole('button', { name: nome });
+const filtro = (nome: RegExp) =>
+  within(screen.getByRole('group', { name: 'Filtrar projetos' })).getByRole('button', { name: nome });
 
 describe('regras dos projetos', () => {
   const lista = [projeto('c', 'web', 3), projeto('a', 'design', 1), projeto('oculto', 'web', 0, false), projeto('b', 'web', 2)];
@@ -88,7 +89,10 @@ describe('seção Projetos', () => {
   it('cartão: capa com alt descritivo, categoria e link que avisa a nova aba', () => {
     renderizar();
     const cartao = screen.getByRole('article', { name: 'Projeto Alfa Fictício' });
-    expect(within(cartao).getByRole('img', { name: 'Capa do projeto Projeto Alfa Fictício' })).toHaveAttribute('src', '/uploads/projetos/alfa.jpg');
+    expect(within(cartao).getByRole('img', { name: 'Capa do projeto Projeto Alfa Fictício' })).toHaveAttribute(
+      'src',
+      '/uploads/projetos/alfa.jpg',
+    );
     expect(cartao).toHaveTextContent(/web/i);
     const link = within(cartao).getByRole('link');
     expect(link).toHaveAttribute('href', 'https://exemplo.com/alfa');

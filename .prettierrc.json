@@ -1,4 +1,5 @@
 {
   "singleQuote": true,
-  "printWidth": 130
+  "printWidth": 130,
+  "overrides": [{ "files": "*.css", "options": { "singleQuote": false } }]
 }

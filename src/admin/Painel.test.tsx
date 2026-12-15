@@ -11,10 +11,7 @@ afterEach(() => {
 
 describe('Painel', () => {
   it('mostra que está carregando e depois a aba Perfil com o conteúdo lido do disco', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(new Response(JSON.stringify(conteudoFicticio), { status: 200 })),
-    );
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(conteudoFicticio), { status: 200 })));
     render(<Painel />);
     expect(screen.getByRole('heading', { level: 1, name: 'Painel do portfólio' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Carregando o conteúdo…');
@@ -72,11 +69,13 @@ describe('Painel', () => {
   });
 
   it('salvar uma aba depois da outra guarda as duas mudanças', async () => {
-    const fetch = vi.fn().mockImplementation(async (_url: string, init?: RequestInit) =>
-      init?.method === 'PUT'
-        ? new Response(JSON.stringify({ ok: true }), { status: 200 })
-        : new Response(JSON.stringify(conteudoFicticio), { status: 200 }),
-    );
+    const fetch = vi
+      .fn()
+      .mockImplementation(async (_url: string, init?: RequestInit) =>
+        init?.method === 'PUT'
+          ? new Response(JSON.stringify({ ok: true }), { status: 200 })
+          : new Response(JSON.stringify(conteudoFicticio), { status: 200 }),
+      );
     vi.stubGlobal('fetch', fetch);
     render(<Painel />);
     fireEvent.click(await screen.findByRole('tab', { name: 'Projetos' }));

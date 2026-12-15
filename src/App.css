@@ -1,7 +1,6 @@
 /* Estilo do site atual. Cores e fontes vêm dos tokens (src/styles/tokens.css, BL-08);
    as medidas antigas saem quando o layout novo chegar (BL-10 a BL-15). */
 :root {
-
   --title-color: var(--tema-destaque);
   --title-color-dark: var(--tema-texto);
   --text-color: var(--tema-texto);
@@ -21,7 +20,7 @@
   --h1-font-size: 2.358rem;
   --h2-font-size: 1.572rem;
   --h3-font-size: 1.31rem;
-  
+
   --big-font-size: 3.668rem;
   --normal-font-size: 1.048rem;
   --small-font-size: 0.917rem;
@@ -68,10 +67,12 @@
   body {
     background-color: var(--color-background);
     color: var(--text-color);
-    margin: 0 auto
+    margin: 0 auto;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     color: var(--title-color);
     font-family: var(--title-font);
     font-weight: var(--font-semi-bold);
@@ -166,8 +167,6 @@
   align-items: center;
 }
 
-
-
 /* BREAKPOINTS */
 
 /* Responsive typography */
@@ -182,7 +181,6 @@
     --smaller-font-size: 0.786rem;
   }
 }
-
 
 /* For large devices */
 @media screen and (max-width: 992px) {
@@ -199,8 +197,6 @@
     width: 22px;
     height: 22px;
   }
-
-  
 }
 
 /* For medium devices */
@@ -212,7 +208,6 @@
   .section__subtitle {
     margin-bottom: var(--mb-3);
   }
-
 }
 
 /* For small devices */

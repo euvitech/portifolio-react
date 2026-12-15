@@ -24,7 +24,10 @@ describe('o site mostra o que vem de useConteudo()', () => {
     expect(screen.getByText('Bio curta fictícia para o início.')).toBeInTheDocument();
     expect(screen.getByText('Texto fictício da seção sobre.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /download cv/i })).toHaveAttribute('href', '/uploads/cv/cv-ficticio.pdf');
-    expect(screen.getByRole('img', { name: 'Foto de Fulana de Tal' })).toHaveAttribute('src', '/uploads/perfil/sobre-ficticia.png');
+    expect(screen.getByRole('img', { name: 'Foto de Fulana de Tal' })).toHaveAttribute(
+      'src',
+      '/uploads/perfil/sobre-ficticia.png',
+    );
     expect(screen.getByRole('img', { name: 'Foto de perfil de Fulana de Tal' }).style.backgroundImage).toContain(
       '/uploads/perfil/foto-ficticia.png',
     );
@@ -33,7 +36,15 @@ describe('o site mostra o que vem de useConteudo()', () => {
   it('nada do conteúdo real fica fixo nos componentes', () => {
     const { container } = renderizar();
     const texto = container.textContent ?? '';
-    for (const real of ['Vinicius', 'UnderShip', 'IESB', 'PhotoShop', 'Desenvolvedor Front-End', 'Site Perguntas Anônimas', '99133']) {
+    for (const real of [
+      'Vinicius',
+      'UnderShip',
+      'IESB',
+      'PhotoShop',
+      'Desenvolvedor Front-End',
+      'Site Perguntas Anônimas',
+      '99133',
+    ]) {
       expect(texto, `"${real}" ainda está fixo em algum componente`).not.toContain(real);
     }
     const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href') ?? '');
@@ -107,7 +118,9 @@ describe('uma fonte de verdade', () => {
   it('só src/content/conteudo.tsx importa o portfolio.json', () => {
     const importam = arquivos('src')
       .filter((a) => /\.(tsx?|jsx?)$/.test(a) && !/\.test\.tsx?$/.test(a))
-      .filter((a) => /from\s+["'][^"']*portfolio\.json["']|import\(["'][^"']*portfolio\.json/.test(readFileSync(join(raiz, a), 'utf8')));
+      .filter((a) =>
+        /from\s+["'][^"']*portfolio\.json["']|import\(["'][^"']*portfolio\.json/.test(readFileSync(join(raiz, a), 'utf8')),
+      );
     expect(importam).toEqual(['src/content/conteudo.tsx']);
   });
 

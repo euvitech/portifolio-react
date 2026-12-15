@@ -75,8 +75,7 @@ const Projetos = () => {
                       rel="noopener noreferrer"
                       className="mt-auto inline-flex min-h-alvo items-end pt-13 font-titulo text-corpo uppercase tracking-wider text-destaque"
                     >
-                      Ver projeto{" "}
-                      <span className="sr-only">{p.titulo} (abre em nova aba)</span>
+                      Ver projeto <span className="sr-only">{p.titulo} (abre em nova aba)</span>
                       <span aria-hidden="true">&nbsp;→</span>
                     </a>
                   </div>

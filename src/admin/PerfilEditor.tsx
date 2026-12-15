@@ -142,7 +142,8 @@ export default function PerfilEditor({ inicial, base, onSalvo }: Props) {
           const valor = ler(rascunho, campo.caminho);
           const erro = erroVisivel(campo.caminho);
           const idCampo = idDe(campo.caminho);
-          const descricao = [erro && `${idCampo}-erro`, campo.limite && `${idCampo}-contador`].filter(Boolean).join(' ') || undefined;
+          const descricao =
+            [erro && `${idCampo}-erro`, campo.limite && `${idCampo}-contador`].filter(Boolean).join(' ') || undefined;
           const props = {
             id: idCampo,
             value: valor,
@@ -156,7 +157,11 @@ export default function PerfilEditor({ inicial, base, onSalvo }: Props) {
               <label htmlFor={idCampo} className={rotuloClasse}>
                 {campo.rotulo}
               </label>
-              {campo.limite ? <textarea rows={campo.limite > 300 ? 6 : 3} {...props} /> : <input type={campo.tipo ?? 'text'} {...props} />}
+              {campo.limite ? (
+                <textarea rows={campo.limite > 300 ? 6 : 3} {...props} />
+              ) : (
+                <input type={campo.tipo ?? 'text'} {...props} />
+              )}
               <div className="flex justify-between gap-13 text-nota">
                 {erro ? (
                   <span id={`${idCampo}-erro`} className="text-erro">

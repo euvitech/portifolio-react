@@ -25,7 +25,9 @@ const nav = () => screen.getByRole('navigation', { name: 'Principal' });
 describe('navegação fixa', () => {
   it('tem um link para cada seção ligada e o botão Baixar CV', () => {
     renderizar();
-    const links = within(nav()).getAllByRole('link').map((a) => [a.textContent?.trim(), a.getAttribute('href')]);
+    const links = within(nav())
+      .getAllByRole('link')
+      .map((a) => [a.textContent?.trim(), a.getAttribute('href')]);
     expect(links).toEqual(
       expect.arrayContaining([
         ['Sobre', '#about'],
@@ -116,8 +118,12 @@ describe('rodapé', () => {
   it('tem as redes do conteúdo, sem href vazio, o ano e voltar ao topo', () => {
     renderizar();
     const rodape = screen.getByRole('contentinfo');
-    const hrefs = within(rodape).getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(expect.arrayContaining(['https://github.com/fulana-ficticia', 'https://linkedin.com/in/fulana-ficticia', '#home']));
+    const hrefs = within(rodape)
+      .getAllByRole('link')
+      .map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(
+      expect.arrayContaining(['https://github.com/fulana-ficticia', 'https://linkedin.com/in/fulana-ficticia', '#home']),
+    );
     expect(hrefs.every((h) => h && h.trim() !== '')).toBe(true);
     expect(rodape).toHaveTextContent(String(new Date().getFullYear()));
     expect(rodape).toHaveTextContent('Fulana de Tal');
