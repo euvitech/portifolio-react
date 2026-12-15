@@ -41,8 +41,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const comProvider = (filho: ReactNode, projetos: Projeto[] = conteudoFicticio.projetos) => {
+const comProvider = (filho: ReactNode, projetos: Projeto[] = conteudoFicticio.projetos, agora = true) => {
   const conteudo: Conteudo = { ...structuredClone(conteudoFicticio), projetos };
+  conteudo.aparencia.secoes.aprendizado = agora;
   return render(<ConteudoProvider conteudo={conteudo}>{filho}</ConteudoProvider>);
 };
 
@@ -196,8 +197,15 @@ describe('seção Projetos (BL-65)', () => {
     expect(screen.queryByRole('article')).toBeNull();
   });
 
-  it('a seção Agora ainda não existe, então não há card "Próximo projeto"', () => {
+  it('com a seção Agora ligada, o último card é "Próximo projeto" e leva a ela (BL-67)', () => {
     renderizar();
+    const ultimo = cards().at(-1)!;
+    expect(within(ultimo).getByRole('heading', { level: 3, hidden: true })).toHaveTextContent('Próximo projeto');
+    expect(within(ultimo).getByRole('link', { hidden: true })).toHaveAttribute('href', '#agora');
+  });
+
+  it('com a seção Agora desligada, não há card "Próximo projeto"', () => {
+    comProvider(<Projetos />, conteudoFicticio.projetos, false);
     expect(screen.queryByText(/Próximo projeto/)).toBeNull();
   });
 });

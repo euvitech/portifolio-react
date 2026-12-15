@@ -156,6 +156,56 @@ describe('validarConteudo', () => {
       'stack.frentes.0.capacidades.0.texto: no máximo 120 caracteres',
     ],
     [
+      'curva com 3 checkpoints (BL-67)',
+      (c: typeof conteudoFicticio) => c.aprendizado.checkpoints.pop(),
+      'aprendizado.checkpoints: a curva tem 4 checkpoints: base, agora, em seguida e meta',
+    ],
+    [
+      'checkpoint sem status (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[0].status = ' '),
+      'aprendizado.checkpoints.0.status: o status não pode ficar vazio',
+    ],
+    [
+      'checkpoint com título de mais de 48 caracteres (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[1].titulo = 'a'.repeat(49)),
+      'aprendizado.checkpoints.1.titulo: no máximo 48 caracteres',
+    ],
+    [
+      'checkpoint com texto de mais de 200 caracteres (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[1].texto = 'a'.repeat(201)),
+      'aprendizado.checkpoints.1.texto: no máximo 200 caracteres',
+    ],
+    [
+      'checkpoint sem itens (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[2].itens = []),
+      'aprendizado.checkpoints.2.itens: o checkpoint precisa de um item',
+    ],
+    [
+      'checkpoint com mais de 6 itens (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[2].itens = Array.from({ length: 7 }, (_, i) => `Item ${i}`)),
+      'aprendizado.checkpoints.2.itens: no máximo 6 itens',
+    ],
+    [
+      'item de checkpoint com mais de 32 caracteres (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[0].itens[0] = 'a'.repeat(33)),
+      'aprendizado.checkpoints.0.itens.0: no máximo 32 caracteres',
+    ],
+    [
+      'checkpoint sem próximo passo (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[3].proximos = []),
+      'aprendizado.checkpoints.3.proximos: o checkpoint precisa de um próximo passo',
+    ],
+    [
+      'checkpoint com mais de 3 próximos passos (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[3].proximos = ['A', 'B', 'C', 'D']),
+      'aprendizado.checkpoints.3.proximos: no máximo 3 próximos passos',
+    ],
+    [
+      'próximo passo com mais de 48 caracteres (BL-67)',
+      (c: typeof conteudoFicticio) => (c.aprendizado.checkpoints[3].proximos[0] = 'a'.repeat(49)),
+      'aprendizado.checkpoints.3.proximos.0: no máximo 48 caracteres',
+    ],
+    [
       'dois projetos com o mesmo id',
       (c: typeof conteudoFicticio) => (c.projetos[1].id = c.projetos[0].id),
       'projetos: id repetido: "projeto-a"',
@@ -213,6 +263,13 @@ describe('experiências: início ordenável (BL-13)', () => {
       expect(grupos, f.nome).toContain(f.grupo);
       expect(f.capacidades, f.nome).toHaveLength(4);
     }
+  });
+
+  it('o portfolio.json do repositório tem os 4 checkpoints da curva e liga a seção Agora (BL-67)', () => {
+    const resultado = validarConteudo(JSON.parse(textoDoRepositorio));
+    if (!resultado.ok) throw new Error(resultado.erros.join('\n'));
+    expect(resultado.conteudo.aprendizado.checkpoints).toHaveLength(4);
+    expect(resultado.conteudo.aparencia.secoes.aprendizado).toBe(true);
   });
 
   it('o portfolio.json do repositório tem início em toda experiência', () => {

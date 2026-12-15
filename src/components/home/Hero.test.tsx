@@ -143,16 +143,16 @@ describe('barra de comando (BL-11)', () => {
   it('campo com nome, dica dos atalhos e o desenho do design (› e "pergunte ou navegue…")', () => {
     renderizar();
     expect(campo()).toHaveAttribute('placeholder', 'pergunte ou navegue…');
-    expect(campo()).toHaveAccessibleDescription(/projetos, sobre, stack, experiência, contato, cv/);
+    expect(campo()).toHaveAccessibleDescription(/projetos, sobre, stack, agora, experiência, contato, cv/);
   });
 
-  it('atalhos em fichas: projetos, stack, experiência e contato, com alvo de 44 px (BL-66)', () => {
+  it('atalhos em fichas como no design: projetos, stack, agora e contato, com alvo de 44 px (BL-67)', () => {
     renderizar();
     const fichas = barra().getAllByRole('link');
     expect(fichas.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['projetos', '#projetos'],
       ['stack', '#stack'],
-      ['experiência', '#experiencia'],
+      ['agora', '#agora'],
       ['contato', '#contato'],
     ]);
     for (const a of fichas) expect(a).toHaveClass('min-h-alvo');
@@ -175,7 +175,7 @@ describe('barra de comando (BL-11)', () => {
     renderizar();
     digitar('xyz');
     expect(barra().getByRole('status')).toHaveTextContent(
-      'Comando "xyz" não existe. Tente: projetos, sobre, stack, experiência, contato, cv.',
+      'Comando "xyz" não existe. Tente: projetos, sobre, stack, agora, experiência, contato, cv.',
     );
     expect(window.location.hash).toBe('');
   });

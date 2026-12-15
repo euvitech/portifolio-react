@@ -12,6 +12,7 @@ const ALVO: Record<(typeof SECOES)[number], string> = {
   projetos: 'section#projetos',
   sobre: 'section#sobre',
   habilidades: 'section#stack',
+  aprendizado: 'section#agora',
   trajetoria: 'section#experiencia',
   contato: 'section#contato',
 };
@@ -41,6 +42,6 @@ describe('seções desligáveis pelo conteúdo (BL-13)', () => {
     const container = renderizar(comSecoes({ habilidades: false }));
     expect(container.querySelector('section#sobre')).not.toBeNull();
     expect(container.querySelector('section#contato')).not.toBeNull();
-    expect(container.querySelectorAll('main section[id]')).toHaveLength(5);
+    expect(container.querySelectorAll('main section[id]')).toHaveLength(6);
   });
 });

@@ -76,6 +76,7 @@ describe('aba Aparência: seções (BL-19)', () => {
     ['Projetos', 'projetos', 'projetos'],
     ['Sobre', 'sobre', 'sobre'],
     ['Stack', 'habilidades', 'stack'],
+    ['Agora', 'aprendizado', 'agora'],
     ['Experiência', 'trajetoria', 'experiencia'],
     ['Contato', 'contato', 'contato'],
   ] as const;

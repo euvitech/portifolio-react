@@ -41,14 +41,15 @@ describe('cabeçalho das seções (BL-54)', () => {
       titulo: 'O que eu domino, do pixel ao código.',
       nomeDaSecao: true,
     });
-    expect(cabecalho(container, 'experiencia')).toEqual({ rotulo: '04 — EXPERIÊNCIA', titulo: 'Trajetória', nomeDaSecao: true });
-    expect(cabecalho(container, 'contato')).toEqual({ rotulo: '05 — CONTATO', titulo: 'Vamos conversar?', nomeDaSecao: true });
+    expect(cabecalho(container, 'agora')).toEqual({ rotulo: '04 — AGORA', titulo: 'Em treinamento', nomeDaSecao: true });
+    expect(cabecalho(container, 'experiencia')).toEqual({ rotulo: '05 — EXPERIÊNCIA', titulo: 'Trajetória', nomeDaSecao: true });
+    expect(cabecalho(container, 'contato')).toEqual({ rotulo: '06 — CONTATO', titulo: 'Vamos conversar?', nomeDaSecao: true });
   });
 
   it('a numeração segue as seções ligadas: sem Projetos, o Sobre vira 01', () => {
     const container = renderizar({ projetos: false });
     expect(cabecalho(container, 'sobre').rotulo).toBe('01 — SOBRE');
-    expect(cabecalho(container, 'contato').rotulo).toBe('04 — CONTATO');
+    expect(cabecalho(container, 'contato').rotulo).toBe('05 — CONTATO');
   });
 
   it('os títulos das seções são h2 e ficam na ordem da página', () => {
