@@ -34,8 +34,8 @@ O portfólio precisa mostrar o trabalho do dono de forma clara para quem avalia 
 Cada história diz quem, o quê e para quê, com o critério de aceite e a BL que a entrega.
 
 ### H1. Achar os projetos que importam (BL-12, BL-54, BL-65)
-Como quem avalia, quero ver os projetos filtrados por categoria, para achar rápido os que têm a ver com a vaga.
-- **Aceite:** só aparecem projetos visíveis, na ordem definida pelo dono; o filtro todos/web/design mostra a contagem; sem resultado, há uma mensagem e um botão para voltar a "todos".
+Como quem avalia, quero passar pelos projetos um a um, com uma linha sobre cada, para achar rápido os que têm a ver com a vaga.
+- **Aceite:** só aparecem projetos visíveis, na ordem definida pelo dono, em cards numerados com a categoria e uma descrição curta. O carrossel mostra 3 cards no computador, 2 no tablet e 1 no celular, com setas e pontos que funcionam pelo teclado. Sem projeto visível, há uma mensagem. O filtro por categoria da BL-12 saiu na BL-65.
 
 ### H2. Entender a experiência (BL-13, BL-56, BL-57, BL-66, BL-69)
 Como quem avalia, quero ver a trajetória e as habilidades num lugar só, para comparar com o que a vaga pede.
