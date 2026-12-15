@@ -3,6 +3,7 @@ import type { Conteudo, Projeto } from '../content/schema';
 import Projetos from '../components/projetos/Projetos';
 import { enviarArquivo, salvarConteudo } from './api';
 import PreviaSite from './PreviaSite';
+import { BarraSalvar, type EstadoSalvar, rotuloClasse, campoClasse, botaoPequeno } from './aba';
 import { alternarVisivel, emOrdem, mover, novoProjeto } from './projetos-painel';
 import { tiposAceitos } from './protocolo';
 import { alterado, errosPorCaminho } from './rascunho';
@@ -18,7 +19,7 @@ type CampoEditor = CampoTexto | 'categoria' | 'capa';
 // Ordem da tela no editor: é a ordem em que o foco procura o primeiro erro.
 const CAMPOS_EDITOR: CampoEditor[] = ['titulo', 'categoria', 'link', 'capa'];
 
-type Estado = { tipo: 'parado' } | { tipo: 'salvando' } | { tipo: 'salvo' } | { tipo: 'erro'; mensagem: string };
+type Estado = EstadoSalvar;
 
 type Props = {
   inicial: Conteudo;
@@ -26,12 +27,6 @@ type Props = {
   base?: Conteudo;
   onSalvo?: (c: Conteudo) => void;
 };
-
-const rotuloClasse = 'font-titulo text-nota uppercase tracking-wider text-apoio';
-const campoClasse =
-  'w-full rounded-md border border-borda-campo bg-superficie px-13 py-8 text-corpo text-texto aria-[invalid=true]:border-erro';
-const botaoPequeno =
-  'inline-flex min-h-alvo min-w-alvo items-center justify-center rounded-md border border-borda-campo px-8 text-texto disabled:opacity-40';
 
 export default function ProjetosEditor({ inicial, base, onSalvo }: Props) {
   const [salvo, setSalvo] = useState(inicial);
@@ -147,7 +142,6 @@ export default function ProjetosEditor({ inicial, base, onSalvo }: Props) {
     setEstado({ tipo: 'parado' });
   };
 
-  const salvando = estado.tipo === 'salvando';
   const projetoAberto = rascunho.projetos.find((p) => p.id === aberto);
   const nenhumVisivel = !rascunho.projetos.some((p) => p.visivel);
 
@@ -311,34 +305,7 @@ export default function ProjetosEditor({ inicial, base, onSalvo }: Props) {
           </fieldset>
         )}
 
-        {estado.tipo === 'salvo' && (
-          <p role="status" className="rounded-md border border-linha p-13">
-            Salvo em src/content/portfolio.json. Para publicar: revise o git diff, faça o commit, o git push e o PR.
-          </p>
-        )}
-        {estado.tipo === 'erro' && (
-          <p role="alert" className="rounded-md border border-erro p-13 text-erro">
-            Não foi possível salvar: {estado.mensagem}
-          </p>
-        )}
-
-        <div className="flex flex-wrap gap-13">
-          <button
-            type="submit"
-            disabled={!sujo || salvando}
-            className="min-h-alvo rounded-md bg-destaque px-21 font-titulo text-sobre-destaque disabled:opacity-50"
-          >
-            {salvando ? 'Salvando…' : 'Salvar'}
-          </button>
-          <button
-            type="button"
-            onClick={descartar}
-            disabled={!sujo || salvando}
-            className="min-h-alvo rounded-md border border-borda-campo px-21 font-titulo text-texto disabled:opacity-50"
-          >
-            Descartar
-          </button>
-        </div>
+        <BarraSalvar estado={estado} sujo={sujo} onDescartar={descartar} />
       </form>
 
       <PreviaSite conteudo={rascunho}>
