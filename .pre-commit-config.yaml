@@ -1,0 +1,31 @@
+# Hooks rodados antes de cada commit (BL-03). Instalar uma vez: pip install pre-commit && pre-commit install
+# Prova de que bloqueiam o que devem: bash scripts/verificar-pre-commit.sh
+# Nunca use --no-verify: se um hook bloquear, corrija a causa.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: site-prettier-eslint
+        name: Site — Prettier e ESLint
+        language: system
+        entry: bash scripts/pre-commit-site.sh
+        files: ^src/.*\.(ts|tsx|css)$
