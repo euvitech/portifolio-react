@@ -33,11 +33,11 @@ O portfólio precisa mostrar o trabalho do dono de forma clara para quem avalia 
 ## Histórias de usuário
 Cada história diz quem, o quê e para quê, com o critério de aceite e a BL que a entrega.
 
-### H1. Achar os projetos que importam (BL-12, BL-54)
+### H1. Achar os projetos que importam (BL-12, BL-54, BL-65)
 Como quem avalia, quero ver os projetos filtrados por categoria, para achar rápido os que têm a ver com a vaga.
 - **Aceite:** só aparecem projetos visíveis, na ordem definida pelo dono; o filtro todos/web/design mostra a contagem; sem resultado, há uma mensagem e um botão para voltar a "todos".
 
-### H2. Entender a experiência (BL-13, BL-56, BL-57)
+### H2. Entender a experiência (BL-13, BL-56, BL-57, BL-66, BL-69)
 Como quem avalia, quero ver a trajetória e as habilidades num lugar só, para comparar com o que a vaga pede.
 - **Aceite:** experiências da mais recente para a mais antiga, com ano, empresa e cargo; habilidades com texto, nunca só barra de cor.
 
@@ -53,7 +53,7 @@ Como quem avalia, quero mandar uma mensagem pelo próprio site, para marcar uma 
 Como quem avalia, quero escolher entre tema claro e escuro, para ler com conforto no ambiente em que estou.
 - **Aceite:** o tema padrão vem do conteúdo ou do aparelho; a escolha fica guardada no navegador; os dois temas têm contraste de texto de pelo menos 4,5:1.
 
-### H6. Saber em segundos quem é (BL-11, BL-55)
+### H6. Saber em segundos quem é (BL-11, BL-55, BL-69)
 Como quem avalia, quero ver logo no início nome, função e um atalho para as seções, para decidir se continuo lendo.
 - **Aceite:** o início mostra nome, frase e bio vindos do conteúdo; a barra de comando leva a projetos, sobre, contato e CV; comando desconhecido mostra ajuda; com movimento reduzido não há animação.
 
@@ -69,11 +69,11 @@ Como dono, quero que todo o texto do site esteja num arquivo validado, para atua
 Como dono, quero editar nome, frase, sobre e contatos com uma prévia ao lado, para ver como fica antes de salvar.
 - **Aceite:** a prévia muda a cada tecla; "Salvar" só acende com alteração válida; "Descartar" volta ao salvo.
 
-### H10. Cuidar dos projetos (BL-18)
+### H10. Cuidar dos projetos (BL-18, BL-68)
 Como dono, quero criar, reordenar, ocultar e editar projetos e trocar a capa, para destacar o que é mais forte agora.
 - **Aceite:** reordenar funciona também pelo teclado; link sem https é recusado; upload de tipo ou tamanho não permitido mostra o motivo; com todos ocultos aparece um aviso.
 
-### H11. Trajetória e aparência (BL-19)
+### H11. Trajetória e aparência (BL-19, BL-68)
 Como dono, quero editar experiências e habilidades e escolher tema padrão, seções e animação, para ajustar o site sem código.
 - **Aceite:** cada escolha aparece na prévia e é salva no conteúdo.
 
@@ -88,6 +88,10 @@ Como dono, quero que o painel rode só no meu computador, para que ninguém na i
 ### H14. Publicar com segurança (BL-02, BL-22)
 Como dono, quero publicar com `git push` sem guardar token nem segredo no repositório, para manter o histórico e não expor nada pessoal.
 - **Aceite:** só os nomes das variáveis estão no Git; a Vercel publica a `main` e gera um preview por PR.
+
+### H15. Ver o que estou aprendendo (BL-67)
+Como quem avalia, quero ver o que o dono já aplica, o que estuda agora e o próximo passo, para saber se ele cresce na direção que a vaga pede.
+- **Aceite:** a seção Agora mostra quatro checkpoints numa curva de aprendizado; escolher um mostra status, itens e próximo passo, por teclado também; com movimento reduzido, nada pulsa.
 
 ## Glossário
 | Termo | Significado |

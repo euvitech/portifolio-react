@@ -70,7 +70,7 @@ if "Tarefas principais" in corpos:
 
 # Histórias: formato "Como…, quero…, para…", critério de aceite e BL existente.
 historias_ligadas = set()
-# As BLs que existem são as listadas no backlog (01–25 e, desde a fase 5, 54–58).
+# As BLs que existem são as listadas no backlog (01–25, 54–58 na fase 5 e 65–69 na fase 6).
 caminho_backlog = Path("docs/backlog.md")
 bls_do_backlog = (
     {int(n) for n in re.findall(r"^\| \[BL-(\d+)\]", caminho_backlog.read_text(encoding="utf-8"), flags=re.M)}
