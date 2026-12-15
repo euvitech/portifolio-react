@@ -72,13 +72,9 @@ const habilidade = z.object({
   itens: z.array(z.object({ nome: texto('o nome'), nivel: texto('o nível') })).min(1, 'o grupo precisa de uma habilidade'),
 });
 
-const servico = z.object({
-  titulo: texto('o título'),
-  descricao: texto('a descrição'),
-  itens: z.array(texto('o item')),
-});
-
-export const SECOES = ['sobre', 'habilidades', 'servicos', 'trajetoria', 'projetos', 'contato'] as const;
+// Na ordem da página (BL-54). Serviços saiu do site e do conteúdo (ADR-008); um arquivo antigo
+// com "servicos" ainda passa, e o campo é descartado.
+export const SECOES = ['projetos', 'sobre', 'habilidades', 'trajetoria', 'contato'] as const;
 
 const aparencia = z.object({
   temaPadrao: z.enum(['claro', 'escuro', 'sistema'], { error: 'use claro, escuro ou sistema' }),
@@ -102,7 +98,6 @@ export const conteudoSchema = z.object({
   projetos: z.array(projeto).superRefine(semRepetir),
   experiencias: z.array(experiencia),
   habilidades: z.array(habilidade),
-  servicos: z.array(servico),
   aparencia,
 });
 

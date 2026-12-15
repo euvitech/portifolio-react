@@ -37,7 +37,7 @@ await pagina.evaluate(async () => {
 });
 await pagina.waitForLoadState('networkidle');
 
-if ((await pagina.locator('#contact form').count()) !== 1) falhas.push('o formulário de contato não apareceu');
+if ((await pagina.locator('#contato form').count()) !== 1) falhas.push('o formulário de contato não apareceu');
 const fontes = await pagina.evaluate(async () => {
   await document.fonts.ready;
   // Família só conta se tiver uma face carregada: document.fonts.check() diz "sim" a família que nem existe.

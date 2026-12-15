@@ -39,8 +39,8 @@ const Lua = () => (
 
 /**
  * Navegação: logo, seções ligadas no conteúdo, troca de tema e Baixar CV.
- * Fixa no topo a partir de 768 px. No celular as seções quebram em duas linhas e a barra teria
- * 154 px; fixa, cobriria quase um quinto da tela e o elemento em foco (WCAG 2.4.11).
+ * Fixa no topo a partir de 768 px. No celular as quatro seções ficam numa segunda linha (BL-54) e a
+ * barra passa de 100 px; fixa, cobriria boa parte da tela e o elemento em foco (WCAG 2.4.11).
  */
 const Header = () => {
   const { perfil, aparencia } = useConteudo();
@@ -50,12 +50,12 @@ const Header = () => {
   return (
     <header className="relative z-40 border-b border-linha bg-fundo/95 text-texto backdrop-blur md:sticky md:top-0">
       <nav aria-label="Principal" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-21 gap-y-5 px-21 py-8">
-        <a href="#home" aria-label="EUVITECH, ir para o início" className="flex min-h-alvo items-center gap-13 text-destaque">
+        <a href="#inicio" aria-label="EUVITECH, ir para o início" className="flex min-h-alvo items-center gap-13 text-destaque">
           <Logo />
           <span className="font-titulo text-corpo font-light tracking-widest text-texto">EUVITECH</span>
         </a>
 
-        <ul className="order-last flex w-full flex-wrap justify-center gap-x-21 font-titulo text-corpo uppercase tracking-wider md:order-none md:w-auto md:flex-1">
+        <ul className="order-last flex w-full justify-between gap-x-8 font-titulo text-corpo uppercase md:order-none md:w-auto md:flex-1 md:justify-center md:gap-x-21 md:tracking-wider">
           {SECOES.filter((s) => aparencia.secoes[s.id]).map((s) => (
             <li key={s.id}>
               <a href={`#${s.ancora}`} className="inline-flex min-h-alvo items-center text-texto hover:text-destaque">

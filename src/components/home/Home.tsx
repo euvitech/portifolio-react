@@ -7,7 +7,7 @@ import { useConteudo } from '../../content/conteudo';
 const Home = () => {
   const { perfil } = useConteudo();
   return (
-    <section className="home section" id="home">
+    <section className="home section" id="inicio">
       <div className="home__container container grid">
         <div className="home__content grid">
           <Social />

@@ -92,7 +92,7 @@ describe('o site mostra o que vem de useConteudo()', () => {
 
   it('contatos', () => {
     renderizar();
-    const contato = screen.getByRole('region', { name: /entre em contato/i });
+    const contato = screen.getByRole('region', { name: 'Vamos conversar?' });
     expect(within(contato).getByText('(00) 00000-0000')).toBeInTheDocument();
     expect(within(contato).getByText('fulana@exemplo.com')).toBeInTheDocument();
     expect(within(contato).getByText('@fulana.ficticia')).toBeInTheDocument();

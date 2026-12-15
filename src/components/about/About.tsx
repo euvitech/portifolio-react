@@ -2,14 +2,12 @@ import './about.css';
 import { useConteudo } from '../../content/conteudo';
 import { nomeDoCv } from '../../content/cv';
 import Info from './Info';
+import Secao from '../layout/Secao';
 
 const About = () => {
   const { perfil } = useConteudo();
   return (
-    <section className="about section" id="about">
-      <h2 className="section__title">Meu Código Font</h2>
-      <span className="section__subtitle">Minha introdução</span>
-
+    <Secao secao="sobre" titulo="Código com olho de designer">
       <div className="container about__container grid">
         <img
           src={perfil.fotoSobre}
@@ -56,7 +54,7 @@ const About = () => {
           </a>
         </div>
       </div>
-    </section>
+    </Secao>
   );
 };
 

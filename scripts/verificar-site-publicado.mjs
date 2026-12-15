@@ -17,11 +17,11 @@ await pagina.goto(`${url}/`, { waitUntil: 'networkidle' });
 const h1 = (await pagina.locator('h1').first().textContent()) ?? '';
 if (!h1.includes(conteudo.perfil.nome)) falhas.push(`h1 "${h1.trim()}" não tem o nome do perfil "${conteudo.perfil.nome}"`);
 
-const secaoProjetos = pagina.locator('#portfolio');
-if ((await secaoProjetos.count()) === 0) falhas.push('a seção #portfolio não apareceu');
+const secaoProjetos = pagina.locator('#projetos');
+if ((await secaoProjetos.count()) === 0) falhas.push('a seção #projetos não apareceu');
 else {
   const texto = (await secaoProjetos.textContent()) ?? '';
-  for (const p of visiveis) if (!texto.includes(p.titulo)) falhas.push(`projeto visível "${p.titulo}" não aparece em #portfolio`);
+  for (const p of visiveis) if (!texto.includes(p.titulo)) falhas.push(`projeto visível "${p.titulo}" não aparece em #projetos`);
 }
 
 const indisponivel = await pagina.getByText('O envio pelo formulário está indisponível').count();

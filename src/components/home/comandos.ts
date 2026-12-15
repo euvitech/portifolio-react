@@ -8,9 +8,9 @@ export type SecoesDaBarra = { sobre: boolean; projetos: boolean; contato: boolea
 export type Acao = { tipo: 'ir'; destino: string } | { tipo: 'cv' } | { tipo: 'ajuda'; mensagem: string };
 
 const ATALHOS: { comando: string; secao: keyof SecoesDaBarra; destino: string }[] = [
-  { comando: 'projetos', secao: 'projetos', destino: 'portfolio' },
-  { comando: 'sobre', secao: 'sobre', destino: 'about' },
-  { comando: 'contato', secao: 'contato', destino: 'contact' },
+  { comando: 'projetos', secao: 'projetos', destino: 'projetos' },
+  { comando: 'sobre', secao: 'sobre', destino: 'sobre' },
+  { comando: 'contato', secao: 'contato', destino: 'contato' },
 ];
 
 /** Comandos que existem agora, na ordem da ajuda. */

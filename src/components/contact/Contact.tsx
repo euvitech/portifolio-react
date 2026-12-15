@@ -4,6 +4,7 @@ import './contact.css';
 import { useConteudo } from '../../content/conteudo';
 import { CAMPOS_VAZIOS, configuracaoEmailjs, validarContato, type Campos, type Erros } from './contato';
 import Icone from '../icones/Icone';
+import Secao from '../layout/Secao';
 
 type Estado = 'parado' | 'enviando' | 'enviado' | 'erro';
 
@@ -54,12 +55,7 @@ const Contact = () => {
   const descricao = (campo: keyof Campos) => (erros[campo] ? `${idCampo(campo)}-erro` : undefined);
 
   return (
-    <section className="contact section" id="contact" aria-labelledby="contato-titulo">
-      <h2 className="section__title" id="contato-titulo">
-        Entre em contato
-      </h2>
-      <span className="section__subtitle">Contato</span>
-
+    <Secao secao="contato" titulo="Vamos conversar?">
       <div className="contact__container container grid">
         <div className="contact__content">
           <h3 className="contact__title">Fale comigo</h3>
@@ -193,7 +189,7 @@ const Contact = () => {
           </form>
         </div>
       </div>
-    </section>
+    </Secao>
   );
 };
 
