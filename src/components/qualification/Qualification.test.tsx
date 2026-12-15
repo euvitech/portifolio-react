@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ConteudoProvider } from '../../content/conteudo';
 import { conteudoFicticio } from '../../test/conteudo-ficticio';
@@ -25,5 +25,34 @@ describe('Qualification (BL-13)', () => {
     );
     // A aba "Experiência" é a segunda (índice 1).
     expect(titulosDaAba(container, 1)).toEqual(['Cargo Novo', 'Cargo Meio', 'Cargo Antigo']);
+  });
+});
+
+describe('Qualification: abas pelo teclado (BL-24)', () => {
+  const renderizar = () =>
+    render(
+      <ConteudoProvider conteudo={conteudoFicticio}>
+        <Qualification />
+      </ConteudoProvider>,
+    );
+
+  it('Educação e Experiência são botões, e o escolhido fica marcado', () => {
+    renderizar();
+    const educacao = screen.getByRole('button', { name: 'Educação' });
+    const trabalho = screen.getByRole('button', { name: 'Experiência' });
+    expect(educacao).toHaveAttribute('aria-pressed', 'true');
+    expect(trabalho).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(trabalho);
+    expect(trabalho).toHaveAttribute('aria-pressed', 'true');
+    expect(educacao).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('mostra só a lista da aba escolhida (antes o CSS escondia justamente a escolhida)', () => {
+    renderizar();
+    expect(screen.getByText('Curso Fictício')).toBeVisible();
+    expect(screen.getByText('Cargo Fictício')).not.toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Experiência' }));
+    expect(screen.getByText('Cargo Fictício')).toBeVisible();
+    expect(screen.getByText('Curso Fictício')).not.toBeVisible();
   });
 });
