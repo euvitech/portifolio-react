@@ -226,3 +226,126 @@
     height: 22px;
   }
 }
+
+/* LOGO QUE SE DESENHA (BL-11): cada traço tem pathLength=1; um depois do outro, pela --ordem. */
+.logo-desenhado {
+  display: block;
+  width: 144px;
+  height: auto;
+  margin-bottom: var(--mb-1);
+}
+
+.logo-desenhado__traco {
+  stroke: var(--tema-destaque);
+  stroke-width: 4;
+}
+
+.logo-desenhado__espiral {
+  stroke: var(--tema-apoio);
+  stroke-width: 1.5;
+}
+
+.logo-desenhado[data-animado="true"] .logo-desenhado__traco {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: desenhar-traco 0.62s ease-out forwards;
+  animation-delay: calc(var(--ordem) * 0.38s);
+}
+
+@keyframes desenhar-traco {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* "hello, world_" com o cursor piscando (some com o movimento reduzido, pela regra de tokens.css). */
+.home__ola {
+  font-family: var(--font-titulo);
+  color: var(--tema-destaque);
+  margin-bottom: var(--mb-0-5);
+}
+
+.home__cursor {
+  animation: piscar-cursor 1.2s steps(1) infinite;
+}
+
+@keyframes piscar-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-desenhado__traco {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .home__cursor {
+    animation: none;
+  }
+}
+
+/* BARRA DE COMANDO (BL-11) */
+.barra-comando {
+  margin-top: var(--mb-2);
+  max-width: 34rem;
+  font-family: var(--font-titulo);
+}
+
+.barra-comando__rotulo {
+  display: block;
+  font-size: var(--small-font-size);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tema-apoio);
+  margin-bottom: var(--mb-0-25);
+}
+
+.barra-comando__linha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--tema-borda-campo);
+  border-radius: 0.5rem;
+  background-color: var(--tema-superficie);
+  padding-left: 0.75rem;
+}
+
+.barra-comando__prompt {
+  color: var(--tema-destaque);
+}
+
+.barra-comando__campo {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--spacing-alvo);
+  border: 0;
+  background: transparent;
+  color: var(--tema-texto);
+  font: inherit;
+}
+
+.barra-comando__botao {
+  min-height: var(--spacing-alvo);
+  min-width: var(--spacing-alvo);
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0 0.45rem 0.45rem 0;
+  background-color: var(--tema-destaque);
+  color: var(--tema-sobre-destaque);
+  font: inherit;
+  cursor: pointer;
+}
+
+.barra-comando__dica,
+.barra-comando__ajuda {
+  margin-top: var(--mb-0-25);
+  font-size: var(--small-font-size);
+  color: var(--tema-apoio);
+}
+
+.barra-comando__ajuda {
+  color: var(--tema-texto);
+}

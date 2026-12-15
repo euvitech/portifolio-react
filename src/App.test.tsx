@@ -17,7 +17,8 @@ describe('App (BL-01)', () => {
 
   it('mantém o formulário de contato com nome, e-mail e projeto', () => {
     const { container } = render(<App />);
-    const form = container.querySelector('form');
+    // O início também tem um formulário (a barra de comando, BL-11): o de contato fica em #contact.
+    const form = container.querySelector('#contact form');
     expect(form).not.toBeNull();
     for (const nome of ['name', 'email', 'project']) {
       expect(form?.querySelector(`[name="${nome}"]`), `campo ${nome}`).not.toBeNull();
